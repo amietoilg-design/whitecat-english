@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#FFF6EC">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>하얀 고양이의 영어 한마디</title>
+<style>
+:root{
+  --bg:#FFF6EC;
+  --card:#FFFFFF;
+  --ink:#3B3546;
+  --muted:#8E8494;
+  --line:#F0E3D7;
+  --accent:#FFAE5C;
+  --accent-deep:#F0913F;
+  --accent-soft:#FFF0DF;
+  --ok:#2FB783;
+  --ok-soft:#E8F8F1;
+  --ng:#F26B6B;
+  --ng-soft:#FFEDED;
+  --shadow:0 8px 22px rgba(183,142,108,.13);
+  --shadow-lg:0 14px 34px rgba(183,142,108,.20);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  font-family:"Roboto","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic","Liberation Sans",system-ui,sans-serif;
+  background:
+    radial-gradient(120% 55% at 50% 0%, #FFF0DC 0%, rgba(255,240,220,0) 60%),
+    radial-gradient(80% 40% at 100% 100%, #FFEFE4 0%, rgba(255,239,228,0) 70%),
+    var(--bg);
+  color:var(--ink);
+  overscroll-behavior:none;
+  -webkit-user-select:none;user-select:none;
+  touch-action:manipulation;
+}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+
+#app{
+  position:relative;
+  height:100vh;height:100dvh;
+  overflow:hidden;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.screen{
+  position:absolute;inset:0;
+  display:none;flex-direction:column;
+  padding:max(10px,env(safe-area-inset-top)) 18px max(14px,env(safe-area-inset-bottom));
+}
+.screen.on{display:flex}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex;align-items:center;gap:10px;height:44px;flex:0 0 auto}
+.topbar .spacer{flex:1}
+.icon-btn{
+  width:44px;height:44px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:19px;background:#fff;box-shadow:0 2px 10px rgba(183,142,108,.12);
+  transition:transform .12s ease, background .2s;
+}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn.off{opacity:.45}
+.sound-btn{color:var(--ink);transition:transform .12s ease, color .2s, background .2s}
+.sound-btn svg{display:block;width:22px;height:22px}
+.sound-btn.off{opacity:1;color:#C3B7AC}
+
+/* ---------- toast ---------- */
+.toast{
+  position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));
+  transform:translate(-50%,10px);
+  max-width:calc(100% - 36px);padding:10px 16px;border-radius:14px;
+  background:rgba(59,53,70,.93);color:#fff;
+  font-size:13px;font-weight:700;line-height:1.35;text-align:center;
+  box-shadow:0 8px 22px rgba(90,64,44,.28);
+  opacity:0;pointer-events:none;z-index:50;
+  transition:opacity .2s ease, transform .2s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.brand{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--muted)}
+.counter{font-size:14px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.counter b{color:var(--ink);font-size:16px}
+.churu-pill{
+  display:flex;align-items:center;gap:4px;background:#fff;border-radius:12px;
+  padding:6px 9px;box-shadow:0 2px 10px rgba(183,142,108,.12);
+  font-size:11px;font-weight:800;color:var(--accent-deep);line-height:1;
+}
+.churu-pill b{font-size:13.5px;color:var(--ink);letter-spacing:-.01em}
+
+/* ---------- home ---------- */
+#home{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.home-body{flex:0 0 auto;margin:auto 0;display:flex;flex-direction:column}
+.hero{text-align:center;margin:2px 0 0}
+.kicker{
+  margin:0;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:#C6A98F;font-weight:700;
+}
+.hero h1{
+  margin:4px 0 0;font-size:22px;line-height:1.28;letter-spacing:-.02em;
+}
+.hero h1 span{position:relative;z-index:0}
+.hero h1 span::after{
+  content:"";position:absolute;left:-2px;right:-2px;bottom:3px;height:8px;
+  background:#FFD9A8;border-radius:6px;z-index:-1;
+}
+.hero .sub{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+
+.cat-stage{
+  position:relative;flex:0 0 auto;
+  display:flex;align-items:flex-end;justify-content:center;
+  margin:14px 0 0;min-height:190px;
+}
+.cat-wrap{height:190px;width:auto;aspect-ratio:260/220;display:block;position:relative}
+.cat{width:100%;height:100%;display:block;overflow:visible}
+
+.bubble{
+  position:absolute;top:-26px;left:50%;transform:translateX(-50%);
+  width:max-content;max-width:290px;
+  padding:7px 13px;border-radius:16px;
+  background:#fff;box-shadow:var(--shadow);
+  font-size:12.5px;font-weight:700;line-height:1.35;text-align:center;
+  color:#574F60;white-space:normal;word-break:keep-all;
+  opacity:0;transition:opacity .25s ease, transform .25s ease;
+  pointer-events:none;z-index:2;
+}
+.bubble.show{opacity:1}
+.bubble::after{
+  content:"";position:absolute;bottom:-6px;left:50%;margin-left:-6px;
+  width:12px;height:12px;background:#fff;transform:rotate(45deg);border-radius:2px;
+}
+
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  margin:12px 0 0;
+}
+.stat{
+  background:#fff;border-radius:15px;padding:9px 6px;text-align:center;
+  box-shadow:0 3px 12px rgba(183,142,108,.10);
+}
+.stat .v{font-size:17px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;gap:3px}
+.stat .l{font-size:10.5px;color:var(--muted);margin-top:2px;font-weight:600}
+
+.modes{display:flex;flex-direction:column;gap:9px;margin:12px 0 0}
+.mode-card{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  background:#fff;border-radius:20px;padding:13px 14px;
+  box-shadow:var(--shadow);border:2px solid transparent;
+  transition:transform .12s ease, border-color .2s, box-shadow .2s;
+}
+.mode-card:active{transform:scale(.975);border-color:#FFD9A8}
+.mode-ico{
+  flex:0 0 auto;width:46px;height:46px;border-radius:15px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#FFF7EC,#FFE8CE);
+  box-shadow:inset 0 0 0 1px rgba(255,174,92,.16);
+}
+.mode-ico svg{display:block;width:34px;height:34px;overflow:visible}
+.mode-card.travel .mode-ico{
+  background:linear-gradient(160deg,#EAF7FF,#DFF7F1);
+  box-shadow:inset 0 0 0 1px rgba(96,175,225,.18);
+}
+.mode-text{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.mode-text b{font-size:15.5px;letter-spacing:-.01em}
+.mode-text small{font-size:11.5px;color:var(--muted);font-weight:600}
+.mode-go{font-size:22px;color:#D9C7B5;font-weight:700;padding-right:2px}
+.foot{
+  margin:12px 0 0;text-align:center;font-size:10.5px;line-height:1.5;color:#B4A697;
+}
+
+/* ---------- v4: attendance ---------- */
+.attend{
+  background:#fff;border-radius:16px;padding:8px 12px 9px;margin:10px 0 0;
+  box-shadow:0 3px 12px rgba(183,142,108,.10);
+}
+.attend .arow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.attend .arow b{font-size:12px;letter-spacing:-.01em}
+.attend .arow .streak{
+  font-size:10.5px;font-weight:800;color:var(--accent-deep);
+  background:var(--accent-soft);padding:3px 8px;border-radius:99px;white-space:nowrap;
+}
+.att-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
+.att-day{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.att-day .d{font-size:9px;font-weight:700;color:#BCAC9C}
+.att-day .s{
+  width:100%;max-width:30px;aspect-ratio:1/1;border-radius:9px;background:#F8F1E8;
+  display:flex;align-items:center;justify-content:center;font-size:12.5px;line-height:1;
+  color:#D9C7B5;
+}
+.att-day.on .s{background:#FFE9CE;box-shadow:inset 0 0 0 1.5px #FFC77E}
+.att-day.today .d{color:var(--accent-deep)}
+.att-day.today .s{background:#FFD9A8;box-shadow:0 0 0 2px #FFAE5C}
+.att-day.future .s{opacity:.45}
+
+/* ---------- v4: small tiles ---------- */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 0}
+.tile{
+  position:relative;display:flex;align-items:center;gap:9px;text-align:left;
+  background:#fff;border-radius:18px;padding:10px 11px;box-shadow:var(--shadow);
+  transition:transform .12s ease;
+}
+.tile:active{transform:scale(.97)}
+.tile .ic{
+  flex:0 0 auto;width:36px;height:36px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#FFF7EC,#FFE8CE);
+}
+.tile.play .ic{background:linear-gradient(160deg,#EAF7FF,#DFF7F1)}
+.tile .ic svg{display:block;width:26px;height:26px;overflow:visible}
+.tile .tx{min-width:0;flex:1}
+.tile .tx b{display:block;font-size:13px;letter-spacing:-.01em;white-space:nowrap}
+.tile .tx small{
+  display:block;font-size:10px;color:var(--muted);font-weight:600;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.tile .cnt{
+  position:absolute;top:8px;right:9px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;
+  background:var(--ng);color:#fff;font-size:10px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+}
+.mode-card.basic .mode-ico{
+  background:linear-gradient(160deg,#F5F0FF,#EADFFF);
+  box-shadow:inset 0 0 0 1px rgba(150,120,220,.18);
+}
+
+/* ---------- v4: basic day list ---------- */
+#travel{overflow-y:auto}
+.basic-head{margin:6px 0 0;flex:0 0 auto}
+.basic-head h2{margin:0;font-size:19px;letter-spacing:-.02em}
+.basic-head p{margin:5px 0 0;font-size:12px;color:var(--muted);font-weight:600;line-height:1.4}
+.all-btn{
+  width:100%;margin:12px 0 0;height:50px;border-radius:16px;flex:0 0 auto;
+  background:linear-gradient(180deg,#FFBE74,#FFA94F);color:#fff;
+  font-size:15px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 8px 18px rgba(240,145,63,.30);
+}
+.all-btn:active{transform:scale(.98)}
+.all-btn small{display:block;font-size:10.5px;font-weight:700;opacity:.9;margin-top:1px}
+.day-list{display:flex;flex-direction:column;gap:8px;margin:12px 0 14px;flex:0 0 auto}
+.day-row{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  background:#fff;border-radius:16px;padding:10px 12px;
+  box-shadow:0 3px 12px rgba(183,142,108,.09);transition:transform .12s ease;
+}
+.day-row:active{transform:scale(.98)}
+.day-row .dnum{
+  flex:0 0 auto;width:36px;height:36px;border-radius:12px;background:var(--accent-soft);
+  color:var(--accent-deep);font-size:13px;font-weight:800;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;
+}
+.day-row .dnum small{font-size:7.5px;font-weight:800;letter-spacing:.04em;opacity:.8}
+.day-row .dn{flex:1;min-width:0}
+.day-row .dn b{font-size:14px;letter-spacing:-.01em}
+.day-row .dn small{
+  display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.day-row .go{color:#D9C7B5;font-size:20px;font-weight:700}
+.day-row .dnum.emoji{
+  font-size:18px;line-height:1;background:linear-gradient(160deg,#FFF7EC,#FFE8CE);
+  box-shadow:inset 0 0 0 1px rgba(200,150,100,.14);
+}
+
+/* ---------- v4: 하양이 놀이터 ---------- */
+#play{overflow-y:auto}
+#play > *{flex:0 0 auto}
+.play-cat{position:relative;display:flex;align-items:flex-end;justify-content:center;height:196px;margin:4px 0 0}
+.play-cat .cat-wrap{height:192px;width:auto}
+.play-cat .bubble{top:-14px}
+.churu-box{
+  display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;
+  padding:11px 13px;box-shadow:var(--shadow);margin:8px 0 0;
+}
+.churu-num{flex:1;min-width:0;display:flex;flex-direction:column}
+.churu-num .n{font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.05;display:flex;align-items:baseline;gap:4px}
+.churu-num .n em{font-size:13px;font-style:normal;color:var(--muted);font-weight:700}
+.churu-num .l{font-size:10.5px;color:var(--muted);font-weight:700;margin-top:2px}
+.feed-btn{
+  flex:0 0 auto;height:50px;padding:0 15px;border-radius:15px;
+  background:linear-gradient(180deg,#FFBE74,#FFA94F);color:#fff;
+  font-size:14px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 6px 14px rgba(240,145,63,.30);transition:transform .12s ease;
+}
+.feed-btn:active{transform:scale(.96)}
+.feed-btn small{display:block;font-size:9.5px;font-weight:700;opacity:.92;margin-top:1px}
+.feed-btn.off{background:#EFE6DC;color:#A79A8B;box-shadow:none}
+.acc-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 0}
+.acc-card{
+  background:#fff;border-radius:16px;padding:9px 9px 10px;text-align:center;
+  box-shadow:0 3px 12px rgba(183,142,108,.10);border:2px solid transparent;
+}
+.acc-card .pic{height:48px;display:flex;align-items:flex-end;justify-content:center}
+.acc-card .pic svg{display:block;width:52px;height:44px;overflow:visible}
+.acc-card b{display:block;font-size:12.5px;margin-top:3px;letter-spacing:-.01em}
+.acc-card button{
+  width:100%;margin-top:7px;height:32px;border-radius:10px;
+  font-size:11.5px;font-weight:800;background:var(--accent-soft);color:var(--accent-deep);
+  transition:transform .12s ease;
+}
+.acc-card button:active{transform:scale(.96)}
+.acc-card.worn{border-color:#FFC77E;background:#FFFAF2}
+.acc-card.worn button{background:#FFE0BC}
+.acc-card.locked{background:#FCF8F4}
+.acc-card.locked button{background:#F2EAE1;color:#A79A8B}
+.play-hint{margin:10px 0 0;font-size:10.5px;line-height:1.5;color:#B4A697;text-align:center}
+
+/* ---------- v4: empty state ---------- */
+#empty .empty-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:0 6px}
+#empty .cat-wrap{height:172px;width:auto}
+#empty h2{margin:6px 0 0;font-size:19px;letter-spacing:-.02em}
+#empty p{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted);font-weight:600}
+#empty .next-btn{margin-top:10px;max-width:280px}
+
+/* ---------- quiz ---------- */
+#quiz{overflow:hidden}
+.progress{
+  flex:0 0 auto;height:7px;border-radius:99px;background:#F2E5D8;overflow:hidden;margin:2px 0 0;
+}
+.progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FFC77E,#FFAE5C);transition:width .32s ease}
+
+.q-cat-area{
+  flex:1 1 auto;min-height:104px;position:relative;padding-top:26px;
+  display:flex;align-items:center;justify-content:center;
+}
+.q-cat-area .cat-wrap{height:min(30vh,224px);max-height:100%;min-height:96px;width:auto}
+.q-cat-area .bubble{top:0;font-size:12px;max-width:300px;padding:6px 12px}
+.combo{
+  position:absolute;right:2px;top:34px;padding:5px 11px;border-radius:99px;
+  background:#FFF0DF;color:var(--accent-deep);font-size:11.5px;font-weight:800;
+  box-shadow:0 3px 10px rgba(240,145,63,.18);
+  opacity:0;transform:translateY(4px);transition:opacity .2s, transform .2s;pointer-events:none;
+}
+.combo.on{opacity:1;transform:translateY(0)}
+
+.q-card{
+  flex:0 0 auto;background:#fff;border-radius:20px;padding:14px 16px 15px;
+  box-shadow:var(--shadow);margin:4px 0 0;
+}
+.q-label{
+  display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.02em;
+  color:var(--accent-deep);background:var(--accent-soft);
+  padding:4px 9px;border-radius:8px;
+}
+.q-text{
+  margin:9px 0 0;font-size:20px;line-height:1.38;font-weight:800;letter-spacing:-.015em;
+  word-break:keep-all;
+}
+.q-text .blank{
+  display:inline-block;min-width:76px;height:1.1em;vertical-align:-3px;
+  border-bottom:3px solid #FFC77E;border-radius:3px;
+  background:linear-gradient(#FFFBF5,#FFFBF5) padding-box;
+}
+.q-text.en{font-size:18.5px;font-weight:700;letter-spacing:-.005em}
+.q-row{display:flex;align-items:flex-start;gap:8px}
+.q-row .q-text{flex:1}
+.say-btn{
+  flex:0 0 auto;width:40px;height:40px;border-radius:13px;background:var(--accent-soft);
+  display:flex;align-items:center;justify-content:center;font-size:17px;
+  margin-top:6px;transition:transform .12s ease, background .2s;
+}
+.say-btn:active{transform:scale(.9);background:#FFE3C2}
+
+.options{display:flex;flex-direction:column;gap:8px;margin:11px 0 0;flex:0 0 auto}
+.opt{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  background:#fff;border-radius:16px;padding:10px 12px;min-height:52px;
+  box-shadow:0 3px 12px rgba(183,142,108,.10);
+  border:2px solid transparent;
+  transition:transform .1s ease, border-color .18s, background .18s;
+}
+.opt:active{transform:scale(.985)}
+.opt .key{
+  flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:#F6EFE7;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:#A79A8B;
+}
+.opt .txt{font-size:15px;line-height:1.3;font-weight:650;letter-spacing:-.01em;word-break:keep-all}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.correct .key{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--ng);background:var(--ng-soft)}
+.opt.wrong .key{background:var(--ng);color:#fff}
+.opt.dim{opacity:.5}
+.sheet-open .options{pointer-events:none}
+.sheet-open .q-card{opacity:.45}
+.q-card{transition:opacity .22s ease}
+
+/* ---------- sheet ---------- */
+.sheet{
+  position:absolute;left:0;right:0;bottom:0;
+  background:#fff;border-radius:26px 26px 0 0;
+  box-shadow:0 -10px 40px rgba(140,105,75,.20);
+  padding:10px 20px calc(18px + env(safe-area-inset-bottom));
+  transform:translateY(110%);
+  transition:transform .3s cubic-bezier(.22,.9,.28,1);
+  max-height:70dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  z-index:30;
+}
+.sheet.up{transform:translateY(0)}
+.sheet .handle{width:40px;height:4px;border-radius:99px;background:#E9DCCE;margin:0 auto 10px}
+.sheet .head{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.sheet .head .mark{
+  width:26px;height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-size:15px;color:#fff;flex:0 0 auto;
+}
+.sheet.good .head{color:var(--ok)}
+.sheet.good .mark{background:var(--ok)}
+.sheet.bad .head{color:var(--ng)}
+.sheet.bad .mark{background:var(--ng)}
+.sheet .msg{margin:7px 0 0;font-size:13px;line-height:1.45;color:#6F6579;font-weight:600}
+.sheet .ans{
+  display:flex;align-items:center;gap:8px;margin:12px 0 0;
+  background:#FBF6F0;border-radius:14px;padding:10px 12px;
+}
+.sheet .ans .en{font-size:14.5px;font-weight:750;line-height:1.35;flex:1;letter-spacing:-.005em}
+.sheet .ans .ko{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.sheet .ans .pron{font-size:11px;color:#BF9468;font-weight:700;margin-top:3px;letter-spacing:.01em}
+.sheet .ans .say-btn{width:36px;height:36px;margin:0;background:#FFE9CE;font-size:16px}
+.chunks{display:flex;flex-direction:column;gap:7px;margin:12px 0 0}
+.chunk{display:flex;gap:9px;align-items:flex-start}
+.chunk .n{
+  flex:0 0 auto;width:19px;height:19px;border-radius:50%;background:#FFE9CE;color:#C07A2E;
+  font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.chunk .c{font-size:12.5px;line-height:1.42;font-weight:600;color:#5B5265}
+.chunk .c b{font-weight:800;color:var(--ink)}
+.extra{
+  margin:11px 0 0;font-size:11.5px;line-height:1.45;color:#8B7F97;
+  background:#FFF8EF;border-radius:12px;padding:9px 11px;font-weight:600;border:1px dashed #F5DDBE;
+}
+.next-btn{
+  width:100%;margin:16px 0 0;height:54px;border-radius:17px;
+  background:linear-gradient(180deg,#FFBE74,#FFA94F);
+  color:#fff;font-size:16.5px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 8px 18px rgba(240,145,63,.32);
+  transition:transform .12s ease, box-shadow .2s;
+}
+.next-btn:active{transform:scale(.975);box-shadow:0 4px 12px rgba(240,145,63,.30)}
+
+/* ---------- result ---------- */
+#result{overflow-y:auto}
+#result > *{flex:0 0 auto}
+.res-cat{position:relative;display:flex;justify-content:center;align-items:flex-end;height:186px;margin-top:2px}
+.res-cat .cat-wrap{height:182px;width:auto}
+.res-title{text-align:center;margin:8px 0 0}
+.res-title h2{margin:0;font-size:21px;letter-spacing:-.02em}
+.res-title p{margin:6px 0 0;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.4}
+.res-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}
+.res-stats .stat{padding:11px 5px;border-radius:16px}
+.res-stats .stat .v{font-size:19px}
+.record{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  margin:10px 0 0;font-size:12px;font-weight:700;color:#9A8D7D;
+}
+.record .new{
+  background:#FFF0DF;color:var(--accent-deep);padding:2px 8px;border-radius:8px;
+  font-size:10.5px;font-weight:800;
+}
+.missed{margin:18px 0 0}
+.missed h3{
+  margin:0 0 8px;font-size:12.5px;font-weight:800;color:#8E8494;
+  display:flex;align-items:center;gap:6px;
+}
+.miss-item{
+  display:flex;align-items:center;gap:9px;background:#fff;border-radius:15px;
+  padding:11px 12px;margin-bottom:7px;box-shadow:0 3px 12px rgba(183,142,108,.09);
+}
+.miss-item .t{flex:1;min-width:0}
+.miss-item .e{font-size:13.5px;font-weight:750;line-height:1.3}
+.miss-item .k{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
+.miss-item .say-btn{width:34px;height:34px;margin:0;background:var(--accent-soft);font-size:15px}
+.res-btns{display:flex;flex-direction:column;gap:9px;margin:14px 0 0}
+.ghost-btn{
+  width:100%;height:50px;border-radius:16px;background:#fff;
+  font-size:15px;font-weight:750;color:#6F6579;
+  box-shadow:0 3px 12px rgba(183,142,108,.10);
+  transition:transform .12s ease;
+}
+.ghost-btn:active{transform:scale(.98)}
+#againBtn{
+  background:linear-gradient(180deg,#FFBE74,#FFA94F);color:#fff;
+  box-shadow:0 8px 18px rgba(240,145,63,.30);
+}
+
+/* ---------- cat animation ---------- */
+.cat-wrap{cursor:pointer;transition:transform .14s cubic-bezier(.3,.8,.3,1)}
+.cat-wrap:active{transform:scale(.965)}
+.tail{transform-box:view-box;transform-origin:182px 176px;animation:tailWag 2.9s ease-in-out infinite}
+@keyframes tailWag{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(13deg)}}
+.eyes-open{transform-box:fill-box;transform-origin:center;animation:blink 4.4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
+.paw{transform-box:fill-box;transform-origin:center;animation:pawWiggle 2.4s ease-in-out infinite}
+.paw-r{animation-delay:.55s}
+@keyframes pawWiggle{0%,100%{transform:translateY(0) rotate(0deg)}45%{transform:translateY(-3px) rotate(-4deg)}70%{transform:translateY(0) rotate(1.5deg)}}
+.cat .head{transform-box:fill-box;transform-origin:center bottom;animation:headBob 4.2s ease-in-out infinite}
+@keyframes headBob{0%,100%{transform:rotate(-1.4deg) translateY(0)}50%{transform:rotate(1.4deg) translateY(-1.6px)}}
+.spark{transform-box:fill-box;transform-origin:center;animation:twinkle 3s ease-in-out infinite}
+.spark.s2{animation-delay:.9s}
+.spark.s3{animation-delay:1.7s}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.35) rotate(0deg)}45%{opacity:1;transform:scale(1) rotate(18deg)}72%{opacity:.7;transform:scale(.85) rotate(27deg)}}
+.heart{transform-box:fill-box;transform-origin:center;animation:heartFloat 4.8s ease-in-out infinite}
+.heart.h2{animation-delay:2.3s}
+@keyframes heartFloat{0%,100%{opacity:0;transform:translateY(4px) scale(.7)}40%{opacity:.95;transform:translateY(-6px) scale(1)}76%{opacity:.45;transform:translateY(-11px) scale(.95)}}
+.eyes-happy,.eyes-wink,.mouth-open,.sad-brows{display:none}
+.acc{display:none}
+.cat-wrap[data-acc="ribbon"] .acc-ribbon{display:block}
+.cat-wrap[data-acc="glasses"] .acc-glasses{display:block}
+.cat-wrap[data-acc="beret"] .acc-beret{display:block}
+.cat-wrap[data-acc="crown"] .acc-crown{display:block}
+.ear{transform-box:view-box;transition:transform .38s cubic-bezier(.3,.8,.3,1)}
+.ear-l{transform-origin:104px 48px}
+.ear-r{transform-origin:156px 48px}
+.cat-wrap.happy .eyes-open{display:none}
+.cat-wrap.happy .eyes-happy{display:block}
+.cat-wrap.happy .eyes-wink{display:none}
+.cat-wrap.happy .mouth-idle{display:none}
+.cat-wrap.happy .mouth-open{display:block}
+.cat-wrap.happy .tail{animation-duration:.5s}
+.cat-wrap.happy .cat-body{animation:catJump .7s ease-out 2}
+@keyframes catJump{
+  0%{transform:translateY(0)}
+  26%{transform:translateY(-17px)}
+  52%{transform:translateY(0)}
+  68%{transform:translateY(-8px)}
+  100%{transform:translateY(0)}
+}
+.cat-wrap.wink .eyes-open{display:none}
+.cat-wrap.wink .eyes-wink{display:block}
+.cat-wrap.wink .eyes-happy{display:none}
+.cat-wrap.wink .mouth-idle{display:none}
+.cat-wrap.wink .mouth-open{display:block}
+.cat-wrap.wink .ear-l{transform:rotate(-12deg)}
+.cat-wrap.wink .ear-r{transform:rotate(15deg)}
+.cat-wrap.wink .head{animation:headTilt .62s ease-in-out}
+.cat-wrap.wink .paw{animation-duration:.7s}
+@keyframes headTilt{0%{transform:rotate(0)}45%{transform:rotate(5deg) translateY(-2px)}100%{transform:rotate(0)}}
+.cat-wrap.sad .ear-l{transform:rotate(-19deg)}
+.cat-wrap.sad .ear-r{transform:rotate(19deg)}
+.cat-wrap.sad .tail{animation-duration:6s}
+.cat-wrap.sad .blush{opacity:.35}
+.cat-wrap.sad .sad-brows{display:block}
+.cat-wrap.sad .head{animation:none}
+
+.pop{
+  position:fixed;font-size:22px;pointer-events:none;z-index:60;
+  animation:floatUp 1.15s ease-out forwards;
+  will-change:transform,opacity;
+}
+@keyframes floatUp{
+  0%{transform:translate(-50%,0) scale(.5);opacity:0}
+  22%{opacity:1}
+  100%{transform:translate(-50%,-96px) scale(1.15);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .tail,.eyes-open,.paw,.cat .head,.cat-wrap.happy .cat-body{animation:none}
+  .spark,.heart{animation:none;opacity:.9}
+}
+
+/* tiny screens */
+@media (max-height:720px){
+  .cat-stage{min-height:170px;margin-top:20px}
+  .cat-wrap{height:170px}
+  .hero h1{font-size:21px;margin-top:2px}
+  .hero .sub{margin-top:4px}
+  .stats{margin-top:10px}
+  .modes{margin-top:11px}
+  .q-cat-area .cat-wrap{height:132px}
+  .q-text{font-size:18px}
+  .opt{min-height:52px;padding:10px 12px}
+  .opt .txt{font-size:14.5px}
+  .foot{margin-top:10px}
+}
+</style>
+<script src="tts-bridge.js"></script>
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= HOME ================= -->
+  <section class="screen on" id="home">
+    <div class="topbar">
+      <div class="brand">🐾 WHITE CAT ENGLISH</div>
+      <div class="spacer"></div>
+      <button class="icon-btn sound-btn" aria-label="소리 켜기 끄기" aria-pressed="true"></button>
+    </div>
+
+    <div class="home-body">
+    <div class="cat-stage">
+      <div class="bubble" id="homeBubble">안녕, 나는 하양이야. 오늘도 영어 한마디 해 볼까?</div>
+      <div class="cat-wrap" id="homeCat" role="button" tabindex="0" aria-label="고양이를 쓰다듬으면 한마디 해요">
+        <!--CAT-->
+      </div>
+    </div>
+
+    <div class="hero">
+      <p class="kicker">White Cat English Quiz</p>
+      <h1>하얀 고양이의 <span>영어 한마디</span></h1>
+      <p class="sub">한 문제 맞힐 때마다 츄르가 하나씩 쌓여요</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="v" id="stChuru">0</div><div class="l">보유 츄르</div></div>
+      <div class="stat"><div class="v" id="stTotal">0</div><div class="l">누적 츄르</div></div>
+      <div class="stat"><div class="v" id="stStreak">0</div><div class="l">연속 출석</div></div>
+    </div>
+
+    <div class="attend" id="attendCard">
+      <div class="arow"><b>이번 주 출석 도장</b><span class="streak" id="attStreak">오늘부터 시작</span></div>
+      <div class="att-days" id="attDays"></div>
+    </div>
+
+    <div class="modes">
+      <button class="mode-card" id="modeReview">
+        <span class="mode-ico" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <rect x="8.5" y="5.5" width="27" height="34" rx="6" fill="#FFF6E8" stroke="#EFA65A" stroke-width="2.2"/>
+            <path d="M15 15.5h14M15 22h10.5M15 28.5h7" stroke="#E9A867" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="33" cy="33.5" r="8.4" fill="#7BD3B0" stroke="#4FB78F" stroke-width="2"/>
+            <path d="M29.2 33.6l2.8 2.9 5-5.6" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <g transform="translate(38.5 9.5)">
+              <path d="M0 -6.2 L1.8 -1.8 L6.2 0 L1.8 1.8 L0 6.2 L-1.8 1.8 L-6.2 0 L-1.8 -1.8 Z" fill="#FFC24D" stroke="#F0A32B" stroke-width="1.1" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </span>
+        <span class="mode-text"><b>내가 배운 표현 복습</b><small id="subReview">최근에 익힌 20문장</small></span>
+        <span class="mode-go">›</span>
+      </button>
+      <button class="mode-card travel" id="modeTravel">
+        <span class="mode-ico" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <defs><clipPath id="tvlClip"><circle cx="18.5" cy="29.5" r="12.6"/></clipPath></defs>
+            <circle cx="18.5" cy="29.5" r="12.6" fill="#CFEBFB"/>
+            <g clip-path="url(#tvlClip)">
+              <path d="M8 25 q5 -4 9 -1 q3 2 0 4 q-4 2 -9 0 z" fill="#8FE3D2"/>
+              <path d="M18 33 q6 -3 10 0 q1 4 -4 5 q-5 1 -6 -2 z" fill="#8FE3D2"/>
+              <path d="M24 18 q4 -1 5 2 q-1 3 -5 2 z" fill="#8FE3D2"/>
+            </g>
+            <circle cx="18.5" cy="29.5" r="12.6" fill="none" stroke="#5FB4E4" stroke-width="2.2"/>
+            <ellipse cx="18.5" cy="29.5" rx="5.4" ry="12.6" fill="none" stroke="#5FB4E4" stroke-width="1.5" opacity=".65"/>
+            <path d="M6.2 24.5h24.6M6.2 34.5h24.6" stroke="#5FB4E4" stroke-width="1.5" opacity=".65"/>
+            <g transform="translate(34 0) rotate(40)">
+              <path d="M21 16v-2l-8-5V3.5C13 2.67 12.33 2 11.5 2S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="scale(0.86)" fill="#FFFFFF" stroke="#3F9FD4" stroke-width="2" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </span>
+        <span class="mode-text"><b>해외여행 생존 영어</b><small id="subTravel">상황별 6가지 · 45문장</small></span>
+        <span class="mode-go">›</span>
+      </button>
+    </div>
+
+    <div class="tiles">
+      <button class="tile wrong" id="tileWrong">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <rect x="9" y="5.5" width="25" height="32" rx="6" fill="#FFF1F3" stroke="#E88292" stroke-width="2.2"/>
+            <path d="M15 15h13M15 21h8.5" stroke="#E88292" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="31" cy="32" r="8.6" fill="#F26B6B" stroke="#D85555" stroke-width="2"/>
+            <path d="M27.9 28.9l6.2 6.2M34.1 28.9l-6.2 6.2" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="tx"><b>오답 노트</b><small id="subWrong">틀린 문제가 없어요</small></span>
+        <span class="cnt" id="wrongCnt" style="display:none">0</span>
+      </button>
+      <button class="tile play" id="tilePlay">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <rect x="16" y="15" width="16" height="26" rx="7" fill="#EAF7FF" stroke="#5FB4E4" stroke-width="2.2"/>
+            <path d="M16 23h16" stroke="#5FB4E4" stroke-width="2"/>
+            <circle cx="24" cy="13" r="4.4" fill="#FFC24D" stroke="#E4A23D" stroke-width="1.8"/>
+            <path d="M24 8.4c1.9-3.4 6.6-2.4 6 1.2-.4 2.4-4.1 3-6 1.1z" fill="#FF8FA3" stroke="#E76A82" stroke-width="1.4"/>
+          </svg>
+        </span>
+        <span class="tx"><b>하양이 놀이터</b><small>츄르 주기 · 꾸미기</small></span>
+      </button>
+    </div>
+    </div>
+
+    <p class="foot">발음 듣기는 휴대폰 기본 영어 음성으로 재생돼요.<br>인터넷 없이도 그대로 동작해요.</p>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section class="screen" id="quiz">
+    <div class="topbar">
+      <button class="icon-btn" id="quitBtn" aria-label="그만두고 처음으로">🏠</button>
+      <div class="spacer"></div>
+      <div class="counter" id="counter"><b>1</b> / 12</div>
+      <div class="churu-pill" id="churuPill" aria-label="보유 츄르"><span>🍗</span><b>0</b></div>
+      <div class="spacer"></div>
+      <button class="icon-btn sound-btn" aria-label="소리 켜기 끄기" aria-pressed="true"></button>
+    </div>
+    <div class="progress"><i id="progBar"></i></div>
+
+    <div class="q-cat-area">
+      <div class="bubble show" id="qBubble">잘 보고 골라 봐!</div>
+      <div class="combo" id="comboBadge">🔥 2연속</div>
+      <div class="cat-wrap" id="qCat">
+        <!--CAT-->
+      </div>
+    </div>
+
+    <div class="q-card">
+      <span class="q-label" id="qLabel">뜻 → 영어</span>
+      <div class="q-row">
+        <p class="q-text" id="qText">-</p>
+        <button class="say-btn" id="qSay" aria-label="발음 듣기" style="display:none">🔊</button>
+      </div>
+    </div>
+
+    <div class="options" id="options"></div>
+
+    <div class="sheet" id="sheet">
+      <div class="handle"></div>
+      <div class="head"><span class="mark" id="shMark">✓</span><span id="shTitle">정답이야!</span></div>
+      <p class="msg" id="shMsg"></p>
+      <div class="ans">
+        <div style="flex:1;min-width:0">
+          <div class="en" id="shEn"></div>
+          <div class="ko" id="shKo"></div>
+          <div class="pron" id="shPron" style="display:none"></div>
+        </div>
+        <button class="say-btn" id="shSay" aria-label="발음 듣기">🔊</button>
+      </div>
+      <div class="chunks" id="shChunks"></div>
+      <div class="extra" id="shExtra" style="display:none"></div>
+      <button class="next-btn" id="nextBtn">다음 문제</button>
+    </div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section class="screen" id="result">
+    <div class="topbar">
+      <button class="icon-btn" id="resHome" aria-label="처음으로">🏠</button>
+      <div class="spacer"></div>
+      <button class="icon-btn sound-btn" aria-label="소리 켜기 끄기" aria-pressed="true"></button>
+    </div>
+
+    <div class="res-cat">
+      <div class="cat-wrap happy" id="resCat">
+        <!--CAT-->
+      </div>
+    </div>
+
+    <div class="res-title">
+      <h2 id="resHead">잘했어!</h2>
+      <p id="resSub"></p>
+    </div>
+
+    <div class="res-stats">
+      <div class="stat"><div class="v" id="resChuru">0</div><div class="l">모은 츄르</div></div>
+      <div class="stat"><div class="v" id="resScore">0/12</div><div class="l">맞힌 문제</div></div>
+      <div class="stat"><div class="v" id="resCombo">0</div><div class="l">최고 연속</div></div>
+    </div>
+
+    <div class="record" id="resRecord"></div>
+    <div class="record" id="resNote" style="display:none"></div>
+
+    <div class="res-btns">
+      <button class="ghost-btn" id="againBtn">한 번 더 하기</button>
+      <button class="ghost-btn" id="wrongBtn" style="display:none">틀린 문제 다시 풀기</button>
+      <button class="ghost-btn" id="otherBtn">다른 모드 고르기</button>
+    </div>
+
+    <div class="missed" id="missedBox" style="display:none">
+      <h3>🐾 한 번 더 보면 좋은 표현</h3>
+      <div id="missList"></div>
+    </div>
+
+
+  </section>
+
+  <!-- ================= TRAVEL (해외여행 생존 영어 · 상황별) ================= -->
+  <section class="screen" id="travel">
+    <div class="topbar">
+      <button class="icon-btn" id="travelBack" aria-label="처음으로">🏠</button>
+      <div class="spacer"></div>
+      <div class="brand">해외여행 생존 영어</div>
+      <div class="spacer"></div>
+      <button class="icon-btn sound-btn" aria-label="소리 켜기 끄기" aria-pressed="true"></button>
+    </div>
+
+    <div class="basic-head">
+      <h2>상황을 골라서 풀어 봐요</h2>
+      <p>여행지에서 바로 쓰는 한마디예요. 급한 상황부터 골라도 좋아요.</p>
+    </div>
+
+    <button class="all-btn" id="travelAll">전체 문장 한 번에<small id="travelAllSub">상황 6가지 · 45문장 몰아서 풀기</small></button>
+
+    <div class="day-list" id="catList"></div>
+  </section>
+
+  <!-- ================= PLAY (하양이 놀이터) ================= -->
+  <section class="screen" id="play">
+    <div class="topbar">
+      <button class="icon-btn" id="playBack" aria-label="처음으로">🏠</button>
+      <div class="spacer"></div>
+      <div class="brand">하양이 놀이터</div>
+      <div class="spacer"></div>
+      <button class="icon-btn sound-btn" aria-label="소리 켜기 끄기" aria-pressed="true"></button>
+    </div>
+
+    <div class="play-cat">
+      <div class="bubble show" id="playBubble">츄르 줄래? 냥~</div>
+      <div class="cat-wrap" id="playCat" role="button" tabindex="0" aria-label="고양이에게 츄르를 주면 기뻐해요">
+        <!--CAT-->
+      </div>
+    </div>
+
+    <div class="churu-box">
+      <div class="churu-num">
+        <div class="n"><span id="playChuru">0</span><em>츄르</em></div>
+        <div class="l">누적 <span id="playTotal">0</span>츄르 · 문제 하나 맞힐 때마다 +1</div>
+      </div>
+      <button class="feed-btn" id="feedBtn">🍗 츄르 주기<small>2츄르</small></button>
+    </div>
+
+    <div class="acc-grid" id="accGrid"></div>
+    <p class="play-hint">한 번 산 아이템은 계속 쓸 수 있어요.<br>착용하면 모든 화면의 하양이에게 바로 적용돼요.</p>
+  </section>
+
+  <!-- ================= EMPTY (오답 노트 비었을 때) ================= -->
+  <section class="screen" id="empty">
+    <div class="topbar">
+      <button class="icon-btn" id="emptyBack" aria-label="처음으로">🏠</button>
+      <div class="spacer"></div>
+      <div class="brand">오답 노트</div>
+      <div class="spacer"></div>
+      <button class="icon-btn sound-btn" aria-label="소리 켜기 끄기" aria-pressed="true"></button>
+    </div>
+    <div class="empty-body">
+      <div class="cat-wrap sad" id="emptyCat"><!--CAT--></div>
+      <h2>오답 노트가 비었어요</h2>
+      <p>퀴즈에서 틀린 문장이 생기면<br>여기에 모아 두고 다시 풀 수 있어요.</p>
+      <button class="next-btn" id="emptyGo">퀴즈 풀러 가기</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="fx"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------------- cat drawing ---------------- */
+  var CAT_SVG = ''
+  + '<svg class="cat" viewBox="0 0 260 220" aria-hidden="true">'
+  +   '<g class="cat-body">'
+  +     '<g class="tail">'
+  +       '<path d="M176 178 C214 190 244 164 228 134 C222 122 227 113 235 109" fill="none" stroke="#EADDD3" stroke-width="26" stroke-linecap="round"/>'
+  +       '<path d="M176 178 C214 190 244 164 228 134 C222 122 227 113 235 109" fill="none" stroke="#FFFFFF" stroke-width="19" stroke-linecap="round"/>'
+  +     '</g>'
+  +     '<ellipse cx="130" cy="176" rx="62" ry="42" fill="#FFFFFF" stroke="#EADDD3" stroke-width="3"/>'
+  +     '<ellipse cx="130" cy="186" rx="32" ry="24" fill="#FFF9F2"/>'
+  +     '<path d="M114 152 Q121 159 128 152 Q135 159 142 152" fill="none" stroke="#EFE2D6" stroke-width="2.6" stroke-linecap="round"/>'
+  +     '<g class="paw paw-l">'
+  +       '<ellipse cx="102" cy="207" rx="18" ry="11" fill="#FFFFFF" stroke="#EADDD3" stroke-width="3"/>'
+  +       '<path d="M96 204 q1 6 -1 9 M102 203 q1 6 0 10 M108 204 q0 6 1 9" fill="none" stroke="#E7D9CD" stroke-width="2" stroke-linecap="round"/>'
+  +     '</g>'
+  +     '<g class="paw paw-r">'
+  +       '<ellipse cx="158" cy="207" rx="18" ry="11" fill="#FFFFFF" stroke="#EADDD3" stroke-width="3"/>'
+  +       '<path d="M152 204 q1 6 -1 9 M158 203 q1 6 0 10 M164 204 q0 6 1 9" fill="none" stroke="#E7D9CD" stroke-width="2" stroke-linecap="round"/>'
+  +     '</g>'
+  +     '<g class="head">'
+  +       '<g class="ear ear-l">'
+  +         '<path d="M82 78 L69 26 Q67 15 79 21 L116 48 Z" fill="#FFFFFF" stroke="#EADDD3" stroke-width="3" stroke-linejoin="round"/>'
+  +         '<path d="M86 63 L80 38 L104 53 Z" fill="#FFC9D2"/>'
+  +       '</g>'
+  +       '<g class="ear ear-r">'
+  +         '<path d="M178 78 L191 26 Q193 15 181 21 L144 48 Z" fill="#FFFFFF" stroke="#EADDD3" stroke-width="3" stroke-linejoin="round"/>'
+  +         '<path d="M174 63 L180 38 L156 53 Z" fill="#FFC9D2"/>'
+  +       '</g>'
+  +       '<circle cx="130" cy="94" r="58" fill="#FFFFFF" stroke="#EADDD3" stroke-width="3"/>'
+  +       '<path d="M118 37 q3 10 0 16 M130 35 q3 11 0 17 M142 37 q3 10 0 16" fill="none" stroke="#F4E7DB" stroke-width="3.4" stroke-linecap="round"/>'
+  +       '<ellipse class="blush" cx="95" cy="113" rx="13" ry="7.2" fill="#FFC9D2" opacity=".8"/>'
+  +       '<ellipse class="blush" cx="165" cy="113" rx="13" ry="7.2" fill="#FFC9D2" opacity=".8"/>'
+  +       '<g class="sad-brows" stroke="#3B3546" stroke-width="3.4" stroke-linecap="round">'
+  +         '<path d="M97 85.5 L111 79.5"/><path d="M163 85.5 L149 79.5"/>'
+  +       '</g>'
+  +       '<g class="eyes-open">'
+  +         '<ellipse cx="106" cy="94" rx="10.4" ry="12.4" fill="#3B3546"/>'
+  +         '<ellipse cx="154" cy="94" rx="10.4" ry="12.4" fill="#3B3546"/>'
+  +         '<circle cx="109.7" cy="89.2" r="4.1" fill="#FFFFFF"/>'
+  +         '<circle cx="157.7" cy="89.2" r="4.1" fill="#FFFFFF"/>'
+  +         '<circle cx="102.5" cy="99.6" r="2" fill="#FFFFFF" opacity=".9"/>'
+  +         '<circle cx="150.5" cy="99.6" r="2" fill="#FFFFFF" opacity=".9"/>'
+  +       '</g>'
+  +       '<g class="eyes-happy">'
+  +         '<path d="M96 97 Q106 85 116 97" fill="none" stroke="#3B3546" stroke-width="5.6" stroke-linecap="round"/>'
+  +         '<path d="M144 97 Q154 85 164 97" fill="none" stroke="#3B3546" stroke-width="5.6" stroke-linecap="round"/>'
+  +       '</g>'
+  +       '<g class="eyes-wink">'
+  +         '<path d="M99 97 Q106 103.6 113 97" fill="none" stroke="#3B3546" stroke-width="4.8" stroke-linecap="round"/>'
+  +         '<ellipse cx="154" cy="94" rx="10.4" ry="12.4" fill="#3B3546"/>'
+  +         '<circle cx="157.7" cy="89.2" r="4.1" fill="#FFFFFF"/>'
+  +         '<circle cx="150.5" cy="99.6" r="2" fill="#FFFFFF" opacity=".9"/>'
+  +         '<path d="M171 74 L173 79.6 L178.6 81.6 L173 83.6 L171 89.2 L169 83.6 L163.4 81.6 L169 79.6 Z" fill="#FFD166"/>'
+  +       '</g>'
+  +       '<path d="M124.6 108.2 Q130 105.2 135.4 108.2 Q132.9 115 130 115.6 Q127.1 115 124.6 108.2 Z" fill="#F08C9E"/>'
+  +       '<g class="mouth-idle">'
+  +         '<path d="M130 116.4 Q125.4 122.6 120.4 120.4 M130 116.4 Q134.6 122.6 139.6 120.4" fill="none" stroke="#3B3546" stroke-width="3" stroke-linecap="round"/>'
+  +       '</g>'
+  +       '<g class="mouth-open">'
+  +         '<path d="M117 117.6 Q130 136 143 117.6 Z" fill="#5A4150"/>'
+  +         '<path d="M123.6 126.4 Q130 133.4 136.4 126.4 Q130 121.8 123.6 126.4 Z" fill="#FF9FB0"/>'
+  +       '</g>'
+  +       '<g stroke="#DCCEC2" stroke-width="2.6" stroke-linecap="round">'
+  +         '<path d="M94 106 L61 100"/><path d="M94 114 L63 120"/>'
+  +         '<path d="M166 106 L199 100"/><path d="M166 114 L197 120"/>'
+  +       '</g>'
+  +       '<g class="acc acc-ribbon">'
+  +         '<path d="M130 45 C117 31 97 31 93.5 41.5 C90 52.5 112 55.5 130 48.5 Z" fill="#FF8FA3" stroke="#E76A82" stroke-width="2.4" stroke-linejoin="round"/>'
+  +         '<path d="M130 45 C143 31 163 31 166.5 41.5 C170 52.5 148 55.5 130 48.5 Z" fill="#FF8FA3" stroke="#E76A82" stroke-width="2.4" stroke-linejoin="round"/>'
+  +         '<circle cx="130" cy="46.5" r="6.6" fill="#FF6F8B" stroke="#E76A82" stroke-width="2.2"/>'
+  +         '<circle cx="127.6" cy="44" r="1.9" fill="#FFDCE4"/>'
+  +       '</g>'
+  +       '<g class="acc acc-glasses">'
+  +         '<path d="M93.5 88.5 L78 82" stroke="#2C2A3C" stroke-width="3.4" stroke-linecap="round"/>'
+  +         '<path d="M166.5 88.5 L182 82" stroke="#2C2A3C" stroke-width="3.4" stroke-linecap="round"/>'
+  +         '<rect x="92" y="83.5" width="32" height="21.5" rx="10" fill="#43405A" stroke="#2C2A3C" stroke-width="2.4"/>'
+  +         '<rect x="136" y="83.5" width="32" height="21.5" rx="10" fill="#43405A" stroke="#2C2A3C" stroke-width="2.4"/>'
+  +         '<path d="M124 92.5 Q130 87.5 136 92.5" fill="none" stroke="#2C2A3C" stroke-width="3.2" stroke-linecap="round"/>'
+  +         '<path d="M97.5 89 Q104 86 110 87.4" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>'
+  +         '<path d="M141.5 89 Q148 86 154 87.4" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>'
+  +       '</g>'
+  +       '<g class="acc acc-beret">'
+  +         '<g transform="rotate(-8 126 43)">'
+  +           '<ellipse cx="126" cy="43" rx="49" ry="21" fill="#8E7BE0" stroke="#6E5BC4" stroke-width="2.6"/>'
+  +           '<ellipse cx="126" cy="50" rx="31" ry="8" fill="#6E5BC4" opacity=".4"/>'
+  +         '</g>'
+  +         '<circle cx="128" cy="21.5" r="5.4" fill="#B6A6F2" stroke="#6E5BC4" stroke-width="2.2"/>'
+  +       '</g>'
+  +       '<g class="acc acc-crown">'
+  +         '<path d="M100 45 L104 26 L118 37 L130 22 L142 37 L156 26 L160 45 Z" fill="#FFD166" stroke="#E4A23D" stroke-width="2.6" stroke-linejoin="round"/>'
+  +         '<path d="M100 45 H160" stroke="#E4A23D" stroke-width="2.6" stroke-linecap="round"/>'
+  +         '<circle cx="130" cy="31" r="3.2" fill="#FF8FA3"/>'
+  +         '<circle cx="110" cy="37" r="2.2" fill="#7BD3B0"/>'
+  +         '<circle cx="150" cy="37" r="2.2" fill="#7BD3B0"/>'
+  +       '</g>'
+  +     '</g>'
+  +     '<path d="M99 143 Q130 168 161 143" fill="none" stroke="#FFB86B" stroke-width="9" stroke-linecap="round"/>'
+  +     '<circle cx="130" cy="163" r="8.6" fill="#FFD166" stroke="#E4A23D" stroke-width="2"/>'
+  +     '<circle cx="127.2" cy="160.2" r="2.4" fill="#FFF6D6"/>'
+  +     '<g transform="translate(30 60)"><path class="spark" d="M0 -8 L2.2 -2.2 L8 0 L2.2 2.2 L0 8 L-2.2 2.2 L-8 0 L-2.2 -2.2 Z" fill="#FFD166"/></g>'
+  +     '<g transform="translate(234 62)"><path class="spark s2" d="M0 -6 L1.7 -1.7 L6 0 L1.7 1.7 L0 6 L-1.7 1.7 L-6 0 L-1.7 -1.7 Z" fill="#8FD8C7"/></g>'
+  +     '<g transform="translate(220 150)"><path class="spark s3" d="M0 -5.4 L1.5 -1.5 L5.4 0 L1.5 1.5 L0 5.4 L-1.5 1.5 L-5.4 0 L-1.5 -1.5 Z" fill="#FFC1CE"/></g>'
+  +     '<g transform="translate(42 146)"><path class="heart" d="M0 2.2 C-1.6 -3.2 -8.4 -3.2 -8.4 1.4 C-8.4 6 -3 9.4 0 12.4 C3 9.4 8.4 6 8.4 1.4 C8.4 -3.2 1.6 -3.2 0 2.2 Z" fill="#FFB3C1"/></g>'
+  +     '<g transform="translate(230 106)"><path class="heart h2" d="M0 1.6 C-1.2 -2.4 -6.2 -2.4 -6.2 1 C-6.2 4.4 -2.2 7 0 9.2 C2.2 7 6.2 4.4 6.2 1 C6.2 -2.4 1.2 -2.4 0 1.6 Z" fill="#FFC8D4"/></g>'
+  +   '</g>'
+  + '</svg>';
+
+  var holders = document.querySelectorAll('.cat-wrap');
+  for (var i = 0; i < holders.length; i++) { holders[i].innerHTML = CAT_SVG; }
+
+  /* ---------------- cat tap play ---------------- */
+  var TAP_LINES = [
+    '냥! 오늘도 한 문제?',
+    '츄르 벌러 가자!',
+    '잘하고 있어 🐾',
+    '같이 하면 더 재밌어, 냥~',
+    '영어 한마디, 나랑 해 볼래?'
+  ];
+  function sparkleAt(el, glyphs){
+    var fx = document.getElementById('fx');
+    if(!el || !fx) return;
+    var r = el.getBoundingClientRect();
+    for(var i = 0; i < 5; i++){
+      (function(i){
+        var s = document.createElement('span');
+        s.className = 'pop';
+        s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+        s.style.fontSize = '18px';
+        s.style.left = (r.left + r.width * (0.06 + Math.random() * 0.88)) + 'px';
+        s.style.top = (r.top + r.height * (0.02 + Math.random() * 0.18)) + 'px';
+        s.style.animationDelay = (i * 55) + 'ms';
+        fx.appendChild(s);
+        setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); }, 1600);
+      })(i);
+    }
+  }
+  function catTap(wrap, onTalk){
+    if(!wrap) return;
+    function poke(){
+      if(wrap.getAttribute('data-winking') === '1') return;
+      wrap.setAttribute('data-winking', '1');
+      wrap.classList.add('wink');
+      sparkleAt(wrap, ['💗','✨','⭐','💛']);
+      if(onTalk) onTalk();
+      setTimeout(function(){
+        wrap.classList.remove('wink');
+        wrap.setAttribute('data-winking', '0');
+      }, 1600);
+    }
+    wrap.addEventListener('click', poke);
+    wrap.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); poke(); }
+    });
+  }
+
+  /* ---------------- questions ---------------- */
+  /* v5: 2026-12-01 오늘 새로 배운 문장 (복습 맨 앞 + 🤝 약속·소통 카테고리) */
+  var NEW_Q = [
+    /* 오늘의 일상 영어 3문장 */
+    { cat:'talk', type:'ko', label:'뜻 → 영어', q:'화요일은 일주일 중 제일 힘든 날이야.',
+      en:'Tuesday is the hardest day of the week.', ko:'화요일은 일주일 중 제일 힘든 날이야.',
+      opts:['Tuesday is the hardest day of the week.','Tuesday is the hardest day of week.','Tuesday is a hardest day of the week.','Monday is the hardest day of the week.'], a:0,
+      chunks:[['Tuesday is','화요일은 ~이다'],['the hardest day','가장 힘든 날'],['of the week','일주일 중']] },
+
+    { cat:'talk', type:'en', label:'영어 → 뜻', q:'Work was really tough today.',
+      en:'Work was really tough today.', ko:'오늘 일이 정말 힘들었어.',
+      opts:['오늘 일이 정말 힘들었어.','오늘 일이 정말 즐거웠어.','어제 일이 정말 힘들었어.','오늘은 일이 별로 없었어.'], a:0,
+      chunks:[['Work was','일이 ~였다'],['really tough','정말 힘든'],['today','오늘']],
+      extra:'tough는 힘들고 고되다는 뜻이에요. 힘든 하루를 보낸 날 딱 쓰는 한마디예요.' },
+
+    { cat:'talk', type:'blank', label:'빈칸 채우기', q:"So I'm completely ____.",
+      en:"So I'm completely exhausted.", ko:'그래서 완전히 녹초가 됐어.',
+      opts:['exhausted','exhausting','exhaust','exhaustion'], a:0,
+      chunks:[["So I'm",'그래서 나는 ~한 상태다'],['completely','완전히'],['exhausted','녹초가 된 (내가 매우 피곤한)']],
+      extra:'exhausting은 나를 지치게 하는 것에 써요. The trip was exhausting. 처럼요.' },
+
+    /* 오늘의 영어 수업 ⑧ — 못 알아들었을 때 다시 묻기 4문장 */
+    { cat:'talk', type:'ko', label:'뜻 → 영어', q:'잘 못 들었어요.',
+      en:"I didn't catch that.", ko:'잘 못 들었어요.', pron:'아이 디든 캐치 댓',
+      opts:["I didn't catch that.","I didn't catch you.","I don't catch that.","I didn't watch that."], a:0,
+      chunks:[["I didn't catch",'못 알아들었어요'],['that','그것을'],['catch','(말을) 알아듣다 — caught로도 써요']] },
+
+    { cat:'talk', type:'en', label:'영어 → 뜻', q:'Could you say that again?',
+      en:'Could you say that again?', ko:'다시 한번 말씀해 주시겠어요?', pron:'쿠쥬 세이 댓 어겐',
+      opts:['다시 한번 말씀해 주시겠어요?','조금 더 천천히 말씀해 주시겠어요?','그건 무슨 뜻이에요?','조금 더 크게 말씀해 주시겠어요?'], a:0,
+      chunks:[['Could you','~해 주시겠어요?'],['say that again','그것을 다시 말하다'],['again','다시 한 번']] },
+
+    { cat:'talk', type:'blank', label:'빈칸 채우기', q:'Could you speak more ____?',
+      en:'Could you speak more slowly?', ko:'조금 더 천천히 말씀해 주시겠어요?', pron:'쿠쥬 스피크 모어 슬로울리',
+      opts:['slowly','slow','slower','slowly more'], a:0,
+      chunks:[['Could you','~해 주시겠어요?'],['speak','말하다'],['more slowly','더 천천히']],
+      extra:'slow는 형용사, slowly는 동사를 꾸미는 부사예요. speak more slowly처럼 써요.' },
+
+    { cat:'talk', type:'ko', label:'뜻 → 영어', q:'제가 확인해 볼게요.',
+      en:'Let me check.', ko:'제가 확인해 볼게요.', pron:'렛 미 첵',
+      opts:['Let me check.','Let me to check.','Let me checking.','Let you check.'], a:0,
+      chunks:[['Let me','제가 ~하겠습니다'],['check','확인하다'],['Let me + 동사','내가 ~할게요']] },
+
+    /* 오늘의 영어 수업 ⑧ 5번째 — 사용자가 나중에 보내준 문장 */
+    { cat:'talk', type:'ko', label:'뜻 → 영어', q:'제가 다시 전화할게요.',
+      en:"I'll call you back.", ko:'제가 다시 전화할게요.', pron:'아일 콜 유 백',
+      opts:["I'll call you back.","I'll call back you.","I call you back.","I'll called you back."], a:0,
+      chunks:[["I'll",'나는 ~할게요'],['call you','당신에게 전화하다'],['back','다시']] },
+
+    /* 브리프에 함께 적힌 여행 표현 — 복습이 아니라 🤝 약속·소통 카테고리에만 넣는다 */
+    { cat:'talk', review:false, type:'en', label:'영어 → 뜻', q:'Could you speak a little slower, please?',
+      en:'Could you speak a little slower, please?', ko:'조금만 천천히 말씀해 주시겠어요?', pron:'쿠쥬 스피크 어 리틀 슬로워 플리즈',
+      opts:['조금만 천천히 말씀해 주시겠어요?','조금만 크게 말씀해 주시겠어요?','조금 더 빨리 말씀해 주시겠어요?','다시 한번 말씀해 주시겠어요?'], a:0,
+      chunks:[['Could you','~해 주시겠어요?'],['speak a little slower','조금 더 천천히 말하다'],['please','부탁할 때 끝에 붙여요']] }
+  ];
+
+  var REVIEW_OLD = [
+    { type:'ko', label:'뜻 → 영어', q:'평소처럼 일했어.',
+      en:'I worked as usual.', ko:'평소처럼 일했어.',
+      opts:['I worked as usual.','I walked as usual.','I worked all night.','I work as usual.'], a:0,
+      chunks:[['I worked','나는 일했어'],['as usual','평소처럼'],['worked','과거형 — 어제·평소에 한 일']] },
+
+    { type:'en', label:'영어 → 뜻', q:'Yes, it was busy.',
+      en:'Yes, it was busy.', ko:'응, 바빴어.',
+      opts:['응, 바빴어.','응, 지금 바빠.','아니, 한가했어.','응, 정말 즐거웠어.'], a:0,
+      chunks:[['Yes','응'],['it was','그건 ~였어'],['busy','바쁜 (지금이면 it is busy)']] },
+
+    { type:'blank', label:'빈칸 채우기', q:"I'm ____ at home.",
+      en:"I'm relaxing at home.", ko:'집에서 쉬고 있어.',
+      opts:['relaxing','relax','relaxed','relaxation'], a:0,
+      chunks:[["I'm relaxing",'(지금) 쉬고 있어'],['at home','집에서'],['be + -ing','지금 하고 있는 중']] },
+
+    { type:'en', label:'영어 → 뜻', q:"I haven't decided yet.",
+      en:"I haven't decided yet.", ko:'아직 정하지 못했어.',
+      opts:['아직 정하지 못했어.','이미 다 정했어.','아직 시작하지 않았어.','내일 정할 거야.'], a:0,
+      chunks:[["I haven't",'나는 아직 ~하지 않았어'],['decided','정했어'],['yet','아직 — 부정문 끝에 붙여요']] },
+
+    { type:'ko', label:'뜻 → 영어', q:'어제 직장 회식이 있었어.',
+      en:'I had a company dinner yesterday.', ko:'어제 직장 회식이 있었어.',
+      opts:['I had a company dinner yesterday.','I have a company dinner yesterday.','I had a company dinner today.','I went to a company dinner tomorrow.'], a:0,
+      chunks:[['I had','나는 ~이 있었어'],['a company dinner','직장 회식'],['yesterday','어제']] },
+
+    { type:'blank', label:'빈칸 채우기', q:'I ate a lot of ____ beef.',
+      en:'I ate a lot of good beef.', ko:'맛있는 소고기를 많이 먹었어.',
+      opts:['good','well','best','many'], a:0,
+      chunks:[['I ate','나는 먹었어'],['a lot of','많은'],['good beef','맛있는 소고기 — good은 형용사']] },
+
+    { type:'ko', label:'뜻 → 영어', q:'오늘 용인 병원에 엄마 보러 다녀왔어.',
+      en:'I visited my mom at a hospital in Yongin today.', ko:'오늘 용인 병원에 엄마 보러 다녀왔어.',
+      opts:['I visited my mom at a hospital in Yongin today.','I visited my mom at a hotel in Yongin today.','My mom visited me at a hospital in Yongin today.','I visited my mom at a hospital in Yongin yesterday.'], a:0,
+      chunks:[['I visited my mom','엄마를 만나러 갔어'],['at a hospital in Yongin','용인의 한 병원에서'],['today','오늘']] },
+
+    { type:'en', label:'영어 → 뜻', q:'It took over two hours to drive there and back.',
+      en:'It took over two hours to drive there and back.', ko:'운전해서 왕복 2시간 넘게 걸렸어.',
+      opts:['운전해서 왕복 2시간 넘게 걸렸어.','운전해서 2시간 만에 도착했어.','왕복 2시간이면 충분해.','걸어서 2시간 넘게 걸렸어.'], a:0,
+      chunks:[['It took','(시간이) 걸렸어'],['over two hours','2시간 넘게'],['to drive there and back','운전해서 왕복하는 데']] },
+
+    { type:'en', label:'영어 → 뜻', q:'It was just a normal day as usual.',
+      en:'It was just a normal day as usual.', ko:'평소랑 똑같은 보통 날이었어.',
+      opts:['평소랑 똑같은 보통 날이었어.','평소와는 다른 특별한 날이었어.','아주 바쁜 하루였어.','오늘은 정말 평범하지 않았어.'], a:0,
+      chunks:[['It was','그건 ~이었어'],['just a normal day','그냥 보통 날'],['as usual','평소와 똑같이']] },
+
+    { type:'ko', label:'뜻 → 영어', q:'아내와 함께 유럽에 가고 싶어.',
+      en:'I want to go to Europe with my wife.', ko:'아내와 함께 유럽에 가고 싶어.',
+      opts:['I want to go to Europe with my wife.','I want to go to Europe with my husband.','I went to Europe with my wife.','I want to go to Europe with my family.'], a:0,
+      chunks:[['I want to go','가고 싶어'],['to Europe','유럽에'],['with my wife','아내와 함께']] },
+
+    { type:'blank', label:'빈칸 채우기', q:'I want to ____ the Eiffel Tower and the Arc de Triomphe in Paris, France.',
+      en:'I want to see the Eiffel Tower and the Arc de Triomphe in Paris, France.', ko:'프랑스 파리에서 에펠탑과 개선문을 보고 싶어.',
+      opts:['see','look','watch','meet'], a:0,
+      chunks:[['I want to see','보고 싶어'],['the Eiffel Tower and the Arc de Triomphe','에펠탑과 개선문'],['in Paris, France','프랑스 파리에서']],
+      extra:'look은 look at ~ 처럼 at을 붙여야 해요. see는 at 없이 바로 씁니다.' },
+
+    { type:'ko', label:'뜻 → 영어', q:'커피 두 잔 주시겠어요?',
+      en:'Can I have two coffees, please?', ko:'커피 두 잔 주시겠어요?',
+      opts:['Can I have two coffees, please?','Can I have two coffee, please?','Can I have a two coffees, please?','Do you have two coffees, please?'], a:0,
+      chunks:[['Can I have','~ 주시겠어요?'],['two coffees','커피 두 잔 (복수 -s)'],['please','부탁할 때 붙여요']],
+      extra:'coffee는 윗니로 아랫입술을 살짝 스치며 f 발음을 내면 copy와 헷갈리지 않아요.' }
+  ];
+
+  var REVIEW = NEW_Q.filter(function(q){ return q.review !== false; }).concat(REVIEW_OLD);
+
+  var TRAVEL = [
+    { cat:'cafe', type:'ko', label:'뜻 → 영어', q:'커피 한 잔 주세요.',
+      en:'Can I get a coffee, please?', ko:'커피 한 잔 주세요.',
+      opts:['Can I get a coffee, please?','Can we have the bill, please?','Where is the restroom?','How much is this?'], a:0,
+      chunks:[['Can I get','~ 주시겠어요? (가게에서)'],['a coffee','커피 한 잔'],['please','부탁할 때 끝에 붙여요']] },
+
+    { cat:'food', type:'en', label:'영어 → 뜻', q:'Can we have the bill, please?',
+      en:'Can we have the bill, please?', ko:'계산서 주시겠어요?',
+      opts:['계산서 주시겠어요?','메뉴 좀 보여 주시겠어요?','물 한 잔 주시겠어요?','카드로 계산해도 될까요?'], a:0,
+      chunks:[['Can we have','저희에게 ~ 주시겠어요?'],['the bill','계산서'],['please','부탁할 때 붙여요']],
+      extra:'미국에서는 Check, please. 라고 해요. 유럽에서는 bill이 편해요.' },
+
+    { cat:'move', type:'blank', label:'빈칸 채우기', q:'Where is the ____?',
+      en:'Where is the restroom?', ko:'화장실이 어디예요?',
+      opts:['restroom','rest','room','resting'], a:0,
+      chunks:[['Where is','어디예요?'],['the restroom','화장실'],['restroom','미국식 — 영국에서는 toilet도 써요']] },
+
+    { cat:'talk', type:'ko', label:'뜻 → 영어', q:'저희 사진 좀 찍어 주시겠어요?',
+      en:'Can you take a picture for us?', ko:'저희 사진 좀 찍어 주시겠어요?',
+      opts:['Can you take a picture for us?','Can you take a picture to us?','How much is this?','Where is the restroom?'], a:0,
+      chunks:[['Can you','~해 주시겠어요?'],['take a picture','사진을 찍다'],['for us','우리를 위해']] },
+
+    { cat:'shop', type:'en', label:'영어 → 뜻', q:'How much is this?',
+      en:'How much is this?', ko:'이거 얼마예요?',
+      opts:['이거 얼마예요?','이거 뭐예요?','이거 주세요.','이건 누구 거예요?'], a:0,
+      chunks:[['How much','얼마'],['is this','이것은'],['가게에서','물건을 가리키며 묻는 한마디']] },
+
+    { cat:'shop', type:'blank', label:'빈칸 채우기', q:"I'd like ____ one.",
+      en:"I'd like this one.", ko:'이걸로 할게요.',
+      opts:['this','that is','these','what'], a:0,
+      chunks:[["I'd like",'~로 할게요 / ~을 원해요'],['this one','이것 하나'],["I'd","I would의 줄임말"]],
+      extra:'눈앞의 물건을 가리키며 this one, 조금 떨어진 것은 that one.' },
+
+    { cat:'food', type:'ko', label:'뜻 → 영어', q:'두 명 앉을 자리 있나요?',
+      en:'Do you have a table for two?', ko:'두 명 앉을 자리 있나요?',
+      opts:['Do you have a table for two?','Do you have a ticket for two?','Where is the table for two?','How much is a table for two?'], a:0,
+      chunks:[['Do you have','~ 있나요?'],['a table','자리(테이블)'],['for two','두 명용']] },
+
+    { cat:'food', type:'en', label:'영어 → 뜻', q:'What do you recommend?',
+      en:'What do you recommend?', ko:'뭐가 맛있어요? (추천해 주시겠어요?)',
+      opts:['뭐가 맛있어요? (추천해 주시겠어요?)','이거 뭐예요?','얼마예요?','몇 시에 문 열어요?'], a:0,
+      chunks:[['What','무엇을'],['do you recommend','추천하시나요?'],['recommend','추천하다']],
+      extra:'메뉴판을 가리키며 What do you recommend? 하면 돼요.' },
+
+    { cat:'shop', type:'blank', label:'빈칸 채우기', q:'Can I pay ____ card?',
+      en:'Can I pay by card?', ko:'카드로 계산할 수 있나요?',
+      opts:['by','with','on','in'], a:0,
+      chunks:[['Can I pay','계산해도 되나요?'],['by card','카드로'],['by','수단을 말할 때 쓰는 말']],
+      extra:'by card가 굳어진 표현이에요. with a card도 틀린 말은 아니에요.' },
+
+    { cat:'move', type:'ko', label:'뜻 → 영어', q:'역까지 어떻게 가요?',
+      en:'How do I get to the station?', ko:'역까지 어떻게 가요?',
+      opts:['How do I get to the station?','How far is the station from here?','How long is the station?','Do you have a station?'], a:0,
+      chunks:[['How do I get to','~까지 어떻게 가나요?'],['the station','역'],['get to','~에 도착하다']] },
+
+    { cat:'talk', type:'en', label:'영어 → 뜻', q:'Excuse me, can you help me?',
+      en:'Excuse me, can you help me?', ko:'실례지만, 좀 도와주시겠어요?',
+      opts:['실례지만, 좀 도와주시겠어요?','실례지만, 화장실이 어디예요?','실례지만, 사진 좀 찍어 주시겠어요?','실례지만, 계산서 주시겠어요?'], a:0,
+      chunks:[['Excuse me','실례합니다 (말 걸 때 첫마디)'],['can you','~해 주시겠어요?'],['help me','저를 도와주세요']] },
+
+    { cat:'shop', type:'ko', label:'뜻 → 영어', q:'그냥 구경하는 거예요, 괜찮아요.',
+      en:"I'm just looking, thank you.", ko:'그냥 구경하는 거예요, 괜찮아요.',
+      opts:["I'm just looking, thank you.","I'm just buying, thank you.","I'm looking for you, thank you.","I'm just looking at you, thank you."], a:0,
+      chunks:[["I'm just looking",'그냥 구경하는 중이에요'],['thank you','괜찮아요 (거절할 때 정중하게)'],['just','그냥']] }
+  ];
+
+  /* ---------------- 해외여행 생존 영어 · 상황별 카카고리 (Day 2~7 + travel + 오늘 배운 문장) ---------------- */
+  var TOPIC_CAT = { '카페':'cafe', '쇼핑':'shop', '길찾기':'move', '식당':'food', '약속':'talk', '호텔':'hotel' };
+  var CATS = [
+    { key:'cafe',  icon:'☕',  name:'카페',        tip:'주문하고 포장할 때' },
+    { key:'food',  icon:'🍽️', name:'식당',        tip:'자리·메뉴·계산' },
+    { key:'hotel', icon:'🏨', name:'호텔',        tip:'체크인부터 와이파이까지' },
+    { key:'shop',  icon:'🛍️', name:'쇼핑',        tip:'값을 묻고 사고 거절할 때' },
+    { key:'move',  icon:'🗺️', name:'길찾기·이동', tip:'말을 걸고 방향을 물을 때' },
+    { key:'talk',  icon:'🤝', name:'약속·소통',    tip:'약속 잡기 · 못 알아들었을 때' }
+  ];
+  var BASIC = [
+    { day:2, topic:'카페', type:'ko', en:"I'd like a coffee.", ko:'커피 한 잔 주세요.', pron:'아이드 라이크 어 커피',
+      chunks:[["I'd like",'~ 주세요 (정중한 주문)'],['a coffee','커피 한 잔']] },
+    { day:2, topic:'카페', type:'en', en:'Can I have a latte?', ko:'라테 하나 주실래요?', pron:'캔 아이 해브 어 라테',
+      chunks:[['Can I have','~ 주시겠어요?'],['a latte','라떼 하나']],
+      extra:'두 잔은 two lattes 처럼 뒤에 -s를 붙여요.' },
+    { day:2, topic:'카페', type:'en', en:'For here or to go?', ko:'매장에서 드시나요, 가져가시나요?', pron:'포 히어 오어 투 고',
+      chunks:[['For here','매장에서 드시나요'],['or to go','아니면 가져가시나요?']] },
+    { day:2, topic:'카페', type:'ko', en:'To go, please.', ko:'가져갈게요.', pron:'투 고, 플리즈',
+      chunks:[['To go','가져갈게요 (미국식)'],['please','부탁할 때 끝에 붙여요']],
+      extra:'영국에서는 takeaway라고 해요.' },
+
+    { day:3, topic:'쇼핑', type:'ko', en:'How much is this?', ko:'이거 얼마예요?', pron:'하우 머치 이즈 디스',
+      chunks:[['How much','얼마'],['is this','이거는']] },
+    { day:3, topic:'쇼핑', type:'en', en:'Do you have this in black?', ko:'이거 검은색도 있나요?', pron:'두 유 해브 디스 인 블랙',
+      chunks:[['Do you have this','이거 있나요?'],['in black','검은색으로']] },
+    { day:3, topic:'쇼핑', type:'ko', en:"That's too expensive.", ko:'너무 비싸네요.', pron:'댓츠 투 익스펜시브',
+      chunks:[["That's",'그건 ~예요'],['too expensive','너무 비싸요']] },
+    { day:3, topic:'쇼핑', type:'en', en:"I'll take it.", ko:'이걸로 살게요.', pron:'아일 테이크 잇',
+      chunks:[["I'll take it",'이걸로 살게요'],['take','(가게에서) 사다·고르다']] },
+
+    { day:4, topic:'길찾기', type:'ko', en:'Excuse me.', ko:'실례합니다.', pron:'익스큐즈 미',
+      chunks:[['Excuse me','실례합니다'],['길을 물을 때','먼저 이 한마디']],
+      extra:'사과할 때는 Sorry, 말을 걸 때는 Excuse me를 써요.' },
+    { day:4, topic:'길찾기', type:'en', en:'How do I get to the station?', ko:'역에 어떻게 가나요?', pron:'하우 두 아이 겟 투 더 스테이션',
+      chunks:[['How do I get to','~에 어떻게 가나요?'],['the station','역']] },
+    { day:4, topic:'길찾기', type:'ko', en:'Go straight.', ko:'곧장 가세요.', pron:'고 스트레이트',
+      chunks:[['Go straight','곧장 가세요'],['straight','[스트레이트] — 곧장']] },
+    { day:4, topic:'길찾기', type:'en', en:'Turn left at the corner.', ko:'모퉁이에서 왼쪽으로 도세요.', pron:'턴 레프트 앳 더 코너',
+      chunks:[['Turn left','왼쪽으로 도세요'],['at the corner','모퉁이에서']] },
+
+    { day:5, topic:'식당', type:'ko', en:'Could I see the menu, please?', ko:'메뉴판 좀 볼 수 있을까요?', pron:'쿠다이 씨 더 메뉴 플리즈',
+      chunks:[['Could I see','~ 볼 수 있을까요?'],['the menu','메뉴판']] },
+    { day:5, topic:'식당', type:'en', en:"I'd like the chicken, please.", ko:'치킨 요리로 주세요.', pron:'아이드 라이크 더 치킨 플리즈',
+      chunks:[["I'd like",'~로 주세요'],['the chicken','치킨 요리']],
+      extra:'메뉴 이름 앞에는 the를 붙여요.' },
+    { day:5, topic:'식당', type:'ko', en:'Can I get some water?', ko:'물 좀 주시겠어요?', pron:'캐나이 겟 썸 워러',
+      chunks:[['Can I get','~ 주시겠어요?'],['some water','물 좀']] },
+    { day:5, topic:'식당', type:'en', en:'Could we have the bill, please?', ko:'계산서 좀 주시겠어요?', pron:'쿠드 위 해브 더 빌 플리즈',
+      chunks:[['Could we have','저희에게 ~ 주시겠어요?'],['the bill','계산서']] },
+
+    { day:6, topic:'약속', type:'ko', en:'Are you free tomorrow?', ko:'내일 시간 괜찮으세요?', pron:'아 유 프리 투머로우',
+      chunks:[['Are you free','시간 괜찮으세요?'],['tomorrow','내일']] },
+    { day:6, topic:'약속', type:'en', en:'What time works for you?', ko:'몇 시가 편하세요?', pron:'왓 타임 웍스 포 유',
+      chunks:[['What time','몇 시'],['works for you','당신에게 편한']] },
+    { day:6, topic:'약속', type:'ko', en:'How about 3 p.m.?', ko:'오후 3시는 어때요?', pron:'하우 어바웃 쓰리 피엠',
+      chunks:[['How about','~는 어때요?'],['3 p.m.','오후 3시']] },
+    { day:6, topic:'약속', type:'en', en:'That works for me.', ko:'저는 그 시간 괜찮아요.', pron:'댓 웍스 포 미',
+      chunks:[['That works','그거 괜찮아요'],['for me','나에게는']] },
+
+    { day:7, topic:'호텔', type:'ko', en:'I have a reservation.', ko:'예약했어요.', pron:'아이 해브 어 레저베이션',
+      chunks:[['I have','~이 있어요'],['a reservation','예약']] },
+    { day:7, topic:'호텔', type:'en', en:"I'd like to check in.", ko:'체크인하고 싶습니다.', pron:'아이드 라이크 투 체크 인',
+      chunks:[["I'd like to",'~하고 싶어요'],['check in','체크인하다']] },
+    { day:7, topic:'호텔', type:'ko', en:'Could I have my room key?', ko:'객실 열쇠를 받을 수 있을까요?', pron:'쿠다이 해브 마이 룸 키',
+      chunks:[['Could I have','~ 받을 수 있을까요?'],['my room key','객실 열쇠']] },
+    { day:7, topic:'호텔', type:'en', en:'What time is breakfast?', ko:'아침 식사는 몇 시인가요?', pron:'왓 타임 이즈 브렉퍼스트',
+      chunks:[['What time','몇 시'],['is breakfast','아침 식사는']] },
+    { day:7, topic:'호텔', type:'ko', en:"The Wi-Fi isn't working.", ko:'와이파이가 작동하지 않아요.', pron:'더 와이파이 이즌트 워킹',
+      chunks:[['The Wi-Fi','와이파이가'],["isn't working",'작동하지 않아요']],
+      extra:'와이파이는 [와이파이]라고 읽어요.' }
+  ];
+
+  function makeBasicOpts(q){
+    var key = (q.type === 'ko') ? 'en' : 'ko';
+    var out = [q[key]];
+    var same = [], other = [];
+    for(var i = 0; i < BASIC.length; i++){
+      var x = BASIC[i];
+      if(x === q) continue;
+      (x.day === q.day ? same : other).push(x);
+    }
+    var order = shuffle(same).concat(shuffle(other));
+    for(var j = 0; j < order.length && out.length < 4; j++){
+      var v = order[j][key];
+      if(out.indexOf(v) < 0) out.push(v);
+    }
+    return out;
+  }
+  BASIC.forEach(function(q){
+    q.q = (q.type === 'ko') ? q.ko : q.en;
+    q.label = (q.type === 'ko') ? '뜻 → 영어' : '영어 → 뜻';
+    q.opts = makeBasicOpts(q);
+    q.a = 0;
+  });
+
+  /* v5: 상황별 카테고리 목록 만들기 (같은 문장이 겹치면 한 번만) */
+  function cloneQ(src, cat){
+    var o = {}, k;
+    for(k in src){ if(Object.prototype.hasOwnProperty.call(src, k)) o[k] = src[k]; }
+    o.cat = cat;
+    if(src.opts) o.opts = src.opts.slice();
+    o.id = '';
+    return o;
+  }
+  var CAT_Q = [];
+  var CAT_BY = {};
+  CATS.forEach(function(c){
+    var list = [], seen = {};
+    function take(q){
+      if(!q || !q.en || seen[q.en]) return;
+      seen[q.en] = 1;
+      list.push(cloneQ(q, c.key));
+    }
+    TRAVEL.forEach(function(q){ if(q.cat === c.key) take(q); });
+    BASIC.forEach(function(q){ if(TOPIC_CAT[q.topic] === c.key) take(q); });
+    NEW_Q.forEach(function(q){ if(q.cat === c.key) take(q); });
+    CAT_BY[c.key] = list;
+    CAT_Q = CAT_Q.concat(list);
+  });
+  function catName(key){
+    for(var i = 0; i < CATS.length; i++){ if(CATS[i].key === key) return CATS[i].name; }
+    return '';
+  }
+
+  /* ---------------- 꾸미기 아이템 ---------------- */
+  var ACC_KEYS = ['ribbon', 'glasses', 'beret', 'crown'];
+  var ACC = [
+    { key:'ribbon',  name:'리본',     price:6 },
+    { key:'glasses', name:'선글라스', price:12 },
+    { key:'beret',   name:'베레모',   price:18 },
+    { key:'crown',   name:'왕관',     price:24 }
+  ];
+  var ACC_BY = {};
+  ACC.forEach(function(a){ ACC_BY[a.key] = a; });
+  var FEED_COST = 2;
+  var ACC_ICON = {
+    ribbon: '<svg viewBox="0 0 52 44" aria-hidden="true"><path d="M26 22C16 10 2 11 2 20c0 9 14 11 24 5z" fill="#FF8FA3" stroke="#E76A82" stroke-width="2.4" stroke-linejoin="round"/><path d="M26 22C36 10 50 11 50 20c0 9-14 11-24 5z" fill="#FF8FA3" stroke="#E76A82" stroke-width="2.4" stroke-linejoin="round"/><circle cx="26" cy="23" r="6" fill="#FF6F8B" stroke="#E76A82" stroke-width="2.2"/></svg>',
+    glasses: '<svg viewBox="0 0 52 44" aria-hidden="true"><rect x="3" y="13" width="20" height="17" rx="8" fill="#43405A" stroke="#2C2A3C" stroke-width="2.4"/><rect x="29" y="13" width="20" height="17" rx="8" fill="#43405A" stroke="#2C2A3C" stroke-width="2.4"/><path d="M23 19q3-2.4 6 0" stroke="#2C2A3C" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M3 15 L0.8 12M49 15 L51.2 12" stroke="#2C2A3C" stroke-width="2.4" stroke-linecap="round"/><path d="M7 17.5q4-2 7-.6" stroke="#FFFFFF" stroke-width="1.8" opacity=".72" fill="none" stroke-linecap="round"/><path d="M33 17.5q4-2 7-.6" stroke="#FFFFFF" stroke-width="1.8" opacity=".72" fill="none" stroke-linecap="round"/></svg>',
+    beret: '<svg viewBox="0 0 52 44" aria-hidden="true"><ellipse cx="26" cy="28" rx="23" ry="11" fill="#8E7BE0" stroke="#6E5BC4" stroke-width="2.4" transform="rotate(-6 26 28)"/><ellipse cx="26" cy="32" rx="15" ry="4.2" fill="#6E5BC4" opacity=".4"/><circle cx="27" cy="14" r="3.6" fill="#B6A6F2" stroke="#6E5BC4" stroke-width="2"/></svg>',
+    crown: '<svg viewBox="0 0 52 44" aria-hidden="true"><path d="M6 34 L9 12 L20 23 L26 9 L32 23 L43 12 L46 34 Z" fill="#FFD166" stroke="#E4A23D" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 34h40" stroke="#E4A23D" stroke-width="2.4" stroke-linecap="round"/><circle cx="26" cy="19" r="3" fill="#FF8FA3"/><circle cx="14" cy="24" r="2" fill="#7BD3B0"/><circle cx="38" cy="24" r="2" fill="#7BD3B0"/></svg>'
+  };
+
+  /* ---------------- question index ---------------- */
+  var QMAP = {};
+  (function indexQuestions(){
+    var sets = [['n', NEW_Q], ['r', REVIEW_OLD], ['t', TRAVEL], ['b', BASIC], ['c', CAT_Q]];
+    for(var s = 0; s < sets.length; s++){
+      for(var i = 0; i < sets[s][1].length; i++){
+        var q = sets[s][1][i];
+        q.id = sets[s][0] + i;
+        QMAP[q.id] = q;
+      }
+    }
+  })();
+
+  /* ---------------- storage ---------------- */
+  var LS_KEY = 'whitecat.en.quiz.v1';
+  var store = { total:0, best:{review:0, travel:0, basic:0}, sound:true,
+                spent:0, wrong:[], acc:{}, wear:'', fed:0, att:{} };
+  function num(v){ return (typeof v === 'number' && isFinite(v)) ? v : 0; }
+  function cleanWrong(a){
+    var out = [], seen = {};
+    if(!a || !a.length) return out;
+    for(var i = 0; i < a.length; i++){
+      var id = a[i];
+      if(typeof id !== 'string' || seen[id] || !QMAP[id]) continue;
+      seen[id] = 1; out.push(id);
+    }
+    return out;
+  }
+  function cleanAtt(a){
+    var out = {};
+    if(!a || typeof a !== 'object') return out;
+    for(var k in a){
+      if(!a.hasOwnProperty(k)) continue;
+      if(/^\d{4}-\d{2}-\d{2}$/.test(k) && a[k]) out[k] = 1;
+    }
+    return out;
+  }
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if(raw){
+      var p = JSON.parse(raw);
+      if(p && typeof p === 'object'){
+        store.total = num(p.total);
+        if(p.best && typeof p.best === 'object'){
+          store.best.review = num(p.best.review);
+          store.best.travel = num(p.best.travel);
+          store.best.basic = num(p.best.basic);
+        }
+        if(typeof p.sound === 'boolean') store.sound = p.sound;
+        store.spent = num(p.spent);
+        store.wrong = cleanWrong(p.wrong);
+        store.fed = num(p.fed);
+        store.att = cleanAtt(p.att);
+        if(p.acc && typeof p.acc === 'object'){
+          for(var ai = 0; ai < ACC_KEYS.length; ai++){
+            if(p.acc[ACC_KEYS[ai]]) store.acc[ACC_KEYS[ai]] = 1;
+          }
+        }
+        if(typeof p.wear === 'string' && store.acc[p.wear]) store.wear = p.wear;
+      }
+    }
+  }catch(e){}
+  if(store.spent > store.total) store.spent = store.total;
+  if(store.spent < 0) store.spent = 0;
+  function persist(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(store)); }catch(e){} }
+  function owned(){ return Math.max(0, store.total - store.spent); }
+
+  /* ---------------- sound ---------------- */
+  var actx = null;
+  function audio(){
+    try{
+      if(!actx){
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if(!AC) return null;
+        actx = new AC();
+      }
+      if(actx && actx.state === 'suspended'){ actx.resume().catch(function(){}); }
+      return actx;
+    }catch(e){ return null; }
+  }
+  function beep(ctx, freq, when, dur, type, vol){
+    try{
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, when);
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.linearRampToValueAtTime(vol, when + 0.014);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(when); o.stop(when + dur + 0.03);
+    }catch(e){}
+  }
+  function sfx(kind){
+    if(!store.sound) return;
+    var ctx = audio();
+    if(!ctx) return;
+    var t = ctx.currentTime + 0.02;
+    try{
+      if(kind === 'ok'){
+        beep(ctx, 523.25, t, 0.15, 'triangle', 0.16);
+        beep(ctx, 659.25, t + 0.09, 0.15, 'triangle', 0.15);
+        beep(ctx, 783.99, t + 0.18, 0.28, 'triangle', 0.15);
+      } else if(kind === 'ng'){
+        beep(ctx, 220, t, 0.11, 'square', 0.06);
+        beep(ctx, 165, t + 0.1, 0.18, 'square', 0.05);
+      } else if(kind === 'win'){
+        beep(ctx, 523.25, t, 0.14, 'sine', 0.14);
+        beep(ctx, 659.25, t + 0.1, 0.14, 'sine', 0.14);
+        beep(ctx, 783.99, t + 0.2, 0.14, 'sine', 0.14);
+        beep(ctx, 1046.5, t + 0.3, 0.4, 'sine', 0.13);
+      } else {
+        beep(ctx, 880, t, 0.04, 'sine', 0.05);
+      }
+    }catch(e){}
+  }
+  function vibrate(ms){
+    try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){}
+  }
+
+  /* ---------------- speech ---------------- */
+  var voice = null;
+  function pickVoice(){
+    try{
+      if(!('speechSynthesis' in window)) return;
+      var vs = window.speechSynthesis.getVoices() || [];
+      if(!vs.length) return;
+      var v = null, i;
+      for(i = 0; i < vs.length; i++){
+        if(/^en[-_]US/i.test(vs[i].lang || '')){ v = vs[i]; break; }
+      }
+      if(!v){ for(i = 0; i < vs.length; i++){ if(/^en/i.test(vs[i].lang || '')){ v = vs[i]; break; } } }
+      voice = v || null;
+    }catch(e){}
+  }
+  try{
+    if('speechSynthesis' in window){
+      pickVoice();
+      window.speechSynthesis.onvoiceschanged = pickVoice;
+    }
+  }catch(e){}
+
+  function speak(text){
+    try{
+      if(!text) return;
+      if(!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') return;
+      pickVoice();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.85;
+      u.pitch = 1.05;
+      if(voice) u.voice = voice;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  /* ---------------- elements ---------------- */
+  function $(s){ return document.querySelector(s); }
+  var elHome = $('#home'), elQuiz = $('#quiz'), elResult = $('#result');
+  var elTravel = $('#travel'), elPlay = $('#play'), elEmpty = $('#empty');
+  var elCounter = $('#counter'), elProg = $('#progBar');
+  var elLabel = $('#qLabel'), elText = $('#qText'), elSay = $('#qSay');
+  var elOptions = $('#options'), elSheet = $('#sheet');
+  var elQBubble = $('#qBubble'), elQCat = $('#qCat'), elHomeCat = $('#homeCat');
+  var elShTitle = $('#shTitle'), elShMark = $('#shMark'), elShMsg = $('#shMsg');
+  var elShEn = $('#shEn'), elShKo = $('#shKo'), elShPron = $('#shPron'), elShChunks = $('#shChunks');
+  var elShExtra = $('#shExtra'), elNext = $('#nextBtn');
+
+  var PRAISE = [
+    '정답이야! 츄르 하나 냠 🐾',
+    '완벽해! 하양이 눈이 웃고 있어',
+    '똑똑해! 이 표현은 이제 네 거야',
+    '딩동댕! 꼬리가 신나게 흔들려',
+    '좋아! 영어가 조금씩 늘고 있어'
+  ];
+  var COMFORT = [
+    '괜찮아, 한 번 더 보면 돼',
+    '아쉬워! 정답을 소리 내어 읽어 봐',
+    '귀가 살짝 처졌지만 금방 늘 거야',
+    '틀려도 괜찮아. 아래 3덩어리만 기억해'
+  ];
+
+  var st = { mode:null, day:0, list:[], idx:0, churu:0, correct:0, combo:0, bestCombo:0, answered:false, missed:[], removed:0, newRecord:false };
+
+  /* ---------------- helpers ---------------- */
+  function show(screen){
+    var all = document.querySelectorAll('.screen');
+    for(var i = 0; i < all.length; i++) all[i].classList.remove('on');
+    screen.classList.add('on');
+    screen.scrollTop = 0;
+  }
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function buildRound(src, keepHead){
+    var head = [], rest = src.slice();
+    if(keepHead && keepHead > 0 && keepHead < src.length){
+      head = src.slice(0, keepHead);
+      rest = src.slice(keepHead);
+    }
+    return head.concat(shuffle(rest)).map(function(q){
+      var opts = shuffle(q.opts);
+      var ans = opts.indexOf(q.opts[q.a]);
+      return { q:q, opts:opts, ans:ans < 0 ? 0 : ans };
+    });
+  }
+  function bubble(txt){
+    elQBubble.textContent = txt;
+    elQBubble.classList.add('show');
+  }
+  var homeTimer = null;
+  function sayHome(t){
+    var b = document.getElementById('homeBubble');
+    if(!b) return;
+    b.textContent = t;
+    b.classList.add('show');
+    if(homeTimer) clearTimeout(homeTimer);
+    homeTimer = setTimeout(function(){ b.classList.remove('show'); }, 3800);
+  }
+  function updateCombo(){
+    var b = document.getElementById('comboBadge');
+    if(!b) return;
+    if(st.combo >= 2){
+      b.textContent = '🔥 ' + st.combo + '연속';
+      b.classList.add('on');
+    } else {
+      b.classList.remove('on');
+    }
+  }
+  /* ---------------- sound icons ---------------- */
+  var SOUND_ON_SVG = ''
+  + '<svg viewBox="0 0 24 24" aria-hidden="true">'
+  +   '<path d="M4 9.4h3.3L12.1 5.4v13.2L7.3 14.6H4z" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>'
+  +   '<path d="M15.5 9.1a4.2 4.2 0 0 1 0 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+  +   '<path d="M18.4 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+  + '</svg>';
+  var SOUND_OFF_SVG = ''
+  + '<svg viewBox="0 0 24 24" aria-hidden="true">'
+  +   '<path d="M4 9.4h3.3L12.1 5.4v13.2L7.3 14.6H4z" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>'
+  +   '<path d="M15.6 9.6l4.8 4.8M20.4 9.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>'
+  + '</svg>';
+
+  var toastTimer = null;
+  function showToast(msg){
+    var t = document.getElementById('toast');
+    if(!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1500);
+  }
+
+  function setSoundUI(){
+    var btns = document.querySelectorAll('.sound-btn');
+    for(var i = 0; i < btns.length; i++){
+      btns[i].innerHTML = store.sound ? SOUND_ON_SVG : SOUND_OFF_SVG;
+      btns[i].setAttribute('aria-pressed', store.sound ? 'true' : 'false');
+      btns[i].setAttribute('aria-label', store.sound ? '효과음 켜짐, 누르면 끄기' : '효과음 꺼짐, 누르면 켜기');
+      if(store.sound) btns[i].classList.remove('off');
+      else btns[i].classList.add('off');
+    }
+  }
+  function updateHomeStats(){
+    $('#stChuru').textContent = owned();
+    $('#stTotal').textContent = store.total;
+    $('#subReview').textContent = '최근에 익힌 ' + REVIEW.length + '문장 · 최고 ' + store.best.review + '츄르';
+    $('#subTravel').textContent = '상황별 ' + CATS.length + '가지 · ' + CAT_Q.length + '문장 · 최고 ' + store.best.travel + '츄르';
+    var wn = store.wrong.length;
+    var cnt = $('#wrongCnt');
+    $('#subWrong').textContent = wn ? ('틀린 표현 ' + wn + '문장 모아 풀기') : '틀린 문제가 없어요';
+    if(wn){ cnt.style.display = 'flex'; cnt.textContent = wn; }
+    else { cnt.style.display = 'none'; }
+    updatePlay();
+    renderAttendance();
+  }
+
+  /* ---------------- v4: attendance ---------------- */
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function dayKey(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayKey(){ return dayKey(new Date()); }
+  function weekStart(){
+    var d = new Date();
+    var w = d.getDay();
+    var s = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    s.setDate(s.getDate() - (w === 0 ? 6 : w - 1));
+    return s;
+  }
+  function streakCount(){
+    var t = todayKey();
+    if(!store.att[t]) return 0;
+    var n = 0;
+    var d = new Date();
+    while(store.att[dayKey(d)]){
+      n++;
+      d.setDate(d.getDate() - 1);
+      if(n > 4000) break;
+    }
+    return n;
+  }
+  function markAttendance(){
+    var t = todayKey();
+    if(store.att[t]) return false;
+    store.att[t] = 1;
+    var keys = Object.keys(store.att).sort();
+    while(keys.length > 400) delete store.att[keys.shift()];
+    persist();
+    return true;
+  }
+  function renderAttendance(){
+    var box = document.getElementById('attDays');
+    if(!box) return;
+    var today = todayKey();
+    var s = weekStart();
+    var labels = ['월','화','수','목','금','토','일'];
+    var html = '';
+    for(var i = 0; i < 7; i++){
+      var d = new Date(s.getFullYear(), s.getMonth(), s.getDate() + i);
+      var k = dayKey(d);
+      var cls = 'att-day';
+      if(store.att[k]) cls += ' on';
+      if(k === today) cls += ' today';
+      if(k > today) cls += ' future';
+      html += '<div class="' + cls + '"><span class="d">' + labels[i] + '</span>' +
+              '<span class="s">' + (store.att[k] ? '🐾' : '') + '</span></div>';
+    }
+    box.innerHTML = html;
+    var n = streakCount();
+    document.getElementById('attStreak').textContent = n > 0 ? ('🔥 ' + n + '일 연속') : '오늘부터 시작';
+    document.getElementById('stStreak').textContent = n;
+  }
+
+  /* ---------------- v4: 오답 노트 ---------------- */
+  function addWrong(id){
+    if(!id || store.wrong.indexOf(id) >= 0) return false;
+    store.wrong.push(id);
+    persist();
+    return true;
+  }
+  function removeWrong(id){
+    var i = store.wrong.indexOf(id);
+    if(i < 0) return false;
+    store.wrong.splice(i, 1);
+    persist();
+    return true;
+  }
+  function wrongQuestions(){
+    var out = [];
+    for(var i = 0; i < store.wrong.length; i++){
+      var q = QMAP[store.wrong[i]];
+      if(q) out.push(q);
+    }
+    return out;
+  }
+
+  /* ---------------- v4: 꾸미기 ---------------- */
+  function applyAccessories(){
+    var wraps = document.querySelectorAll('.cat-wrap');
+    for(var i = 0; i < wraps.length; i++){
+      if(store.wear) wraps[i].setAttribute('data-acc', store.wear);
+      else wraps[i].removeAttribute('data-acc');
+    }
+  }
+  function accName(){
+    return (store.wear && ACC_BY[store.wear]) ? ACC_BY[store.wear].name : '';
+  }
+  function sayPlay(t){
+    var b = document.getElementById('playBubble');
+    if(b) b.textContent = t;
+  }
+  function renderPlay(){
+    var ch = document.getElementById('playChuru');
+    if(!ch) return;
+    ch.textContent = owned();
+    document.getElementById('playTotal').textContent = store.total;
+    var fb = document.getElementById('feedBtn');
+    fb.classList.toggle('off', owned() < FEED_COST);
+    var box = document.getElementById('accGrid');
+    var html = '';
+    for(var i = 0; i < ACC.length; i++){
+      var it = ACC[i];
+      var has = !!store.acc[it.key];
+      var worn = store.wear === it.key;
+      var cls = 'acc-card' + (worn ? ' worn' : '') + (!has && owned() < it.price ? ' locked' : '');
+      var label = !has ? (it.price + '츄르 · 해금') : (worn ? '벗기' : '착용하기');
+      html += '<div class="' + cls + '" data-card="' + it.key + '">' +
+                '<div class="pic" aria-hidden="true">' + ACC_ICON[it.key] + '</div>' +
+                '<b>' + it.name + (worn ? ' · 착용 중' : '') + '</b>' +
+                '<button type="button" data-buy="' + it.key + '">' + label + '</button>' +
+              '</div>';
+    }
+    box.innerHTML = html;
+  }
+  function updatePlay(){ renderPlay(); }
+  function feed(){
+    if(owned() < FEED_COST){
+      sfx('ng');
+      showToast('츄르가 모자라요. 문제 하나 맞히면 +1');
+      sayPlay('츄르가 모자라… 문제 하나 풀어 올래?');
+      return;
+    }
+    store.spent += FEED_COST;
+    store.fed += 1;
+    persist();
+    updateHomeStats();
+    var cat = document.getElementById('playCat');
+    if(cat){
+      cat.classList.add('happy');
+      sparkleAt(cat, ['💗','💖','🐾','✨','⭐']);
+      setTimeout(function(){ cat.classList.remove('happy'); }, 2600);
+    }
+    var lines = ['냠냠! 츄르는 언제나 최고야 🐾','하양이 꼬리가 신나게 흔들려','한 번 더? 츄르는 사랑이야','맛있어! 기분이 좋아졌어','고마워, 이제 힘이 났어!'];
+    sayPlay(lines[Math.floor(Math.random() * lines.length)]);
+    sfx('ok');
+    vibrate(20);
+    showToast('츄르 ' + FEED_COST + '개를 줬어요 · 남은 츄르 ' + owned());
+  }
+  function buyAcc(key){
+    var it = ACC_BY[key];
+    if(!it) return;
+    if(!store.acc[key]){
+      if(owned() < it.price){
+        sfx('ng');
+        showToast(it.name + ' · ' + it.price + '츄르가 필요해요');
+        return;
+      }
+      store.spent += it.price;
+      store.acc[key] = 1;
+      store.wear = key;
+      persist();
+      applyAccessories();
+      updateHomeStats();
+      sfx('win');
+      vibrate(24);
+      sayPlay(it.name + ' 완성! 어울려? 냥~');
+      showToast(it.name + ' 해금! 하양이가 바로 착용했어요');
+    } else if(store.wear === key){
+      store.wear = '';
+      persist();
+      applyAccessories();
+      updateHomeStats();
+      sfx('tick');
+      sayPlay('벗으니까 시원하다 냥');
+      showToast(it.name + ' 벗었어요');
+    } else {
+      store.wear = key;
+      persist();
+      applyAccessories();
+      updateHomeStats();
+      sfx('tick');
+      sayPlay(it.name + ' 쓰고 나니까 기분 좋아');
+      showToast(it.name + ' 착용!');
+    }
+  }
+
+  /* ---------------- v5: 해외여행 상황별 카테고리 목록 ---------------- */
+  function renderCats(){
+    var box = document.getElementById('catList');
+    if(!box) return;
+    var html = '';
+    for(var i = 0; i < CATS.length; i++){
+      var c = CATS[i];
+      var list = CAT_BY[c.key] || [];
+      html += '<button class="day-row" type="button" data-cat="' + c.key + '">' +
+                '<span class="dnum emoji" aria-hidden="true">' + c.icon + '</span>' +
+                '<span class="dn"><b>' + c.name + '</b><small>' + c.tip + ' · ' + list.length + '문장</small></span>' +
+                '<span class="go">›</span>' +
+              '</button>';
+    }
+    box.innerHTML = html;
+    var all = document.getElementById('travelAll');
+    if(all) all.innerHTML = '전체 문장 한 번에<small id="travelAllSub">상황 ' + CATS.length + '가지 · ' + CAT_Q.length + '문장 몰아서 풀기</small>';
+  }
+  function popFx(){
+    var fx = $('#fx');
+    var glyphs = ['💗','✨','🐾','💛','⭐'];
+    var cx = window.innerWidth * 0.5;
+    for(var i = 0; i < 7; i++){
+      (function(i){
+        var s = document.createElement('span');
+        s.className = 'pop';
+        s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+        s.style.left = (cx + (Math.random() * 130 - 65)) + 'px';
+        s.style.top = (window.innerHeight * 0.30 + Math.random() * 24) + 'px';
+        s.style.animationDelay = (i * 40) + 'ms';
+        fx.appendChild(s);
+        setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); }, 1500);
+      })(i);
+    }
+  }
+
+  /* ---------------- round flow ---------------- */
+  var MODE_NAMES = { review:'내가 배운 표현 복습', travel:'해외여행 생존 영어', cat:'해외여행 생존 영어', wrong:'오답 노트' };
+  var MODE_BUBBLES = {
+    review:'배운 표현, 기억나? 하나씩 골라 봐',
+    travel:'해외에서 바로 쓸 말들이야!',
+    cat:'이 상황에서 쓸 말들이야. 하나씩 골라 봐',
+    wrong:'틀린 표현만 모았어. 이번엔 맞혀 보자'
+  };
+  function listFor(mode, key){
+    if(mode === 'review') return REVIEW;
+    if(mode === 'travel') return CAT_Q;
+    if(mode === 'cat') return CAT_BY[key] || [];
+    if(mode === 'wrong') return wrongQuestions();
+    return [];
+  }
+  function start(mode, key){
+    var src = listFor(mode, key || '');
+    if(!src.length){ show(elEmpty); return; }
+    if(markAttendance()) renderAttendance();
+    st.mode = mode;
+    st.day = key || '';
+    st.list = buildRound(src, (mode === 'review') ? NEW_Q.filter(function(q){ return q.review !== false; }).length : 0);
+    st.idx = 0; st.churu = 0; st.correct = 0; st.combo = 0; st.bestCombo = 0;
+    st.missed = []; st.removed = 0; st.newRecord = false;
+    elQCat.classList.remove('happy','sad');
+    bubble(MODE_BUBBLES[mode] || '한 문제씩 골라 봐');
+    show(elQuiz);
+    render();
+  }
+
+  function render(){
+    st.answered = false;
+    elSheet.classList.remove('up');
+    elQuiz.classList.remove('sheet-open');
+    elQCat.classList.remove('happy','sad');
+
+    var item = st.list[st.idx];
+    var q = item.q;
+    elCounter.innerHTML = '<b>' + (st.idx + 1) + '</b> / ' + st.list.length;
+    elProg.style.width = ((st.idx) / st.list.length * 100) + '%';
+    elLabel.textContent = q.label;
+
+    if(q.type === 'blank'){
+      var parts = q.q.split('____');
+      elText.className = 'q-text en';
+      elText.innerHTML = '';
+      elText.appendChild(document.createTextNode(parts[0]));
+      var b = document.createElement('span'); b.className = 'blank';
+      b.setAttribute('aria-label', '빈칸');
+      elText.appendChild(b);
+      elText.appendChild(document.createTextNode(parts[1] || ''));
+    } else if(q.type === 'en'){
+      elText.className = 'q-text en';
+      elText.textContent = q.q;
+    } else {
+      elText.className = 'q-text';
+      elText.textContent = q.q;
+    }
+    elSay.style.display = (q.type === 'ko') ? 'none' : 'flex';
+    var pill = document.querySelector('#churuPill b');
+    if(pill) pill.textContent = owned() + st.churu;
+    updateCombo();
+
+    elOptions.innerHTML = '';
+    var keys = ['A','B','C','D'];
+    for(var i = 0; i < item.opts.length; i++){
+      (function(i){
+        var btn = document.createElement('button');
+        btn.className = 'opt';
+        btn.type = 'button';
+        btn.innerHTML = '<span class="key">' + keys[i] + '</span><span class="txt"></span>';
+        btn.querySelector('.txt').textContent = item.opts[i];
+        btn.addEventListener('click', function(){ answer(i, btn); });
+        elOptions.appendChild(btn);
+      })(i);
+    }
+  }
+
+  function answer(i, btn){
+    if(st.answered) return;
+    st.answered = true;
+    var item = st.list[st.idx];
+    var q = item.q;
+    var ok = (i === item.ans);
+    var nodes = elOptions.querySelectorAll('.opt');
+
+    for(var k = 0; k < nodes.length; k++){
+      nodes[k].classList.add('dim');
+      if(k === item.ans) nodes[k].classList.add('correct');
+    }
+    if(!ok && btn) { btn.classList.remove('dim'); btn.classList.add('wrong'); }
+
+    if(ok){
+      st.correct++;
+      st.combo++;
+      if(st.combo > st.bestCombo) st.bestCombo = st.combo;
+      var gain = st.combo >= 3 ? 2 : 1;
+      st.churu += gain;
+      elQCat.classList.add('happy');
+      popFx();
+      sfx('ok');
+      vibrate(18);
+      bubble(PRAISE[Math.floor(Math.random() * PRAISE.length)]);
+      elSheet.className = 'sheet good';
+      elShMark.textContent = '✓';
+      elShTitle.textContent = gain > 1 ? ('정답! ' + st.combo + '연속 보너스 츄르 +2') : '정답이야! 츄르 +1';
+      var out = removeWrong(q.id);
+      if(out) st.removed++;
+      var base = st.combo >= 3
+        ? (st.combo + '문제 연속 정답이야. 하양이가 츄르를 두 개 줬어.')
+        : (st.combo > 1 ? st.combo + '문제 연속 정답이야. 이 기세로 가자!' : (PRAISE[Math.floor(Math.random() * PRAISE.length)]));
+      elShMsg.textContent = out ? (base + ' · 오답 노트에서도 빠졌어') : base;
+    } else {
+      st.combo = 0;
+      st.missed.push(q);
+      var added = addWrong(q.id);
+      elQCat.classList.add('sad');
+      sfx('ng');
+      vibrate([12, 60, 12]);
+      bubble(COMFORT[Math.floor(Math.random() * COMFORT.length)]);
+      elSheet.className = 'sheet bad';
+      elShMark.textContent = '×';
+      elShTitle.textContent = '아쉬워요, 정답은 이거예요';
+      elShMsg.textContent = COMFORT[Math.floor(Math.random() * COMFORT.length)] + (added ? ' · 오답 노트에 담아둘게' : '');
+    }
+
+    var pillEl = document.querySelector('#churuPill b');
+    if(pillEl) pillEl.textContent = owned() + st.churu;
+    updateCombo();
+    elShEn.textContent = q.en;
+    elShKo.textContent = q.ko;
+    if(q.pron){ elShPron.style.display = 'block'; elShPron.textContent = '발음  ' + q.pron; }
+    else { elShPron.style.display = 'none'; elShPron.textContent = ''; }
+    elShChunks.innerHTML = '';
+    for(var c = 0; c < q.chunks.length; c++){
+      var row = document.createElement('div');
+      row.className = 'chunk';
+      var num = document.createElement('span');
+      num.className = 'n'; num.textContent = String(c + 1);
+      var body = document.createElement('span');
+      body.className = 'c';
+      var w = document.createElement('b');
+      w.textContent = q.chunks[c][0] + ' — ';
+      body.appendChild(w);
+      body.appendChild(document.createTextNode(q.chunks[c][1]));
+      row.appendChild(num); row.appendChild(body);
+      elShChunks.appendChild(row);
+    }
+    if(q.extra){
+      elShExtra.style.display = 'block';
+      elShExtra.textContent = q.extra;
+    } else {
+      elShExtra.style.display = 'none';
+    }
+    elNext.textContent = (st.idx + 1 >= st.list.length) ? '결과 보기' : '다음 문제';
+    elProg.style.width = ((st.idx + 1) / st.list.length * 100) + '%';
+
+    setTimeout(function(){
+      elSheet.classList.add('up');
+      elQuiz.classList.add('sheet-open');
+    }, 240);
+  }
+
+  function next(){
+    sfx('tick');
+    elSheet.classList.remove('up');
+    elQuiz.classList.remove('sheet-open');
+    st.idx++;
+    if(st.idx >= st.list.length){ finish(); return; }
+    setTimeout(function(){
+      render();
+      bubble(st.mode === 'review' ? '다음 표현, 기억나?' : (st.mode === 'wrong' ? '좋아, 다음 틀린 표현!' : '다음 한마디!'));
+    }, 180);
+  }
+
+  function finish(){
+    var total = st.list.length;
+    var pct = Math.round(st.correct / total * 100);
+    var canRecord = (st.mode === 'review' || st.mode === 'travel');
+    if(canRecord){
+      var prevBest = store.best[st.mode] || 0;
+      if(st.churu > prevBest){ store.best[st.mode] = st.churu; st.newRecord = true; }
+    }
+    store.total += st.churu;
+    persist();
+    updateHomeStats();
+
+    var head, sub;
+    if(pct === 100){ head = '완벽해! 만점이야 🐾'; sub = '하양이가 감동해서 츄르를 한 보따리 내왔어.'; }
+    else if(pct >= 80){ head = '아주 좋아!'; sub = '거의 다 맞혔어. 틀린 표현만 한 번 더 보면 완벽해.'; }
+    else if(pct >= 60){ head = '좋아, 절반은 넘었어'; sub = '아래 표현만 다시 읽어 보면 금방 늘어.'; }
+    else { head = '괜찮아, 시작이 반이야'; sub = '한 번 더 하면 훨씬 잘할 거야. 하양이가 기다릴게.'; }
+    if(st.mode === 'wrong' && !store.wrong.length){ head = '오답 노트 클리어! 🎉'; sub = '틀렸던 표현을 모두 지웠어. 하양이가 박수를 쳐.'; }
+
+    $('#resHead').textContent = head;
+    $('#resSub').textContent = sub;
+    $('#resChuru').textContent = st.churu;
+    $('#resScore').textContent = st.correct + '/' + total;
+    $('#resCombo').textContent = st.bestCombo;
+    if(canRecord){
+      var rec = '최고 기록 ' + store.best[st.mode] + ' 츄르';
+      $('#resRecord').innerHTML = st.newRecord
+        ? '<span class="new">새 기록!</span>' + rec
+        : rec + ' · 이번 ' + st.churu + ' 츄르';
+    } else {
+      var label = MODE_NAMES[st.mode] || '';
+      if(st.mode === 'cat') label = MODE_NAMES.cat + ' · ' + catName(st.day);
+      $('#resRecord').textContent = label + ' · 이번 ' + st.churu + ' 츄르 · 보유 ' + owned() + ' 츄르';
+    }
+
+    var note = $('#resNote');
+    if(st.mode === 'wrong'){
+      note.style.display = 'block';
+      note.innerHTML = store.wrong.length
+        ? ('📕 오답 노트에 ' + store.wrong.length + '문장이 남았어요')
+        : '<span class="new">🎉 클리어!</span> 오답 노트를 모두 지웠어요';
+    } else if(st.missed.length){
+      note.style.display = 'block';
+      note.textContent = '📕 틀린 ' + st.missed.length + '문장을 오답 노트에 담았어요 (전체 ' + store.wrong.length + '문장)';
+    } else {
+      note.style.display = 'none';
+    }
+    var wb = $('#wrongBtn');
+    if(store.wrong.length){ wb.style.display = 'block'; wb.textContent = '틀린 문제 다시 풀기 (' + store.wrong.length + ')'; }
+    else { wb.style.display = 'none'; }
+
+    var box = $('#missedBox'), list = $('#missList');
+    list.innerHTML = '';
+    if(st.missed.length){
+      box.style.display = 'block';
+      st.missed.forEach(function(q){
+        var row = document.createElement('div');
+        row.className = 'miss-item';
+        var t = document.createElement('div');
+        t.className = 't';
+        var e = document.createElement('div'); e.className = 'e'; e.textContent = q.en;
+        var k = document.createElement('div'); k.className = 'k'; k.textContent = q.ko;
+        t.appendChild(e); t.appendChild(k);
+        var say = document.createElement('button');
+        say.className = 'say-btn'; say.setAttribute('aria-label', '발음 듣기'); say.textContent = '🔊';
+        say.addEventListener('click', function(){ speak(q.en); });
+        row.appendChild(t); row.appendChild(say);
+        list.appendChild(row);
+      });
+    } else {
+      box.style.display = 'none';
+    }
+
+    sfx('win');
+    show(elResult);
+    setTimeout(function(){ popFx(); }, 120);
+  }
+
+  /* ---------------- events ---------------- */
+  function startWrong(){
+    if(!store.wrong.length){ show(elEmpty); return; }
+    start('wrong', 0);
+  }
+  catTap(elHomeCat, function(){
+    if(store.wear && Math.random() < 0.5) sayHome('내 ' + accName() + ' 어때? 냥~');
+    else sayHome(TAP_LINES[Math.floor(Math.random() * TAP_LINES.length)]);
+    sfx('tick');
+  });
+  catTap(document.getElementById('playCat'), function(){
+    var lines = ['츄르 줄래? 냥~','오늘도 와 줬네!','나 쓰다듬어 줄래?','같이 영어 한마디 해 볼까?'];
+    sayPlay(lines[Math.floor(Math.random() * lines.length)]);
+    sfx('tick');
+  });
+  $('#modeReview').addEventListener('click', function(){ sfx('tick'); start('review', ''); });
+  $('#modeTravel').addEventListener('click', function(){ sfx('tick'); renderCats(); show(elTravel); });
+  $('#travelBack').addEventListener('click', function(){ sfx('tick'); show(elHome); updateHomeStats(); });
+  $('#travelAll').addEventListener('click', function(){ sfx('tick'); start('travel', ''); });
+  $('#catList').addEventListener('click', function(e){
+    var row = e.target.closest ? e.target.closest('.day-row') : null;
+    if(!row) return;
+    sfx('tick');
+    start('cat', row.getAttribute('data-cat') || '');
+  });
+  $('#tileWrong').addEventListener('click', function(){ sfx('tick'); startWrong(); });
+  $('#emptyBack').addEventListener('click', function(){ sfx('tick'); show(elHome); updateHomeStats(); });
+  $('#emptyGo').addEventListener('click', function(){ sfx('tick'); show(elHome); updateHomeStats(); });
+  $('#tilePlay').addEventListener('click', function(){ sfx('tick'); renderPlay(); show(elPlay); });
+  $('#playBack').addEventListener('click', function(){ sfx('tick'); show(elHome); updateHomeStats(); });
+  $('#feedBtn').addEventListener('click', feed);
+  $('#accGrid').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-buy]') : null;
+    if(!b) return;
+    buyAcc(b.getAttribute('data-buy'));
+  });
+  $('#wrongBtn').addEventListener('click', function(){ sfx('tick'); startWrong(); });
+
+  function bankRound(){
+    if(!st.mode || st.churu <= 0) return;
+    var canRecord = (st.mode === 'review' || st.mode === 'travel');
+    if(canRecord && st.churu > (store.best[st.mode] || 0)) store.best[st.mode] = st.churu;
+    store.total += st.churu;
+    st.churu = 0;
+    persist();
+    updateHomeStats();
+  }
+
+  $('#quitBtn').addEventListener('click', function(){
+    if(st.idx > 0 || st.answered){
+      if(!window.confirm('그만하고 처음으로 돌아갈까요? 지금까지 모은 츄르는 저장돼요.')) return;
+    }
+    bankRound();
+    elSheet.classList.remove('up');
+    show(elHome);
+    updateHomeStats();
+    sayHome('또 놀러 와. 기다릴게 🐾');
+  });
+  $('#resHome').addEventListener('click', function(){ sfx('tick'); show(elHome); updateHomeStats(); sayHome('또 놀러 와. 기다릴게 🐾'); });
+  $('#againBtn').addEventListener('click', function(){ sfx('tick'); start(st.mode, st.day); });
+  $('#otherBtn').addEventListener('click', function(){ sfx('tick'); show(elHome); updateHomeStats(); sayHome('어떤 표현을 연습해 볼까?'); });
+  elNext.addEventListener('click', next);
+  elSay.addEventListener('click', function(){ speak(st.list[st.idx].q.en); });
+  $('#shSay').addEventListener('click', function(){ speak(st.list[st.idx].q.en); });
+
+  var soundBtns = document.querySelectorAll('.sound-btn');
+  for(var s = 0; s < soundBtns.length; s++){
+    soundBtns[s].addEventListener('click', function(){
+      store.sound = !store.sound;
+      persist();
+      setSoundUI();
+      showToast(store.sound ? '효과음 켜짐' : '효과음 꺼짐 (영어 발음은 계속 나와요)');
+      if(store.sound){ audio(); sfx('tick'); }
+    });
+  }
+
+  // first gesture unlocks audio on mobile browsers
+  document.addEventListener('touchstart', function once(){ audio(); document.removeEventListener('touchstart', once); }, {passive:true});
+  document.addEventListener('click', function once2(){ audio(); document.removeEventListener('click', once2); }, {passive:true});
+
+  /* ---------------- boot ---------------- */
+  setSoundUI();
+  applyAccessories();
+  renderCats();
+  renderPlay();
+  var freshStamp = markAttendance();
+  updateHomeStats();
+  show(elHome);
+  setTimeout(function(){ sayHome('안녕, 나는 하양이야. 오늘도 영어 한마디 해 볼까?'); }, 320);
+  if(freshStamp){
+    setTimeout(function(){ showToast('출석 도장! ' + streakCount() + '일 연속이야 🐾'); }, 1500);
+  }
+})();
+</script>
+</body>
+</html>

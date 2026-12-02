@@ -599,6 +599,10 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     box-shadow:0 26px 70px rgba(120,85,55,.26), 0 0 0 1px rgba(255,255,255,.55) inset;
   }
 }
+
+/* 웹 배포용: 버튼에 포커스가 갈 때 overflow:hidden 컨테이너가 잠깐 스크롤되어
+   상단 바·고양이가 화면 밖으로 밀리는 현상 방지 (overflow:clip 은 스크롤 자체를 막는다) */
+#app,#quiz{overflow:clip}
 </style>
 <script src="tts-bridge.js"></script>
 </head>

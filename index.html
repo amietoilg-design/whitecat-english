@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#FFF6EC">
+<meta name="description" content="하얀 고양이 구름이와 함께하는 해외여행 생존 영어 퀴즈 — 카페·식당·호텔·쇼핑·길찾기 44문장과 복습 20문장을 무료로, 설치 없이 웹에서.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="하얀 고양이의 영어 한마디">
+<meta property="og:title" content="하얀 고양이의 영어 한마디">
+<meta property="og:description" content="구름이와 함께하는 해외여행 생존 영어 44문장 + 복습 20문장 · 설치 없이 웹에서 무료로">
+<meta property="og:url" content="https://amietoilg-design.github.io/whitecat-english/">
+<meta property="og:image" content="https://amietoilg-design.github.io/whitecat-english/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="하얀 고양이 구름이와 함께하는 영어 퀴즈">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -570,7 +583,18 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   .q-text{font-size:18px}
   .opt{min-height:52px;padding:10px 12px}
   .opt .txt{font-size:14.5px}
-  .foot{margin-top:10px}
+/* 웹 배포용: 넓은 화면(PC·태블릿 가로)에서는 휴대폰 폭 컬럼으로 가운데에 보여 준다 */
+@media (min-width:520px) and (min-height:560px){
+  body{display:flex;justify-content:center;align-items:center;background:#EFE1D0}
+  #app{
+    width:414px;height:min(100dvh,896px);
+    border-radius:26px;overflow:hidden;
+    background:
+      radial-gradient(120% 55% at 50% 0%, #FFF0DC 0%, rgba(255,240,220,0) 60%),
+      radial-gradient(80% 40% at 100% 100%, #FFEFE4 0%, rgba(255,239,228,0) 70%),
+      var(--bg);
+    box-shadow:0 26px 70px rgba(120,85,55,.26), 0 0 0 1px rgba(255,255,255,.55) inset;
+  }
 }
 </style>
 <script src="tts-bridge.js"></script>

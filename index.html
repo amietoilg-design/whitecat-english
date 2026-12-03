@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#FFF6EC">
-<meta name="description" content="하얀 고양이 구름이와 함께하는 해외여행 생존 영어 퀴즈 — 카페·식당·호텔·쇼핑·길찾기 44문장과 복습 20문장을 무료로, 설치 없이 웹에서.">
+<meta name="description" content="하얀 고양이 구름이와 함께하는 해외여행 생존 영어 퀴즈 — 상황별 6가지 58문장과 복습 40문장을 무료로, 설치 없이 웹에서.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="하얀 고양이의 영어 한마디">
 <meta property="og:title" content="하얀 고양이의 영어 한마디">
-<meta property="og:description" content="구름이와 함께하는 해외여행 생존 영어 44문장 + 복습 20문장 · 설치 없이 웹에서 무료로">
+<meta property="og:description" content="구름이와 함께하는 해외여행 생존 영어 58문장 + 복습 40문장 · 설치 없이 웹에서 무료로">
 <meta property="og:url" content="https://amietoilg-design.github.io/whitecat-english/">
 <meta property="og:image" content="https://amietoilg-design.github.io/whitecat-english/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -586,6 +586,10 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   .foot{margin-top:10px}
 }
 
+/* v6: 버튼에 포커스가 갈 때 overflow:hidden 컨테이너가 잠깐 스크롤되어
+   상단 바·고양이가 화면 밖으로 밀리는 현상 방지 (overflow:clip 은 스크롤 자체를 막는다) — 웹 버전과 같은 수정 */
+#app,#quiz{overflow:clip}
+
 /* 웹 배포용: 넓은 화면(PC·태블릿 가로)에서는 휴대폰 폭 컬럼으로 가운데에 보여 준다 */
 @media (min-width:520px) and (min-height:560px){
   body{display:flex;justify-content:center;align-items:center;background:#EFE1D0}
@@ -599,10 +603,6 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     box-shadow:0 26px 70px rgba(120,85,55,.26), 0 0 0 1px rgba(255,255,255,.55) inset;
   }
 }
-
-/* 웹 배포용: 버튼에 포커스가 갈 때 overflow:hidden 컨테이너가 잠깐 스크롤되어
-   상단 바·고양이가 화면 밖으로 밀리는 현상 방지 (overflow:clip 은 스크롤 자체를 막는다) */
-#app,#quiz{overflow:clip}
 </style>
 <script src="tts-bridge.js"></script>
 </head>
@@ -655,7 +655,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
             </g>
           </svg>
         </span>
-        <span class="mode-text"><b>내가 배운 표현 복습</b><small id="subReview">최근에 익힌 20문장</small></span>
+        <span class="mode-text"><b>내가 배운 표현 복습</b><small id="subReview">최근에 익힌 40문장</small></span>
         <span class="mode-go">›</span>
       </button>
       <button class="mode-card travel" id="modeTravel">
@@ -676,7 +676,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
             </g>
           </svg>
         </span>
-        <span class="mode-text"><b>해외여행 생존 영어</b><small id="subTravel">상황별 6가지 · 45문장</small></span>
+        <span class="mode-text"><b>해외여행 생존 영어</b><small id="subTravel">상황별 6가지 · 58문장</small></span>
         <span class="mode-go">›</span>
       </button>
     </div>
@@ -816,7 +816,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       <p>여행지에서 바로 쓰는 한마디예요. 급한 상황부터 골라도 좋아요.</p>
     </div>
 
-    <button class="all-btn" id="travelAll">전체 문장 한 번에<small id="travelAllSub">상황 6가지 · 45문장 몰아서 풀기</small></button>
+    <button class="all-btn" id="travelAll">전체 문장 한 번에<small id="travelAllSub">상황 6가지 · 58문장 몰아서 풀기</small></button>
 
     <div class="day-list" id="catList"></div>
   </section>
@@ -1086,6 +1086,134 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       chunks:[['Could you','~해 주시겠어요?'],['speak a little slower','조금 더 천천히 말하다'],['please','부탁할 때 끝에 붙여요']] }
   ];
 
+  /* v6 (2026-12-03): 최근 배운 20문장 — 12-03 일기 6 · 12-03 호텔 5 · 12-02 수업 ⑨ 4 · 12-02 여행 5
+     복습에는 이 순서 그대로 맨 앞에 붙고, 해외여행 카테고리에는 맞는 상황에만 들어가요(일기는 복습 전용). */
+  var V6_Q = [
+    /* ---- 12-03 오늘의 영어 일기 6문장 (복습 전용 · today) ---- */
+    { cat:'daily', today:true, type:'ko', label:'뜻 → 영어', q:'오늘은 일이 평소보다 일찍 끝났어.',
+      en:'Work finished earlier than usual today.', ko:'오늘은 일이 평소보다 일찍 끝났어.', pron:'워크 피니시드 얼리어 댄 유주얼 투데이',
+      opts:['Work finished earlier than usual today.','Work finished early than usual today.','Work finishes earlier than usual today.','Work finished later than usual today.'], a:0,
+      chunks:[['Work finished','일이 끝났어'],['earlier than usual','평소보다 일찍'],['today','오늘']],
+      extra:'early를 비교할 때는 earlier를 써요. earlier than usual = 평소보다 일찍.' },
+
+    { cat:'daily', today:true, type:'en', label:'영어 → 뜻', q:'I had two complaints at work.',
+      en:'I had two complaints at work.', ko:'업무에 관한 클레임이 두 개나 있었어.', pron:'아이 해드 투 컴플레인츠 앳 워크',
+      opts:['업무에 관한 클레임이 두 개나 있었어.','업무에 관한 칭찬을 두 번 들었어.','해야 할 일이 두 개나 남았어.','직원 두 명이 그만뒀어.'], a:0,
+      chunks:[['I had','나는 ~이 있었다'],['two complaints','불만·클레임 두 건'],['at work','업무에서']],
+      extra:'complaint는 불평·항의라는 뜻이에요. 손님이나 거래처가 문제를 제기한 상황에 써요.' },
+
+    { cat:'daily', today:true, type:'ko', label:'뜻 → 영어', q:'퇴근 후에 마트에 들러서 장을 봤어.',
+      en:'I stopped by the grocery store after work.', ko:'퇴근 후에 마트에 들러서 장을 봤어.', pron:'아이 스탑드 바이 더 그로서리 스토어 애프터 워크',
+      opts:['I stopped by the grocery store after work.','I stopped at the grocery store before work.','I stop by the grocery store after work.','I stopped by the grocery store after walking.'], a:0,
+      chunks:[['I stopped by','잠깐 들렀어'],['the grocery store','마트·식료품 가게'],['after work','퇴근 후에']],
+      extra:'stop by는 지나가다 잠깐 들르다. 장을 보다는 do the grocery shopping 이라고 해요.' },
+
+    { cat:'daily', today:true, type:'blank', label:'빈칸 채우기', q:'I bought apples, persimmons, ____, and some snacks.',
+      en:'I bought apples, persimmons, tangerines, and some snacks.', ko:'사과와 감, 귤 그리고 몇 가지 과자를 샀어.', pron:'아이 보트 애플스, 퍼시먼스, 탠저린스, 앤 썸 스낵스',
+      opts:['tangerines','tangerine','a tangerines','tangerines juice'], a:0,
+      chunks:[['I bought','나는 샀어'],['apples, persimmons, tangerines','사과, 감, 귤'],['and some snacks','그리고 과자 몇 가지']],
+      extra:'persimmon은 감, tangerine은 귤이에요. 여러 개면 뒤에 -s를 붙여요.' },
+
+    { cat:'daily', today:true, type:'en', label:'영어 → 뜻', q:'Also, the 3D-printed cup tray I ordered a few days ago arrived.',
+      en:'Also, the 3D-printed cup tray I ordered a few days ago arrived.', ko:'며칠 전 주문한 정수기 컵받침 3D 프린트물이 도착했어.', pron:'올소, 더 쓰리디 프린티드 컵 트레이 아이 오더드 어 퓨 데이즈 어고 어라이브드',
+      opts:['며칠 전 주문한 정수기 컵받침 3D 프린트물이 도착했어.','며칠 전에 주문한 컵받침이 아직 안 왔어.','어제 주문한 3D 프린트물이 잘못 왔어.','며칠 전에 컵받침을 주문했어.'], a:0,
+      chunks:[['Also','그리고 또'],['the 3D-printed cup tray','3D 프린트한 컵받침'],['I ordered a few days ago','며칠 전에 주문한'],['arrived','도착했어']],
+      extra:'a few days ago = 며칠 전. arrived는 도착했어 — 물건이 주어일 때 써요.' },
+
+    { cat:'daily', today:true, type:'en', label:'영어 → 뜻', q:"It fit perfectly and worked as well as expected, so I'm really happy with it.",
+      en:"It fit perfectly and worked as well as expected, so I'm really happy with it.", ko:'장착해 보니 딱 맞고 기대한 만큼 잘 작동해서 꽤 마음에 들었어.', pron:'잇 핏 퍼펙트리 앤 워크드 애즈 웰 애즈 익스펙티드, 쏘 아임 리얼리 해피 위드 잇',
+      opts:['장착해 보니 딱 맞고 기대한 만큼 잘 작동해서 꽤 마음에 들었어.','장착해 보니 조금 커서 기대만큼 잘 안 됐어.','포장이 잘 되어 있었지만 아직 쓰지는 않았어.','딱 맞았지만 기대보다 조금 아쉬웠어.'], a:0,
+      chunks:[['It fit perfectly','딱 맞았어'],['worked as well as expected','기대한 만큼 잘 작동했어'],["I'm really happy with it",'꽤 마음에 들어']],
+      extra:'fit은 (치수가) 맞다 — 과거형도 fit. be happy with ~ = ~에 만족하다.' },
+
+    /* ---- 12-03 호텔 체크인 5문장 (🏨 호텔 · today) ---- */
+    { cat:'hotel', today:true, type:'en', label:'영어 → 뜻', q:"I'd like to check in, please.",
+      en:"I'd like to check in, please.", ko:'체크인하러 왔습니다.', pron:'아이드 라이크 투 체크 인, 플리즈',
+      opts:['체크인하러 왔습니다.','체크아웃하러 왔습니다.','짐을 맡기러 왔습니다.','예약을 취소하러 왔습니다.'], a:0,
+      chunks:[["I'd like to",'~하고 싶습니다'],['check in','체크인하다'],[', please','공손하게 한마디 더']],
+      extra:'예약했다면 I have a reservation. 을 먼저 말하고 이어서 I\'d like to check in, please. 라고 해요.' },
+
+    { cat:'hotel', today:true, type:'en', label:'영어 → 뜻', q:'Here you are.',
+      en:'Here you are.', ko:'여기 있습니다. (건네줄 때)', pron:'히어 유 아',
+      opts:['여기 있습니다. (건네줄 때)','저기 있습니다.','어디에 있어요?','이것이 제 것입니다.'], a:0,
+      chunks:[['Here','여기'],['you are','(건네며) 여기 있습니다'],['건넬 때','Here you are. / Here you go.']],
+      extra:'여권이나 예약 확인서를 건네며 Here you are. 라고 해요. 격식 없이 Here you go. 도 많이 써요.' },
+
+    { cat:'hotel', today:true, type:'ko', label:'뜻 → 영어', q:'가방 좀 맡길 수 있을까요?',
+      en:'Can I leave my bags here?', ko:'가방 좀 맡길 수 있을까요?', pron:'캔 아이 리브 마이 백스 히어',
+      opts:['Can I leave my bags here?','Can I leave my bags there?','Can I take my bags here?','Can you leave my bags here?'], a:0,
+      chunks:[['Can I leave','~을 두고 가도 되나요?'],['my bags','제 가방'],['here','여기에']],
+      extra:'체크인 전이나 체크아웃 후에 짐을 맡기는 건 luggage storage. 짐 보관소를 알려 달라고 할 때도 써요.' },
+
+    { cat:'hotel', today:true, type:'ko', label:'뜻 → 영어', q:'와이파이 비밀번호가 뭐예요?',
+      en:"What's the Wi-Fi password?", ko:'와이파이 비밀번호가 뭐예요?', pron:'왓츠 더 와이파이 패스워드',
+      opts:["What's the Wi-Fi password?","What's the Wi-Fi name?","Who's the Wi-Fi password?","What's the Wi-Fi number?"], a:0,
+      chunks:[["What's",'~는 뭐예요?'],['the Wi-Fi password','와이파이 비밀번호'],['Wi-Fi','[와이파이]라고 읽어요']],
+      extra:'이미 있는 The Wi-Fi isn\'t working. 과 함께 쓰면 호텔에서 와이파이 문제는 끝이에요.' },
+
+    { cat:'hotel', today:true, type:'ko', label:'뜻 → 영어', q:'체크아웃은 몇 시예요?',
+      en:'What time is check-out?', ko:'체크아웃은 몇 시예요?', pron:'왓 타임 이즈 체크아웃',
+      opts:['What time is check-out?','What time is check-in?','What time is check-out time?','How time is check-out?'], a:0,
+      chunks:[['What time','몇 시'],['is check-out','체크아웃은'],['check-in / check-out','들어가는 시간 / 나오는 시간']],
+      extra:'보통 11시~12시예요. 늦게 나가려면 Can I have a late check-out? 이라고 물어요.' },
+
+    /* ---- 12-02 ChatGPT 수업 ⑨ 전화로 문의하기 4문장 (🤝 약속·소통) ---- */
+    { cat:'talk', type:'ko', label:'뜻 → 영어', q:'제 주문 때문에 전화드렸어요.',
+      en:"I'm calling about my order.", ko:'제 주문 때문에 전화드렸어요.', pron:'아임 콜링 어바웃 마이 오더',
+      opts:["I'm calling about my order.","I'm calling to my order.",'I call about my order.',"I'm calling about your order."], a:0,
+      chunks:[["I'm calling",'전화하고 있어요'],['about','~에 관해서'],['my order','제 주문']],
+      extra:'전화 첫마디는 I\'m calling about ~. 뒤에 궁금한 것만 붙이면 돼요.' },
+
+    { cat:'talk', type:'en', label:'영어 → 뜻', q:'Could you help me?',
+      en:'Could you help me?', ko:'저 좀 도와주시겠어요?', pron:'쿠쥬 헬프 미?',
+      opts:['저 좀 도와주시겠어요?','저 좀 기다려 주시겠어요?','저 좀 불러 주시겠어요?','저 좀 찾아 주시겠어요?'], a:0,
+      chunks:[['Could you','~해 주시겠어요?'],['help me','저를 도와주세요'],['Could you + 동사','정중한 부탁']],
+      extra:'급할 때는 Excuse me, could you help me? 처럼 Excuse me를 앞에 붙여요.' },
+
+    { cat:'talk', type:'en', label:'영어 → 뜻', q:'One moment, please.',
+      en:'One moment, please.', ko:'잠시만 기다려 주세요.', pron:'원 모먼트 플리즈',
+      opts:['잠시만 기다려 주세요.','잠시만 앉아 계세요.','잠시 후에 다시 와 주세요.','한 번만 더 도와주세요.'], a:0,
+      chunks:[['One moment','잠깐'],['please','부탁할 때'],['전화에서','잠깐 확인할 때 자주 써요']],
+      extra:'전화로 찾는 사람을 바꿔 줄 때도 One moment, please. 라고 해요.' },
+
+    { cat:'talk', type:'ko', label:'뜻 → 영어', q:'확인하고 다시 전화드릴게요.',
+      en:"I'll check and call you back.", ko:'확인하고 다시 전화드릴게요.', pron:'아일 첵 앤 콜 유 백',
+      opts:["I'll check and call you back.","I'll check and call back you.",'I check and call you back.',"I'll check and called you back."], a:0,
+      chunks:[["I'll",'나는 ~할게요'],['check','확인하다'],['call you back','다시 전화하다']],
+      extra:'전에 넣은 I\'ll call you back. 과 같은 표현이에요. 확인할 게 있으면 check를 붙여요.' },
+
+    /* ---- 12-02 여행 실전 5문장 (상황별 카테고리) ---- */
+    { cat:'move', type:'en', label:'영어 → 뜻', q:'Where is the bathroom?',
+      en:'Where is the bathroom?', ko:'화장실이 어디예요?', pron:'웨얼 이즈 더 배쓰룸?',
+      opts:['화장실이 어디예요?','지하철역이 어디예요?','계산서 좀 주시겠어요?','사진 좀 찍어 주실 수 있어요?'], a:0,
+      chunks:[['Where is','어디예요?'],['the bathroom','화장실 (미국식 일상 표현)'],['bathroom / restroom','같은 뜻 — 영국은 toilet']],
+      extra:'앱에 있는 Where is the restroom? 과 같은 뜻이에요. 식당·호텔에서는 restroom, 집·가게에서는 bathroom을 더 많이 써요.' },
+
+    { cat:'food', type:'en', label:'영어 → 뜻', q:'Can I get the check, please?',
+      en:'Can I get the check, please?', ko:'계산서 좀 주시겠어요? (미국식)', pron:'캔 아이 겟 더 체크, 플리즈?',
+      opts:['계산서 좀 주시겠어요? (미국식)','메뉴판 좀 주시겠어요?','물 좀 주시겠어요?','카드로 계산해도 될까요?'], a:0,
+      chunks:[['Can I get','~ 주시겠어요?'],['the check','계산서 (미국식)'],['please','부탁할 때']],
+      extra:'미국에서는 the check, 영국·유럽에서는 the bill 이라고 해요.' },
+
+    { cat:'talk', type:'en', label:'영어 → 뜻', q:'Could you take a picture?',
+      en:'Could you take a picture?', ko:'사진 좀 찍어주실 수 있어요?', pron:'쿠쥬 테이크 어 픽쳐?',
+      opts:['사진 좀 찍어주실 수 있어요?','사진을 보여 주실 수 있어요?','이거 얼마예요?','화장실이 어디예요?'], a:0,
+      chunks:[['Could you','~해 주시겠어요?'],['take a picture','사진을 찍다'],['take','(사진을) 찍다 — make가 아니에요']],
+      extra:'저희까지 찍어 달라고 할 때는 Can you take a picture for us? 라고 해요.' },
+
+    { cat:'move', type:'ko', label:'뜻 → 영어', q:'지하철역이 어디예요?',
+      en:'Where is the subway station?', ko:'지하철역이 어디예요?', pron:'웨얼 이즈 더 서브웨이 스테이션?',
+      opts:['Where is the subway station?','Where is the subway?','Where is subway station?','How is the subway station?'], a:0,
+      chunks:[['Where is','어디예요?'],['the subway station','지하철역'],['subway','미국식 — 영국은 the tube / underground']],
+      extra:'역까지 가는 방법을 물을 때는 How do I get to the station? 이라고 해요.' },
+
+    { cat:'move', type:'ko', label:'뜻 → 영어', q:'루브르 박물관으로 가주세요.',
+      en:'To the Louvre Museum, please.', ko:'루브르 박물관으로 가주세요.', pron:'투 더 루브 뮤지엄, 플리즈.',
+      opts:['To the Louvre Museum, please.','For the Louvre Museum, please.','At the Louvre Museum, please.','The Louvre Museum is please.'], a:0,
+      chunks:[['To ~, please','~으로 가주세요 (택시에서)'],['the Louvre Museum','루브르 박물관'],['기사에게','목적지만 말해도 통해요']],
+      extra:'택시에 타고 목적지만 말할 때는 To + 장소, please. 로 짧게 말해요.' }
+  ];
+
   var REVIEW_OLD = [
     { type:'ko', label:'뜻 → 영어', q:'평소처럼 일했어.',
       en:'I worked as usual.', ko:'평소처럼 일했어.',
@@ -1150,7 +1278,12 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       extra:'coffee는 윗니로 아랫입술을 살짝 스치며 f 발음을 내면 copy와 헷갈리지 않아요.' }
   ];
 
-  var REVIEW = NEW_Q.filter(function(q){ return q.review !== false; }).concat(REVIEW_OLD);
+  /* v6: 12-03 일기 6 → 12-03 호텔 5 → 12-02 9 순서로 복습 맨 앞에 붙이고, 그 뒤에 v5까지의 복습이 이어져요 */
+  var REVIEW = V6_Q.slice().concat(
+    NEW_Q.filter(function(q){ return q.review !== false; })
+  ).concat(REVIEW_OLD);
+  /* 복습 퀴즈에서 순서를 고정하는 맨 앞 묶음 = 오늘(12-03) 배운 11문장 */
+  var REVIEW_HEAD = V6_Q.filter(function(q){ return q.today; }).length;
 
   var TRAVEL = [
     { cat:'cafe', type:'ko', label:'뜻 → 영어', q:'커피 한 잔 주세요.',
@@ -1335,6 +1468,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     TRAVEL.forEach(function(q){ if(q.cat === c.key) take(q); });
     BASIC.forEach(function(q){ if(TOPIC_CAT[q.topic] === c.key) take(q); });
     NEW_Q.forEach(function(q){ if(q.cat === c.key) take(q); });
+    V6_Q.forEach(function(q){ if(q.cat === c.key) take(q); });
     CAT_BY[c.key] = list;
     CAT_Q = CAT_Q.concat(list);
   });
@@ -1364,7 +1498,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   /* ---------------- question index ---------------- */
   var QMAP = {};
   (function indexQuestions(){
-    var sets = [['n', NEW_Q], ['r', REVIEW_OLD], ['t', TRAVEL], ['b', BASIC], ['c', CAT_Q]];
+    var sets = [['n', NEW_Q], ['v', V6_Q], ['r', REVIEW_OLD], ['t', TRAVEL], ['b', BASIC], ['c', CAT_Q]];
     for(var s = 0; s < sets.length; s++){
       for(var i = 0; i < sets[s][1].length; i++){
         var q = sets[s][1][i];
@@ -1876,7 +2010,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     if(markAttendance()) renderAttendance();
     st.mode = mode;
     st.day = key || '';
-    st.list = buildRound(src, (mode === 'review') ? NEW_Q.filter(function(q){ return q.review !== false; }).length : 0);
+    st.list = buildRound(src, (mode === 'review') ? REVIEW_HEAD : 0);
     st.idx = 0; st.churu = 0; st.correct = 0; st.combo = 0; st.bestCombo = 0;
     st.missed = []; st.removed = 0; st.newRecord = false;
     elQCat.classList.remove('happy','sad');

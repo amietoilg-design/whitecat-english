@@ -1,0 +1,26 @@
+name: v8 web deploy
+on:
+  push:
+    paths:
+      - .github/workflows/v8-web-deploy.yml
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch v8 web files
+        run: |
+          curl -fsSL https://dpaste.org/H1z0J/raw -o index.html
+          curl -fsSL https://dpaste.org/LGMrO/raw | base64 -d > og-image.png
+          curl -fsSL https://dpaste.org/VRwGh/raw -o README.md
+          ls -l index.html og-image.png README.md
+          grep -c "var V8_Q" index.html
+      - name: commit and push
+        run: |
+          git config user.name whitecat-deploy
+          git config user.email amietoilg@gmail.com
+          git add index.html og-image.png README.md
+          git commit -m "하얀고양이 영어 v8 웹 반영 (일상 34 · 여행 69 · 복습 70)"
+          git push

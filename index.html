@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#FFF6EC">
-<meta name="description" content="하얀 고양이 구름이와 함께하는 영어 퀴즈 — 일상 생활 29문장, 해외여행 상황별 6가지 49문장, 복습 45문장을 무료로, 설치 없이 웹에서.">
+<meta name="description" content="하얀 고양이 구름이와 함께하는 영어 퀴즈 — 일상 생활 34문장, 해외여행 상황별 6가지 69문장, 복습 70문장을 무료로, 설치 없이 웹에서.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="하얀 고양이의 영어 한마디">
 <meta property="og:title" content="하얀 고양이의 영어 한마디">
-<meta property="og:description" content="구름이와 함께하는 일상 생활 29문장 · 해외여행 생존 영어 49문장 + 복습 45문장 · 설치 없이 웹에서 무료로">
+<meta property="og:description" content="구름이와 함께하는 일상 생활 34문장 · 해외여행 생존 영어 69문장 + 복습 70문장 · 설치 없이 웹에서 무료로">
 <meta property="og:url" content="https://amietoilg-design.github.io/whitecat-english/">
 <meta property="og:image" content="https://amietoilg-design.github.io/whitecat-english/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -659,7 +659,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
             </g>
           </svg>
         </span>
-        <span class="mode-text"><b>내가 배운 표현 복습</b><small id="subReview">최근에 익힌 45문장</small></span>
+        <span class="mode-text"><b>내가 배운 표현 복습</b><small id="subReview">최근에 익힌 70문장</small></span>
         <span class="mode-go">›</span>
       </button>
       <button class="mode-card travel" id="modeTravel">
@@ -680,7 +680,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
             </g>
           </svg>
         </span>
-        <span class="mode-text"><b>해외여행 생존 영어</b><small id="subTravel">상황별 6가지 · 49문장</small></span>
+        <span class="mode-text"><b>해외여행 생존 영어</b><small id="subTravel">상황별 6가지 · 69문장</small></span>
         <span class="mode-go">›</span>
       </button>
       <button class="mode-card daily" id="modeDaily">
@@ -694,7 +694,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
             <circle cx="11.6" cy="32.6" r="3.4" fill="#FFE9A8" stroke="#E4A23D" stroke-width="1.4"/>
           </svg>
         </span>
-        <span class="mode-text"><b>일상 생활 영어</b><small id="subDaily">일·집·건강 29문장</small></span>
+        <span class="mode-text"><b>일상 생활 영어</b><small id="subDaily">일·집·건강·일과 34문장</small></span>
         <span class="mode-go">›</span>
       </button>
     </div>
@@ -834,7 +834,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       <p>여행지에서 바로 쓰는 한마디예요. 급한 상황부터 골라도 좋아요.</p>
     </div>
 
-    <button class="all-btn" id="travelAll">전체 문장 한 번에<small id="travelAllSub">상황 6가지 · 49문장 몰아서 풀기</small></button>
+    <button class="all-btn" id="travelAll">전체 문장 한 번에<small id="travelAllSub">상황 6가지 · 69문장 몰아서 풀기</small></button>
 
     <div class="day-list" id="catList"></div>
   </section>
@@ -1330,12 +1330,168 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       extra:'병원에 가는 건 see a doctor예요. look은 look at ~ 처럼 at을 붙여야 해요.' }
   ];
 
-  /* v7: 12-03 수업 ⑩ 5 → 12-03 일기·호텔 11 → 12-02 9 순서로 복습 맨 앞에 붙고, 그 뒤에 v5까지의 복습이 이어져요 */
-  var REVIEW = V7_Q.slice().concat(V6_Q).concat(
+  /* v8 (2026-12-08): ChatGPT 매일 저녁 영어 수업 ⑪~⑮ 25문장
+     순서는 최신 수업부터 — ⑮ 12-08 → ⑭ 12-07 → ⑬ 12-06 → ⑫ 12-05 → ⑪ 12-04.
+     복습 맨 앞에 이 순서 그대로 고정되고, 여행 카테고리에는 상황에 맞는 문장만 들어가요(하루 일과는 복습·일상 전용). */
+  var V8_Q = [
+    /* ---- 수업 ⑮ (12-08) 하루 일과와 습관 5문장 · 일상 ---- */
+    { cat:'daily', today:true, type:'en', label:'영어 → 뜻', q:'I usually wake up early.',
+      en:'I usually wake up early.', ko:'저는 보통 일찍 일어나요.', pron:'아이 유주얼리 웨이크 업 얼리',
+      opts:['저는 보통 일찍 일어나요.','저는 가끔 늦게 일어나요.','저는 보통 일찍 자요.','저는 오늘 일찍 일어났어요.'], a:0,
+      chunks:[['I usually','나는 보통'],['wake up','잠에서 깨어나다'],['early','일찍']],
+      extra:'usually는 반복되는 습관을 말해요. 오늘 한 번 일어난 일은 I woke up early today. 라고 해요.' },
+
+    { cat:'daily', today:true, type:'ko', label:'뜻 → 영어', q:'출근해야 해요.',
+      en:'I have to go to work.', ko:'출근해야 해요.', pron:'아이 해프 투 고 투 워크',
+      opts:['I have to go to work.','I have to go to the work.','I have go to work.','I must going to work.'], a:0,
+      chunks:[['I have to','~해야 해요'],['go to work','출근하다'],['work','직장 — 관사 없이 써요']],
+      extra:'have to는 의무를 말해요. must보다 부드럽고 회화에서 더 자주 써요.' },
+
+    { cat:'daily', today:true, type:'en', label:'영어 → 뜻', q:"I'm busy today.",
+      en:"I'm busy today.", ko:'오늘은 바빠요.', pron:'아임 비지 투데이',
+      opts:['오늘은 바빠요.','오늘은 한가해요.','어제는 바빴어요.','오늘은 쉬는 날이에요.'], a:0,
+      chunks:[["I'm",'나는 ~해요'],['busy','바쁜'],['today','오늘']] },
+
+    { cat:'daily', today:true, type:'blank', label:'빈칸 채우기', q:'I take a ____ after lunch.',
+      en:'I take a break after lunch.', ko:'점심 먹고 휴식을 취해요.', pron:'아이 테이크 어 브레이크 애프터 런치',
+      opts:['break','brake','breaks','breaking'], a:0,
+      chunks:[['I take','나는 취해요'],['a break','휴식'],['after lunch','점심 후에']],
+      extra:'break(휴식)와 brake(브레이크)는 발음이 같아요. 철자를 구분해서 써요.' },
+
+    { cat:'daily', today:true, type:'ko', label:'뜻 → 영어', q:'주말이 기대돼요.',
+      en:"I'm looking forward to the weekend.", ko:'주말이 기대돼요.', pron:'아임 룩킹 포워드 투 더 위켄드',
+      opts:["I'm looking forward to the weekend.","I'm looking for the weekend.","I'm looking at the weekend.","I'm looking after the weekend."], a:0,
+      chunks:[["I'm looking forward to",'~이 기대돼요'],['the weekend','주말'],['look forward to','기대하다 — to 뒤에 명사']],
+      extra:'look forward to 뒤에는 명사나 동사 -ing가 와요. I\'m looking forward to seeing you. 처럼요.' },
+
+    /* ---- 수업 ⑭ (12-07) 음식 맛과 취향 5문장 · 식당 ---- */
+    { cat:'food', today:true, type:'en', label:'영어 → 뜻', q:"It's delicious.",
+      en:"It's delicious.", ko:'정말 맛있어요.', pron:'잇츠 딜리셔스',
+      opts:['정말 맛있어요.','정말 매워요.','정말 짜요.','정말 달아요.'], a:0,
+      chunks:[["It's",'그것은 ~해요'],['delicious','아주 맛있는'],['delicious','맛있다는 뜻의 형용사']],
+      extra:'delicious는 격식 있는 맛있다예요. 가볍게는 It\'s good. / Yummy! 도 써요.' },
+
+    { cat:'food', today:true, type:'en', label:'영어 → 뜻', q:"It's too spicy.",
+      en:"It's too spicy.", ko:'너무 매워요.', pron:'잇츠 투 스파이시',
+      opts:['너무 매워요.','너무 짜요.','너무 달아요.','너무 싱거워요.'], a:0,
+      chunks:[["It's",'그것은 ~해요'],['too','너무 (지나치게)'],['spicy','매운']],
+      extra:'too spicy는 너무 매워서 힘들다는 뉘앙스예요. a little spicy는 조금 매운 거예요.' },
+
+    { cat:'food', today:true, type:'blank', label:'빈칸 채우기', q:'I ____ this food.',
+      en:'I love this food.', ko:'이 음식 정말 좋아해요.', pron:'아이 러브 디스 푸드',
+      opts:['love','loves','loving','loved'], a:0,
+      chunks:[['I love','나는 정말 좋아해요'],['this food','이 음식'],['love','like보다 더 강한 표현']],
+      extra:'주어가 I일 때 동사에 -s를 붙이지 않아요. He loves this food. 처럼 3인칭에만 붙어요.' },
+
+    { cat:'food', today:true, type:'ko', label:'뜻 → 영어', q:'저는 커피를 별로 좋아하지 않아요.',
+      en:"I'm not a big fan of coffee.", ko:'저는 커피를 별로 좋아하지 않아요.', pron:'아임 낫 어 빅 팬 어브 커피',
+      opts:["I'm not a big fan of coffee.","I'm a big fan of coffee.","I don't a big fan of coffee.","I'm not big fan of coffee."], a:0,
+      chunks:[["I'm not a big fan of",'~을 그다지 좋아하지 않아요'],['coffee','커피'],['big fan','열렬한 팬']],
+      extra:'싫다고 세게 말하지 않고 부드럽게 돌려 말하는 표현이에요.' },
+
+    { cat:'food', today:true, type:'en', label:'영어 → 뜻', q:'It tastes a little salty.',
+      en:'It tastes a little salty.', ko:'맛이 조금 짜요.', pron:'잇 테이츠 어 리틀 솔티',
+      opts:['맛이 조금 짜요.','맛이 조금 매워요.','맛이 조금 달아요.','맛이 아주 짜요.'], a:0,
+      chunks:[['It tastes','맛이 ~해요'],['a little','조금'],['salty','짠']],
+      extra:'It tastes + 형용사로 맛을 말해요. too salty는 너무 짜다는 뜻이에요.' },
+
+    /* ---- 수업 ⑬ (12-06) 쇼핑 교환·환불 5문장 · 쇼핑 ---- */
+    { cat:'shop', today:true, type:'ko', label:'뜻 → 영어', q:'이거 반품하고 싶어요.',
+      en:"I'd like to return this.", ko:'이거 반품하고 싶어요.', pron:'아이드 라이크 투 리턴 디스',
+      opts:["I'd like to return this.","I'd like to refund this.","I'd like to exchange this.","I'd like to return back this."], a:0,
+      chunks:[["I'd like to",'~하고 싶어요'],['return','반품하다'],['this','이것']],
+      extra:'return은 반품, exchange는 교환, refund는 환불이에요. 세 단어를 구분해서 써요.' },
+
+    { cat:'shop', today:true, type:'en', label:'영어 → 뜻', q:'Can I exchange this?',
+      en:'Can I exchange this?', ko:'이거 교환할 수 있나요?', pron:'캐나이 익스체인지 디스',
+      opts:['이거 교환할 수 있나요?','이거 반품할 수 있나요?','이거 환불받을 수 있나요?','이거 더 큰 사이즈 있나요?'], a:0,
+      chunks:[['Can I','제가 ~해도 될까요?'],['exchange','교환하다'],['this','이것']] },
+
+    { cat:'shop', today:true, type:'blank', label:'빈칸 채우기', q:"It doesn't ____.",
+      en:"It doesn't fit.", ko:'사이즈가 맞지 않아요.', pron:'잇 더즌트 핏',
+      opts:['fit','fits','fitting','fitted'], a:0,
+      chunks:[['It','그 옷·물건이'],["doesn't",'~하지 않아요'],['fit','크기·사이즈가 맞다']],
+      extra:"doesn't 뒤에는 동사원형이 와요. 옷뿐 아니라 신발·모자 사이즈에도 써요." },
+
+    { cat:'shop', today:true, type:'ko', label:'뜻 → 영어', q:'더 큰 사이즈 있나요?',
+      en:'Do you have a bigger size?', ko:'더 큰 사이즈 있나요?', pron:'두 유 해브 어 비거 사이즈',
+      opts:['Do you have a bigger size?','Do you have a big size?','Do you have a more big size?','Do you have bigger size?'], a:0,
+      chunks:[['Do you have','~ 있나요?'],['a bigger size','더 큰 사이즈'],['bigger','big의 비교급']] },
+
+    { cat:'shop', today:true, type:'en', label:'영어 → 뜻', q:'Can I get a refund?',
+      en:'Can I get a refund?', ko:'환불받을 수 있나요?', pron:'캐나이 겟 어 리펀드',
+      opts:['환불받을 수 있나요?','교환할 수 있나요?','반품할 수 있나요?','카드로 계산할 수 있나요?'], a:0,
+      chunks:[['Can I get','~을 받을 수 있나요?'],['a refund','환불'],['refund','돈을 돌려받는 것']] },
+
+    /* ---- 수업 ⑫ (12-05) 내 의견과 감정 5문장 · 약속·소통 ---- */
+    { cat:'talk', today:true, type:'ko', label:'뜻 → 영어', q:'저도 그렇게 생각해요.',
+      en:'I think so.', ko:'저도 그렇게 생각해요.', pron:'아이 띵크 쏘',
+      opts:['I think so.',"I don't think so.",'I think it.','I am think so.'], a:0,
+      chunks:[['I think','저는 ~라고 생각해요'],['so','그렇게'],['I think so','동의할 때 쓰는 한마디']],
+      extra:'상대 말에 동의할 때 I think so. 라고 짧게 답해요.' },
+
+    { cat:'talk', today:true, type:'en', label:'영어 → 뜻', q:"I don't think so.",
+      en:"I don't think so.", ko:'저는 그렇게 생각하지 않아요.', pron:'아이 돈 띵크 쏘',
+      opts:['저는 그렇게 생각하지 않아요.','저도 그렇게 생각해요.','잘 모르겠어요.','상황에 따라 달라요.'], a:0,
+      chunks:[['I don\'t think','저는 ~라고 생각하지 않아요'],['so','그렇게'],['don\'t think so','정중하게 반대할 때']],
+      extra:'세게 반대하기보다 I\'m not sure. 라고 돌려 말하면 더 부드러워요.' },
+
+    { cat:'talk', today:true, type:'ko', label:'뜻 → 영어', q:'좋은 생각이네요.',
+      en:'That sounds good.', ko:'좋은 생각이네요.', pron:'댓 사운즈 굿',
+      opts:['That sounds good.','That sound good.','That sounds well.','That is sound good.'], a:0,
+      chunks:[['That','그것은'],['sounds','~하게 들려요'],['good','좋아요']],
+      extra:'상대의 제안에 답할 때 That sounds good. 이라고 해요. That sounds great! 도 많이 써요.' },
+
+    { cat:'talk', today:true, type:'en', label:'영어 → 뜻', q:"I'm not sure.",
+      en:"I'm not sure.", ko:'잘 모르겠어요. / 확실하지 않아요.', pron:'아임 낫 슈어',
+      opts:['잘 모르겠어요. / 확실하지 않아요.','저도 그렇게 생각해요.','좋은 생각이네요.','상황에 따라 달라요.'], a:0,
+      chunks:[["I'm not",'나는 ~하지 않아요'],['sure','확실한'],["I'm not sure",'모르겠다는 뜻의 부드러운 표현']],
+      extra:'대답을 피하고 싶을 때도 I\'m not sure. 라고 해요. I don\'t know. 보다 부드러워요.' },
+
+    { cat:'talk', today:true, type:'ko', label:'뜻 → 영어', q:'상황에 따라 달라요.',
+      en:'It depends.', ko:'상황에 따라 달라요.', pron:'잇 디펜즈',
+      opts:['It depends.','It is depend.','It depending.','It depends on.'], a:0,
+      chunks:[['It','그것은'],['depends','~에 달려 있어요'],['It depends','상황에 따라 달라요']],
+      extra:'무엇에 달려 있는지 말할 때는 It depends on the weather. 처럼 on을 붙여요.' },
+
+    /* ---- 수업 ⑪ (12-04) 일상생활에서 내 상황 설명 5문장 · 약속·소통 ---- */
+    { cat:'talk', today:true, type:'ko', label:'뜻 → 영어', q:'가는 중이에요.',
+      en:"I'm on my way.", ko:'가는 중이에요.', pron:'아임 온 마이 웨이',
+      opts:["I'm on my way.","I'm in my way.","I'm on the way to.","I'm going my way."], a:0,
+      chunks:[["I'm on my way",'가는 중이에요'],['on my way','목적지로 가는 길에'],['way','길']],
+      extra:'전화나 메시지로 지금 가고 있다고 알릴 때 가장 많이 쓰는 말이에요.' },
+
+    { cat:'talk', today:true, type:'en', label:'영어 → 뜻', q:"I'm running late.",
+      en:"I'm running late.", ko:'늦고 있어요.', pron:'아임 러닝 레이트',
+      opts:['늦고 있어요.','곧 도착해요.','차가 막혀요.','기다려 줘서 고마워요.'], a:0,
+      chunks:[["I'm running",'나는 ~하고 있어요'],['late','늦게'],['running late','약속·일정에 늦고 있어요']],
+      extra:'달리기와 상관없어요. 일정이 늦어지고 있다는 뜻이에요.' },
+
+    { cat:'talk', today:true, type:'blank', label:'빈칸 채우기', q:"I'll be ____ soon.",
+      en:"I'll be there soon.", ko:'곧 도착할게요.', pron:'아일 비 데어 순',
+      opts:['there','here','where','then'], a:0,
+      chunks:[["I'll be",'나는 ~에 있을 거예요'],['there','거기'],['soon','곧']],
+      extra:'there는 상대가 있는 곳, here는 내가 있는 곳이에요. 약속 장소로 갈 때는 there을 써요.' },
+
+    { cat:'talk', today:true, type:'ko', label:'뜻 → 영어', q:'차가 막혀서 꼼짝 못 하고 있어요.',
+      en:"I'm stuck in traffic.", ko:'차가 막혀서 꼼짝 못 하고 있어요.', pron:'아임 스턱 인 트래픽',
+      opts:["I'm stuck in traffic.","I'm stuck on traffic.","I'm stuck at traffic.","I'm sticking in traffic."], a:0,
+      chunks:[["I'm stuck",'꼼짝 못 하고 있어요'],['in traffic','교통 체증 속에'],['stuck','stick의 과거분사 — 갇힌']],
+      extra:'traffic은 교통량, traffic jam은 차가 막힌 상황이에요.' },
+
+    { cat:'talk', today:true, type:'en', label:'영어 → 뜻', q:'Thanks for waiting.',
+      en:'Thanks for waiting.', ko:'기다려 줘서 고마워요.', pron:'땡크스 포 웨이팅',
+      opts:['기다려 줘서 고마워요.','먼저 가 주셔서 고마워요.','천천히 해 주셔서 고마워요.','다시 와 주셔서 고마워요.'], a:0,
+      chunks:[['Thanks for','~해 줘서 고마워요'],['waiting','기다림'],['for + -ing','무엇에 대한 감사']],
+      extra:'Thanks for 뒤에는 동사 -ing가 와요. Thanks for coming. 처럼요.' }
+  ];
+
+  /* v8부터 복습은 새 25문장(⑮~⑪) → v7의 16문장 → 그 뒤 v5까지의 복습 순서예요 */
+  var REVIEW = V8_Q.slice().concat(V7_Q).concat(V6_Q).concat(
     NEW_Q.filter(function(q){ return q.review !== false; })
   ).concat(REVIEW_OLD);
-  /* 복습 퀴즈에서 순서를 고정하는 맨 앞 묶음 = 오늘(12-04 수업 ⑩ 5 + 12-03 11) 배운 16문장 */
-  var REVIEW_HEAD = V7_Q.length + V6_Q.filter(function(q){ return q.today; }).length;
+  /* 복습 퀴즈에서 순서를 고정하는 맨 앞 묶음 = v8에서 새로 넣은 25문장(⑮~⑪) + v7까지의 16문장 */
+  var REVIEW_HEAD = V8_Q.length + V7_Q.length + V6_Q.filter(function(q){ return q.today; }).length;
 
   var TRAVEL = [
     { cat:'cafe', type:'ko', label:'뜻 → 영어', q:'커피 한 잔 주세요.',
@@ -1411,7 +1567,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     { key:'hotel', icon:'🏨', name:'호텔',        tip:'체크인부터 와이파이까지' },
     { key:'shop',  icon:'🛍️', name:'쇼핑',        tip:'값을 묻고 사고 거절할 때' },
     { key:'move',  icon:'🗺️', name:'길찾기·이동', tip:'말을 걸고 방향을 물을 때' },
-    { key:'talk',  icon:'🤝', name:'약속·소통',    tip:'약속 잡기 · 못 알아들었을 때' }
+    { key:'talk',  icon:'🤝', name:'약속·소통',    tip:'약속 잡기 · 의견 말하기 · 못 알아들었을 때' }
   ];
   var BASIC = [
     { day:2, topic:'카페', type:'ko', en:"I'd like a coffee.", ko:'커피 한 잔 주세요.', pron:'아이드 라이크 어 커피',
@@ -1525,6 +1681,13 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     CAT_BY[c.key] = list;
     CAT_Q = CAT_Q.concat(list);
   });
+  /* v8: 새 여행 문장은 기존 카테고리 id(c0~c48)를 그대로 두려고 맨 뒤에 붙여요 */
+  V8_Q.forEach(function(q){
+    if(q.cat === 'daily' || !CAT_BY[q.cat]) return;
+    var o = cloneQ(q, q.cat);
+    CAT_BY[q.cat].push(o);
+    CAT_Q.push(o);
+  });
   /* v7: 🏠 일상 생활 — 여행지 상황이 아닌 일·집·장보기·건강 문장은 여기로 모아요 */
   var DAILY_CAT = { key:'daily', icon:'🏠', name:'일상 생활' };
   var DAILY = (function(){
@@ -1534,7 +1697,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       seen[q.en] = 1;
       list.push(cloneQ(q, 'daily'));
     }
-    var sets = [V7_Q, V6_Q, NEW_Q, REVIEW_OLD, TRAVEL, BASIC];
+    var sets = [V7_Q, V6_Q, NEW_Q, REVIEW_OLD, TRAVEL, BASIC, V8_Q];
     for(var s = 0; s < sets.length; s++) sets[s].forEach(take);
     return list;
   })();
@@ -1565,7 +1728,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   /* ---------------- question index ---------------- */
   var QMAP = {};
   (function indexQuestions(){
-    var sets = [['n', NEW_Q], ['v', V6_Q], ['w', V7_Q], ['r', REVIEW_OLD], ['t', TRAVEL], ['b', BASIC], ['c', CAT_Q], ['d', DAILY]];
+    var sets = [['n', NEW_Q], ['v', V6_Q], ['w', V7_Q], ['r', REVIEW_OLD], ['t', TRAVEL], ['b', BASIC], ['c', CAT_Q], ['d', DAILY], ['x', V8_Q]];
     for(var s = 0; s < sets.length; s++){
       for(var i = 0; i < sets[s][1].length; i++){
         var q = sets[s][1][i];

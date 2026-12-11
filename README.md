@@ -1,7 +1,7 @@
 # 하얀고양이 영어 — 웹 버전
 
 하얀 고양이 구름이와 함께하는 일상·여행 영어 퀴즈입니다.
-안드로이드 앱(v9)의 `assets/index.html`을 그대로 올린 정적 웹 버전입니다.
+안드로이드 앱(v10)의 `assets/index.html`을 그대로 올린 정적 웹 버전입니다.
 
 - 웹에서 바로 하기: https://amietoilg-design.github.io/whitecat-english/
 - 설치 없이 모바일·PC 브라우저에서 동작하고, 발음은 브라우저 음성(Web Speech API)으로 재생됩니다.
@@ -17,12 +17,12 @@
 | `favicon.png` · `apple-touch-icon.png` | 브라우저 탭·홈 화면 추가용 아이콘 |
 | `.nojekyll` | GitHub Pages가 파일을 그대로 서빙하도록 하는 표시 파일 |
 
-## 내용 (v9 · 2026-12-10)
+## 내용 (v10 · 2026-12-11)
 
 - 🏠 일상 생활 영어 35문장 — 일·퇴근·장보기·전화 문의·건강(증상 설명)·하루 일과·계획 문장을 한 카드로 모았습니다
-- 해외여행 생존 영어 74문장 (카페 5 · 식당 15 · 호텔 10 · 쇼핑 12 · 길찾기·이동 8 · 약속·소통 24)
-- 내가 배운 표현 복습 76문장 — 12-09·12-10에 배운 ChatGPT 수업 ⑯·⑰의 새 6문장이 맨 앞에 오고, 그 뒤로 12-04~12-08 수업 ⑪~⑮ 25문장이 이어집니다
-- ⑰ 식당 2문장(`I'd like to order this.` · `Can I get this without onions?`) · ⑯ 계획 4문장(`I'm going to rest today.` · `What are you going to do tomorrow?` · `I'm planning to travel.` · `Maybe next time.`)
+- 해외여행 생존 영어 78문장 (카페 5 · 식당 15 · 호텔 10 · 쇼핑 12 · 길찾기·이동 12 · 약속·소통 24)
+- 내가 배운 표현 복습 80문장 — 12-11에 배운 ChatGPT 수업 ⑱의 새 4문장이 맨 앞에 오고, 그 뒤로 ⑯·⑰의 6문장, ⑪~⑮의 25문장이 이어집니다
+- ⑱ 길 묻기 4문장(`How can I get there?` · `Is it far from here?` · `Go straight ahead.` · `It's within walking distance.`) — 같은 문장이 기본기에 이미 있던 `Turn left at the corner.`는 빼고 넣었습니다
 - 츄르 먹이기 · 꾸미기(리본·선글라스·베레모·왕관) · 오답 노트 · 연속 출석 도장
 
 ## 앱 버전과의 차이

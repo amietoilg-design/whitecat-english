@@ -1,7 +1,7 @@
 # 하얀고양이 영어 — 웹 버전
 
 하얀 고양이 구름이와 함께하는 일상·여행 영어 퀴즈입니다.
-안드로이드 앱(v11)의 `assets/index.html`을 그대로 올린 정적 웹 버전입니다.
+안드로이드 앱(v12)의 `assets/index.html`을 그대로 올린 정적 웹 버전입니다.
 
 - 웹에서 바로 하기: https://amietoilg-design.github.io/whitecat-english/
 - 설치 없이 모바일·PC 브라우저에서 동작하고, 발음은 브라우저 음성(Web Speech API)으로 재생됩니다.
@@ -17,12 +17,12 @@
 | `favicon.png` · `apple-touch-icon.png` | 브라우저 탭·홈 화면 추가용 아이콘 |
 | `.nojekyll` | GitHub Pages가 파일을 그대로 서빙하도록 하는 표시 파일 |
 
-## 내용 (v11 · 2026-12-12 수업 반영)
+## 내용 (v12 · 2026-12-13 수업 반영)
 
 - 🏠 일상 생활 영어 35문장 — 일·퇴근·장보기·전화 문의·건강(증상 설명)·하루 일과·계획 문장을 한 카드로 모았습니다
-- 해외여행 생존 영어 82문장 (카페 5 · 식당 15 · 호텔 10 · 쇼핑 12 · 길찾기·이동 12 · 약속·소통 28)
-- 내가 배운 표현 복습 84문장 — 12-12에 배운 ChatGPT 수업 ⑲의 새 4문장이 맨 앞에 오고, 그 뒤로 ⑱의 4문장, ⑯·⑰의 6문장, ⑪~⑮의 25문장이 이어집니다
-- ⑲ 전화 통화·약속 변경 4문장(`Could you speak slowly?` · `Can we reschedule?` · `Something came up.` · `Does tomorrow work for you?`) — ⑲의 `I didn't catch that.`은 수업 ⑧에 이미 있어 빼고 넣었습니다
+- 해외여행 생존 영어 83문장 (카페 5 · 식당 15 · 호텔 11 · 쇼핑 12 · 길찾기·이동 12 · 약속·소통 28)
+- 내가 배운 표현 복습 85문장 — 12-13에 배운 ChatGPT 수업 ⑳의 새 1문장이 맨 앞에 오고, 그 뒤로 ⑲의 4문장, ⑱의 4문장, ⑯·⑰의 6문장, ⑪~⑮의 25문장이 이어집니다
+- ⑳ 호텔에서 체크인하고 요청하기 1문장(`Could you help me with my luggage?`) — 나머지 4문장(`I have a reservation.` · `I'd like to check in.` · `Could I have my room key?` · `What time is check-out?`)은 이미 앱에 있어 빼고 넣었습니다
 - 츄르 먹이기 · 꾸미기(리본·선글라스·베레모·왕관) · 오답 노트 · 연속 출석 도장
 
 ## 앱 버전과의 차이

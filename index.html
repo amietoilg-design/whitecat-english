@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#FFF6EC">
-<meta name="description" content="하얀 고양이 구름이와 함께하는 영어 퀴즈 — 일상 생활 35문장, 해외여행 상황별 6가지 83문장, 복습 85문장을 무료로, 설치 없이 웹에서.">
+<meta name="description" content="하얀 고양이 구름이와 함께하는 영어 퀴즈 — 일상 생활 35문장, 해외여행 상황별 6가지 92문장, 복습 94문장을 무료로, 설치 없이 웹에서.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="하얀 고양이의 영어 한마디">
 <meta property="og:title" content="하얀 고양이의 영어 한마디">
-<meta property="og:description" content="구름이와 함께하는 일상 생활 35문장 · 해외여행 생존 영어 83문장 + 복습 85문장 · 설치 없이 웹에서 무료로">
+<meta property="og:description" content="구름이와 함께하는 일상 생활 35문장 · 해외여행 생존 영어 92문장 + 복습 94문장 · 설치 없이 웹에서 무료로">
 <meta property="og:url" content="https://amietoilg-design.github.io/whitecat-english/">
 <meta property="og:image" content="https://amietoilg-design.github.io/whitecat-english/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -659,7 +659,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
             </g>
           </svg>
         </span>
-        <span class="mode-text"><b>내가 배운 표현 복습</b><small id="subReview">최근에 익힌 85문장</small></span>
+        <span class="mode-text"><b>내가 배운 표현 복습</b><small id="subReview">최근에 익힌 94문장</small></span>
         <span class="mode-go">›</span>
       </button>
       <button class="mode-card travel" id="modeTravel">
@@ -680,7 +680,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
             </g>
           </svg>
         </span>
-        <span class="mode-text"><b>해외여행 생존 영어</b><small id="subTravel">상황별 6가지 · 83문장</small></span>
+        <span class="mode-text"><b>해외여행 생존 영어</b><small id="subTravel">상황별 6가지 · 92문장</small></span>
         <span class="mode-go">›</span>
       </button>
       <button class="mode-card daily" id="modeDaily">
@@ -834,7 +834,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       <p>여행지에서 바로 쓰는 한마디예요. 급한 상황부터 골라도 좋아요.</p>
     </div>
 
-    <button class="all-btn" id="travelAll">전체 문장 한 번에<small id="travelAllSub">상황 6가지 · 83문장 몰아서 풀기</small></button>
+    <button class="all-btn" id="travelAll">전체 문장 한 번에<small id="travelAllSub">상황 6가지 · 92문장 몰아서 풀기</small></button>
 
     <div class="day-list" id="catList"></div>
   </section>
@@ -1597,12 +1597,71 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       extra:'help me with ~ 는 "~을 도와주세요"예요. luggage는 셀 수 없는 명사라 -s를 붙이지 않아요. 짐을 맡길 때는 Can I leave my bags here? 를 써요.' }
   ];
 
-  /* v12부터 복습은 새 1문장(⑳) → v11의 4문장(⑲) → v10의 4문장(⑱) → v9의 6문장(⑰~⑯) → v8의 25문장(⑮~⑪) → v7의 16문장 → 그 뒤 v5까지의 복습 순서예요 */
-  var REVIEW = V12_Q.slice().concat(V11_Q).concat(V10_Q).concat(V9_Q).concat(V8_Q).concat(V7_Q).concat(V6_Q).concat(
+  /* v13 (2026-12-14·15): ChatGPT 매일 저녁 영어 수업 ㉑ 공항에서 탑승하고 비행기 이용하기 ✈️ 5문장 +
+     ㉒ 택시 타고 목적지 설명하기 🚕 5문장 = 10문장 중 9문장.
+     'I'd like to check in.' 는 기본기 Day 7 호텔에 같은 문장이 이미 있어 빼요. */
+  var V13_Q = [
+    { cat:'move', today:true, type:'ko', label:'뜻 → 영어', q:'탑승구가 어디인가요?',
+      en:'Where is the boarding gate?', ko:'탑승구가 어디인가요?', pron:'웨어 이즈 더 보딩 게이트',
+      opts:['Where is the boarding gate?','Where is the boarding gate at?','Where does the boarding gate?','Where is boarding gate?'], a:0,
+      chunks:[['Where is','어디예요?'],['the boarding gate','탑승구'],['boarding','탑승 — board(타다)에서 온 말']],
+      extra:'공항에서 탑승구를 물을 때 써요. 답은 보통 Gate 12처럼 번호로 돌아와요.' },
+
+    { cat:'move', today:true, type:'ko', label:'뜻 → 영어', q:'창가 자리로 받을 수 있을까요?',
+      en:'Can I have a window seat?', ko:'창가 자리로 받을 수 있을까요?', pron:'캔 아이 해브 어 윈도우 시트',
+      opts:['Can I have a window seat?','Can I have a window sit?','Can I have window seat?','Can I get a window seats?'], a:0,
+      chunks:[['Can I have','~ 주시겠어요?'],['a window seat','창가 자리'],['seat / sit','seat은 자리(명사), sit은 앉다(동사)']],
+      extra:'체크인할 때 창가 자리를 부탁하는 말이에요. 통로 쪽 자리는 an aisle seat라고 해요.' },
+
+    { cat:'move', today:true, type:'en', label:'영어 → 뜻', q:'How long is the flight?',
+      en:'How long is the flight?', ko:'비행시간이 얼마나 되나요?', pron:'하우 롱 이즈 더 플라이트',
+      opts:['비행시간이 얼마나 되나요?','비행기가 몇 시에 출발하나요?','비행기 표가 얼마예요?','몇 번 탑승구인가요?'], a:0,
+      chunks:[['How long','얼마나 오래'],['is the flight','비행이 (걸리는지)'],['flight','비행 — 비행기 편']],
+      extra:'걸리는 시간은 How long, 거리는 How far로 물어요. How long is the flight?는 비행시간을 묻는 말이에요.' },
+
+    { cat:'move', today:true, type:'blank', label:'빈칸 채우기', q:'When ____ boarding start?',
+      en:'When does boarding start?', ko:'탑승은 언제 시작하나요?', pron:'웬 더즈 보딩 스타트',
+      opts:['does','do','is','will be'], a:0,
+      chunks:[['When does','언제 ~하나요?'],['boarding start','탑승이 시작되다'],['boarding','탑승 — 명사라서 동사는 does를 써요']],
+      extra:'boarding은 명사라서 When does boarding start? 처럼 does를 써요. 답은 Boarding starts at 3:20. 처럼 들어요.' },
+
+    { cat:'move', today:true, type:'ko', label:'뜻 → 영어', q:'이 호텔로 가고 싶어요.',
+      en:"I'd like to go to this hotel.", ko:'이 호텔로 가고 싶어요.', pron:'아이드 라이크 투 고 투 디스 호텔',
+      opts:["I'd like to go to this hotel.","I'd like to go this hotel.","I'd like going to this hotel.","I like to go to this hotel."], a:0,
+      chunks:[["I'd like to",'~하고 싶어요 (정중하게)'],['go to','~에 가다'],['this hotel','이 호텔']],
+      extra:'택시에 타서 호텔 이름을 보여 주며 이렇게 말해요. go 뒤에 to를 꼭 붙여요.' },
+
+    { cat:'move', today:true, type:'en', label:'영어 → 뜻', q:'How much is the fare?',
+      en:'How much is the fare?', ko:'요금이 얼마인가요?', pron:'하우 머치 이즈 더 페어',
+      opts:['요금이 얼마인가요?','몇 시에 출발하나요?','얼마나 걸리나요?','어디에서 내리나요?'], a:0,
+      chunks:[['How much','얼마'],['is the fare','요금이 얼마인가요?'],['fare','(택시·버스) 요금']],
+      extra:'fare는 택시·버스 요금이에요. 물건 값은 price, 식당 계산서는 bill이라고 해요.' },
+
+    { cat:'move', today:true, type:'ko', label:'뜻 → 영어', q:'얼마나 걸릴까요?',
+      en:'How long will it take?', ko:'얼마나 걸릴까요?', pron:'하우 롱 윌 잇 테이크',
+      opts:['How long will it take?','How long it will take?','How much will it take?','How long will it takes?'], a:0,
+      chunks:[['How long','얼마나 오래'],['will it take','걸릴까요?'],['take','(시간이) 걸리다']],
+      extra:'목적지까지 걸리는 시간을 물을 때 써요. 답은 About 20 minutes. 처럼 와요.' },
+
+    { cat:'move', today:true, type:'blank', label:'빈칸 채우기', q:'Please stop ____.',
+      en:'Please stop here.', ko:'여기 세워 주세요.', pron:'플리즈 스탑 히어',
+      opts:['here','at here','to here','in here'], a:0,
+      chunks:[['Please','부탁할 때 앞에 붙여요'],['stop here','여기서 세워 주세요'],['here','여기 — at here라고는 하지 않아요']],
+      extra:'택시에서 내릴 곳을 말할 때는 Please stop here. 하고 짧게 말해요.' },
+
+    { cat:'move', today:true, type:'ko', label:'뜻 → 영어', q:'공항까지 데려다주시겠어요?',
+      en:'Could you take me to the airport?', ko:'공항까지 데려다주시겠어요?', pron:'쿠쥬 테이크 미 투 디 에어포트',
+      opts:['Could you take me to the airport?','Could you take me the airport?','Could you take to me the airport?','Could you taking me to the airport?'], a:0,
+      chunks:[['Could you','~해 주시겠어요?'],['take me to','저를 ~로 데려다주세요'],['the airport','공항']],
+      extra:'take me to ~ 는 "저를 ~까지 데려다주세요"예요. 목적지를 바꿔서 바로 쓸 수 있어요.' }
+  ];
+
+  /* v13부터 복습은 새 9문장(㉑·㉒) → v12의 1문장(⑳) → v11의 4문장(⑲) → v10의 4문장(⑱) → v9의 6문장(⑰~⑯) → v8의 25문장(⑮~⑪) → v7의 16문장 → 그 뒤 v5까지의 복습 순서예요 */
+  var REVIEW = V13_Q.slice().concat(V12_Q).concat(V11_Q).concat(V10_Q).concat(V9_Q).concat(V8_Q).concat(V7_Q).concat(V6_Q).concat(
     NEW_Q.filter(function(q){ return q.review !== false; })
   ).concat(REVIEW_OLD);
-  /* 복습 퀴즈에서 순서를 고정하는 맨 앞 묶음 = v12의 1문장 + v11의 4문장 + v10의 4문장 + v9의 6문장 + v8의 25문장 + v7까지의 16문장 */
-  var REVIEW_HEAD = V12_Q.length + V11_Q.length + V10_Q.length + V9_Q.length + V8_Q.length + V7_Q.length + V6_Q.filter(function(q){ return q.today; }).length;
+  /* 복습 퀴즈에서 순서를 고정하는 맨 앞 묶음 = v13의 9문장 + v12의 1문장 + v11의 4문장 + v10의 4문장 + v9의 6문장 + v8의 25문장 + v7까지의 16문장 */
+  var REVIEW_HEAD = V13_Q.length + V12_Q.length + V11_Q.length + V10_Q.length + V9_Q.length + V8_Q.length + V7_Q.length + V6_Q.filter(function(q){ return q.today; }).length;
 
   var TRAVEL = [
     { cat:'cafe', type:'ko', label:'뜻 → 영어', q:'커피 한 잔 주세요.',
@@ -1827,6 +1886,13 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     CAT_BY[q.cat].push(o);
     CAT_Q.push(o);
   });
+  /* v13: 공항·택시 9문장도 기존 id(c0~c82)를 그대로 두려고 맨 뒤에 붙여요 */
+  V13_Q.forEach(function(q){
+    if(q.cat === 'daily' || !CAT_BY[q.cat]) return;
+    var o = cloneQ(q, q.cat);
+    CAT_BY[q.cat].push(o);
+    CAT_Q.push(o);
+  });
   /* v7: 🏠 일상 생활 — 여행지 상황이 아닌 일·집·장보기·건강 문장은 여기로 모아요 */
   var DAILY_CAT = { key:'daily', icon:'🏠', name:'일상 생활' };
   var DAILY = (function(){
@@ -1836,7 +1902,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       seen[q.en] = 1;
       list.push(cloneQ(q, 'daily'));
     }
-    var sets = [V7_Q, V6_Q, NEW_Q, REVIEW_OLD, TRAVEL, BASIC, V8_Q, V9_Q, V10_Q, V11_Q, V12_Q];
+    var sets = [V7_Q, V6_Q, NEW_Q, REVIEW_OLD, TRAVEL, BASIC, V8_Q, V9_Q, V10_Q, V11_Q, V12_Q, V13_Q];
     for(var s = 0; s < sets.length; s++) sets[s].forEach(take);
     return list;
   })();
@@ -1867,7 +1933,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   /* ---------------- question index ---------------- */
   var QMAP = {};
   (function indexQuestions(){
-    var sets = [['n', NEW_Q], ['v', V6_Q], ['w', V7_Q], ['r', REVIEW_OLD], ['t', TRAVEL], ['b', BASIC], ['c', CAT_Q], ['d', DAILY], ['x', V8_Q], ['y', V9_Q], ['z', V10_Q], ['zz', V11_Q], ['zv', V12_Q]];
+    var sets = [['n', NEW_Q], ['v', V6_Q], ['w', V7_Q], ['r', REVIEW_OLD], ['t', TRAVEL], ['b', BASIC], ['c', CAT_Q], ['d', DAILY], ['x', V8_Q], ['y', V9_Q], ['z', V10_Q], ['zz', V11_Q], ['zv', V12_Q], ['zw', V13_Q]];
     for(var s = 0; s < sets.length; s++){
       for(var i = 0; i < sets[s][1].length; i++){
         var q = sets[s][1][i];

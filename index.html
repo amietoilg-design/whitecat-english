@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#FFF6EC">
-<meta name="description" content="하얀 고양이 구름이와 함께하는 영어 퀴즈 — 일상 생활 35문장, 해외여행 상황별 6가지 95문장, 복습 97문장을 무료로, 설치 없이 웹에서.">
+<meta name="description" content="하얀 고양이 구름이와 함께하는 영어 퀴즈 — 일상 생활 38문장, 해외여행 상황별 6가지 95문장, 복습 100문장을 무료로, 설치 없이 웹에서.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="하얀 고양이의 영어 한마디">
 <meta property="og:title" content="하얀 고양이의 영어 한마디">
-<meta property="og:description" content="구름이와 함께하는 일상 생활 35문장 · 해외여행 생존 영어 95문장 + 복습 97문장 · 설치 없이 웹에서 무료로">
+<meta property="og:description" content="구름이와 함께하는 일상 생활 38문장 · 해외여행 생존 영어 95문장 + 복습 100문장 · 설치 없이 웹에서 무료로">
 <meta property="og:url" content="https://amietoilg-design.github.io/whitecat-english/">
 <meta property="og:image" content="https://amietoilg-design.github.io/whitecat-english/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -659,7 +659,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
             </g>
           </svg>
         </span>
-        <span class="mode-text"><b>내가 배운 표현 복습</b><small id="subReview">최근에 익힌 97문장</small></span>
+        <span class="mode-text"><b>내가 배운 표현 복습</b><small id="subReview">최근에 익힌 100문장</small></span>
         <span class="mode-go">›</span>
       </button>
       <button class="mode-card travel" id="modeTravel">
@@ -694,7 +694,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
             <circle cx="11.6" cy="32.6" r="3.4" fill="#FFE9A8" stroke="#E4A23D" stroke-width="1.4"/>
           </svg>
         </span>
-        <span class="mode-text"><b>일상 생활 영어</b><small id="subDaily">일·집·건강·일과 35문장</small></span>
+        <span class="mode-text"><b>일상 생활 영어</b><small id="subDaily">일·집·건강·일과 38문장</small></span>
         <span class="mode-go">›</span>
       </button>
     </div>
@@ -1678,12 +1678,35 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       extra:'a 뒤에는 명사 discount를 써요. "할인된 가격"은 a discounted price라고 해요. 더 싸게 해 달라고 부탁할 때는 Can you give me a discount? 라고도 해요.' }
   ];
 
-  /* v14부터 복습은 새 3문장(㉓) → v13의 9문장(㉑·㉒) → v12의 1문장(⑳) → v11의 4문장(⑲) → v10의 4문장(⑱) → v9의 6문장(⑰~⑯) → v8의 25문장(⑮~⑪) → v7의 16문장 → 그 뒤 v5까지의 복습 순서예요 */
-  var REVIEW = V14_Q.slice().concat(V13_Q).concat(V12_Q).concat(V11_Q).concat(V10_Q).concat(V9_Q).concat(V8_Q).concat(V7_Q).concat(V6_Q).concat(
+  /* v15 (2026-12-17): ChatGPT 매일 저녁 영어 수업 ㉔ — 병원과 약국에서 증상 설명하기 🏥 5문장 중 3문장.
+     'I have a headache.' 와 "I don't feel well." 은 수업 ⑩(12-03)으로 앱에 이미 있어 빼요.
+     건강·증상 문장은 v7부터처럼 🏠 일상 생활에 모아요. */
+  var V15_Q = [
+    { cat:'daily', today:true, type:'ko', label:'뜻 → 영어', q:'목이 아파요.',
+      en:'I have a sore throat.', ko:'목이 아파요.', pron:'아이 해브 어 소어 쓰로트',
+      opts:['I have a sore throat.','I have a sore neck.','I have a sore back.','I have a sore foot.'], a:0,
+      chunks:[['I have','나는 ~이 있어요'],['a sore throat','아픈 목구멍'],['sore','따갑게 아픈 — throat는 목구멍']],
+      extra:'sore는 따갑게 아픈 느낌이에요. throat(목구멍)에 붙여 a sore throat라고 해요. headache처럼 I have + 증상으로 말해요.' },
+
+    { cat:'daily', today:true, type:'en', label:'영어 → 뜻', q:'Do I need a prescription?',
+      en:'Do I need a prescription?', ko:'처방전이 필요한가요?', pron:'두 아이 니드 어 프리스크립션?',
+      opts:['처방전이 필요한가요?','이 약은 얼마인가요?','약을 어디서 받나요?','이 약을 먹어도 되나요?'], a:0,
+      chunks:[['Do I need','~가 필요한가요?'],['a prescription','처방전'],['prescription','의사가 써 주는 처방전']],
+      extra:'약국에서 이 약을 처방전 없이 살 수 있는지 물을 때 써요. 필요 없다면 You don\'t need one. 이라고 답해요.' },
+
+    { cat:'daily', today:true, type:'blank', label:'빈칸 채우기', q:'How ____ should I take this?',
+      en:'How often should I take this?', ko:'이 약을 얼마나 자주 먹어야 하나요?', pron:'하우 오픈 슈다이 테이크 디스?',
+      opts:['often','much','long','many'], a:0,
+      chunks:[['How often','얼마나 자주'],['should I take this','이걸 먹어야 하나요?'],['take','(약을) 먹다 — 복용하다']],
+      extra:'복용 횟수를 물을 때는 How often을 써요. 답은 Three times a day after meals. 처럼 와요. take는 약을 먹는다는 뜻이에요.' }
+  ];
+
+  /* v15부터 복습은 새 3문장(㉔) → v14의 3문장(㉓) → v13의 9문장(㉑·㉒) → v12의 1문장(⑳) → v11의 4문장(⑲) → v10의 4문장(⑱) → v9의 6문장(⑰~⑯) → v8의 25문장(⑮~⑪) → v7의 16문장 → 그 뒤 v5까지의 복습 순서예요 */
+  var REVIEW = V15_Q.slice().concat(V14_Q).concat(V13_Q).concat(V12_Q).concat(V11_Q).concat(V10_Q).concat(V9_Q).concat(V8_Q).concat(V7_Q).concat(V6_Q).concat(
     NEW_Q.filter(function(q){ return q.review !== false; })
   ).concat(REVIEW_OLD);
-  /* 복습 퀴즈에서 순서를 고정하는 맨 앞 묶음 = v14의 3문장 + v13의 9문장 + v12의 1문장 + v11의 4문장 + v10의 4문장 + v9의 6문장 + v8의 25문장 + v7까지의 16문장 */
-  var REVIEW_HEAD = V14_Q.length + V13_Q.length + V12_Q.length + V11_Q.length + V10_Q.length + V9_Q.length + V8_Q.length + V7_Q.length + V6_Q.filter(function(q){ return q.today; }).length;
+  /* 복습 퀴즈에서 순서를 고정하는 맨 앞 묶음 = v15의 3문장 + v14의 3문장 + v13의 9문장 + v12의 1문장 + v11의 4문장 + v10의 4문장 + v9의 6문장 + v8의 25문장 + v7까지의 16문장 */
+  var REVIEW_HEAD = V15_Q.length + V14_Q.length + V13_Q.length + V12_Q.length + V11_Q.length + V10_Q.length + V9_Q.length + V8_Q.length + V7_Q.length + V6_Q.filter(function(q){ return q.today; }).length;
 
   var TRAVEL = [
     { cat:'cafe', type:'ko', label:'뜻 → 영어', q:'커피 한 잔 주세요.',
@@ -1922,6 +1945,13 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     CAT_BY[q.cat].push(o);
     CAT_Q.push(o);
   });
+  /* v15: 일상 3문장(㉔ 병원·약국)도 기존 id(d0~d34)를 그대로 두려고 맨 뒤에 붙여요 */
+  V15_Q.forEach(function(q){
+    if(q.cat === 'daily' || !CAT_BY[q.cat]) return;
+    var o = cloneQ(q, q.cat);
+    CAT_BY[q.cat].push(o);
+    CAT_Q.push(o);
+  });
   /* v7: 🏠 일상 생활 — 여행지 상황이 아닌 일·집·장보기·건강 문장은 여기로 모아요 */
   var DAILY_CAT = { key:'daily', icon:'🏠', name:'일상 생활' };
   var DAILY = (function(){
@@ -1931,7 +1961,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       seen[q.en] = 1;
       list.push(cloneQ(q, 'daily'));
     }
-    var sets = [V7_Q, V6_Q, NEW_Q, REVIEW_OLD, TRAVEL, BASIC, V8_Q, V9_Q, V10_Q, V11_Q, V12_Q, V13_Q, V14_Q];
+    var sets = [V7_Q, V6_Q, NEW_Q, REVIEW_OLD, TRAVEL, BASIC, V8_Q, V9_Q, V10_Q, V11_Q, V12_Q, V13_Q, V14_Q, V15_Q];
     for(var s = 0; s < sets.length; s++) sets[s].forEach(take);
     return list;
   })();
@@ -1962,7 +1992,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   /* ---------------- question index ---------------- */
   var QMAP = {};
   (function indexQuestions(){
-    var sets = [['n', NEW_Q], ['v', V6_Q], ['w', V7_Q], ['r', REVIEW_OLD], ['t', TRAVEL], ['b', BASIC], ['c', CAT_Q], ['d', DAILY], ['x', V8_Q], ['y', V9_Q], ['z', V10_Q], ['zz', V11_Q], ['zv', V12_Q], ['zw', V13_Q], ['zx', V14_Q]];
+    var sets = [['n', NEW_Q], ['v', V6_Q], ['w', V7_Q], ['r', REVIEW_OLD], ['t', TRAVEL], ['b', BASIC], ['c', CAT_Q], ['d', DAILY], ['x', V8_Q], ['y', V9_Q], ['z', V10_Q], ['zz', V11_Q], ['zv', V12_Q], ['zw', V13_Q], ['zx', V14_Q], ['zy', V15_Q]];
     for(var s = 0; s < sets.length; s++){
       for(var i = 0; i < sets[s][1].length; i++){
         var q = sets[s][1][i];

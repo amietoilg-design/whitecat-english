@@ -1,7 +1,7 @@
 # 하얀고양이 영어 — 웹 버전
 
 하얀 고양이 구름이와 함께하는 일상·여행 영어 퀴즈입니다.
-안드로이드 앱(v14)의 `assets/index.html`을 그대로 올린 정적 웹 버전입니다.
+안드로이드 앱(v15)의 `assets/index.html`을 그대로 올린 정적 웹 버전입니다.
 
 - 웹에서 바로 하기: https://amietoilg-design.github.io/whitecat-english/
 - 설치 없이 모바일·PC 브라우저에서 동작하고, 발음은 브라우저 음성(Web Speech API)으로 재생됩니다.
@@ -17,15 +17,16 @@
 | `favicon.png` · `apple-touch-icon.png` | 브라우저 탭·홈 화면 추가용 아이콘 |
 | `.nojekyll` | GitHub Pages가 파일을 그대로 서빙하도록 하는 표시 파일 |
 
-## 내용 (v14 · 2026-12-16 수업 반영)
+## 내용 (v15 · 2026-12-17 수업 반영)
 
-- 🏠 일상 생활 영어 35문장 — 일·퇴근·장보기·전화 문의·건강(증상 설명)·하루 일과·계획 문장을 한 카드로 모았습니다
+- 🏠 일상 생활 영어 38문장 — 일·퇴근·장보기·전화 문의·건강(증상 설명·병원·약국)·하루 일과·계획 문장을 한 카드로 모았습니다
 - 해외여행 생존 영어 95문장 (카페 5 · 식당 15 · 호텔 11 · 쇼핑 15 · 길찾기·이동 21 · 약속·소통 28)
-- 내가 배운 표현 복습 97문장 — 12-16에 배운 ChatGPT 수업 ㉓의 새 3문장이 맨 앞에 오고, 그 뒤로 ㉑·㉒의 9문장, ⑳의 1문장, ⑲의 4문장, ⑱의 4문장, ⑯·⑰의 6문장, ⑪~⑮의 25문장이 이어집니다
+- 내가 배운 표현 복습 100문장 — 12-17에 배운 ChatGPT 수업 ㉔의 새 3문장이 맨 앞에 오고, 그 뒤로 ㉓의 3문장, ㉑·㉒의 9문장, ⑳의 1문장, ⑲의 4문장, ⑱의 4문장, ⑯·⑰의 6문장, ⑪~⑮의 25문장이 이어집니다
+- ㉔ 병원과 약국에서 증상 설명하기 3문장(`I have a sore throat.` · `Do I need a prescription?` · `How often should I take this?`)
 - ㉓ 쇼핑할 때 가격 묻고 물건 구매하기 3문장(`Do you have this in a larger size?` · `Can I try this on?` · `Is there a discount?`)
 - ㉑ 공항에서 탑승하고 비행기 이용하기 4문장(`Where is the boarding gate?` · `Can I have a window seat?` · `How long is the flight?` · `When does boarding start?`)
 - ㉒ 택시 타고 목적지 설명하기 5문장(`I'd like to go to this hotel.` · `How much is the fare?` · `How long will it take?` · `Please stop here.` · `Could you take me to the airport?`)
-- ㉓의 `How much is this?`·`I'll take it.` 은 기본기 Day 3 쇼핑에 이미 있어 빼고, ㉑의 `I'd like to check in.` 은 기본기 Day 7 호텔에 이미 있어 빼고 넣었습니다
+- ㉔의 `I have a headache.`·`I don't feel well.` 은 수업 ⑩(몸이 아플 때)에 이미 있어 빼고, ㉓의 `How much is this?`·`I'll take it.` 은 기본기 Day 3 쇼핑에, ㉑의 `I'd like to check in.` 은 기본기 Day 7 호텔에 이미 있어 빼고 넣었습니다
 - 츄르 먹이기 · 꾸미기(리본·선글라스·베레모·왕관) · 오답 노트 · 연속 출석 도장
 
 ## 앱 버전과의 차이

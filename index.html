@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#FFF6EC">
-<meta name="description" content="하얀 고양이 구름이와 함께하는 영어 퀴즈 — 일상 생활 38문장, 해외여행 상황별 6가지 98문장, 복습 103문장을 무료로, 설치 없이 웹에서.">
+<meta name="description" content="하얀 고양이 구름이와 함께하는 영어 퀴즈 — 일상 생활 38문장, 해외여행 상황별 6가지 100문장, 복습 105문장을 무료로, 설치 없이 웹에서.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="하얀 고양이의 영어 한마디">
 <meta property="og:title" content="하얀 고양이의 영어 한마디">
-<meta property="og:description" content="구름이와 함께하는 일상 생활 38문장 · 해외여행 생존 영어 98문장 + 복습 103문장 · 설치 없이 웹에서 무료로">
+<meta property="og:description" content="구름이와 함께하는 일상 생활 38문장 · 해외여행 생존 영어 100문장 + 복습 105문장 · 설치 없이 웹에서 무료로">
 <meta property="og:url" content="https://amietoilg-design.github.io/whitecat-english/">
 <meta property="og:image" content="https://amietoilg-design.github.io/whitecat-english/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -659,7 +659,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
             </g>
           </svg>
         </span>
-        <span class="mode-text"><b>내가 배운 표현 복습</b><small id="subReview">최근에 익힌 103문장</small></span>
+        <span class="mode-text"><b>내가 배운 표현 복습</b><small id="subReview">최근에 익힌 105문장</small></span>
         <span class="mode-go">›</span>
       </button>
       <button class="mode-card travel" id="modeTravel">
@@ -680,7 +680,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
             </g>
           </svg>
         </span>
-        <span class="mode-text"><b>해외여행 생존 영어</b><small id="subTravel">상황별 6가지 · 98문장</small></span>
+        <span class="mode-text"><b>해외여행 생존 영어</b><small id="subTravel">상황별 6가지 · 100문장</small></span>
         <span class="mode-go">›</span>
       </button>
       <button class="mode-card daily" id="modeDaily">
@@ -834,7 +834,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       <p>여행지에서 바로 쓰는 한마디예요. 급한 상황부터 골라도 좋아요.</p>
     </div>
 
-    <button class="all-btn" id="travelAll">전체 문장 한 번에<small id="travelAllSub">상황 6가지 · 98문장 몰아서 풀기</small></button>
+    <button class="all-btn" id="travelAll">전체 문장 한 번에<small id="travelAllSub">상황 6가지 · 100문장 몰아서 풀기</small></button>
 
     <div class="day-list" id="catList"></div>
   </section>
@@ -1724,12 +1724,29 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       extra:"이미 배운 It's too spicy. 와 이어지는 말이에요. 덜 맵게는 less spicy, 하나도 안 맵게는 not spicy라고 해요." }
   ];
 
-  /* v16부터 복습은 새 3문장(㉕) → v15의 3문장(㉔) → v14의 3문장(㉓) → v13의 9문장(㉑·㉒) → v12의 1문장(⑳) → v11의 4문장(⑲) → v10의 4문장(⑱) → v9의 6문장(⑰~⑯) → v8의 25문장(⑮~⑪) → v7의 16문장 → 그 뒤 v5까지의 복습 순서예요 */
-  var REVIEW = V16_Q.slice().concat(V15_Q).concat(V14_Q).concat(V13_Q).concat(V12_Q).concat(V11_Q).concat(V10_Q).concat(V9_Q).concat(V8_Q).concat(V7_Q).concat(V6_Q).concat(
+  /* v17 (2026-12-19): ChatGPT 매일 저녁 영어 수업 ㉖ — 길을 물어보고 방향 설명하기 🗺️ 5문장 중 2문장.
+     'How can I get there?' 와 'Go straight ahead.' 는 수업 ⑱(12-11)·v10에, 'Turn left at the corner.' 는 기본기 길찾기(Day 4)에 같은 문장이 이미 있어 빼요.
+     'Is it within walking distance?' 는 ⑱의 It's within walking distance. 를 질문으로 바꾼 문장이라 새로 넣어요. */
+  var V17_Q = [
+    { cat:'move', today:true, type:'ko', label:'뜻 → 영어', q:'실례합니다. 역이 어디인가요?',
+      en:'Excuse me, where is the station?', ko:'실례합니다. 역이 어디인가요?', pron:'익스큐즈 미, 웨어 이즈 더 스테이션?',
+      opts:['Excuse me, where is the station?','Excuse me, where is station?','Excuse me, where the station is?','Excuse me, where are the station?'], a:0,
+      chunks:[['Excuse me','실례합니다 — 말을 걸 때 첫마디'],['where is','어디예요?'],['the station','역']],
+      extra:'길을 물을 때는 Excuse me로 먼저 말을 걸고 Where is ~? 로 목적지를 물어요. 이미 배운 Where is the subway station? 에서 subway만 빼면 아무 역이나 가리킬 수 있어요. 가는 방법은 How do I get to the station? 이라고 물어요.' },
+
+    { cat:'move', today:true, type:'blank', label:'빈칸 채우기', q:'Is it ____ walking distance?',
+      en:'Is it within walking distance?', ko:'걸어서 갈 수 있는 거리인가요?', pron:'이즈 잇 위딘 워킹 디스턴스?',
+      opts:['within','with','inside','in'], a:0,
+      chunks:[['Is it','~인가요?'],['within','~ 안에 (범위)'],['walking distance','걸어서 갈 수 있는 거리']],
+      extra:"이미 배운 It's within walking distance. (걸어서 갈 수 있는 거리예요)를 질문으로 바꾼 말이에요. 상대가 가까운 곳을 말할 때 되묻거나, 역까지 걸어갈 만한지 확인할 때 써요." }
+  ];
+
+  /* v17부터 복습은 새 2문장(㉖) → v16의 3문장(㉕) → v15의 3문장(㉔) → v14의 3문장(㉓) → v13의 9문장(㉑·㉒) → v12의 1문장(⑳) → v11의 4문장(⑲) → v10의 4문장(⑱) → v9의 6문장(⑰~⑯) → v8의 25문장(⑮~⑪) → v7의 16문장 → 그 뒤 v5까지의 복습 순서예요 */
+  var REVIEW = V17_Q.slice().concat(V16_Q).concat(V15_Q).concat(V14_Q).concat(V13_Q).concat(V12_Q).concat(V11_Q).concat(V10_Q).concat(V9_Q).concat(V8_Q).concat(V7_Q).concat(V6_Q).concat(
     NEW_Q.filter(function(q){ return q.review !== false; })
   ).concat(REVIEW_OLD);
-  /* 복습 퀴즈에서 순서를 고정하는 맨 앞 묶음 = v16의 3문장 + v15의 3문장 + v14의 3문장 + v13의 9문장 + v12의 1문장 + v11의 4문장 + v10의 4문장 + v9의 6문장 + v8의 25문장 + v7까지의 16문장 */
-  var REVIEW_HEAD = V16_Q.length + V15_Q.length + V14_Q.length + V13_Q.length + V12_Q.length + V11_Q.length + V10_Q.length + V9_Q.length + V8_Q.length + V7_Q.length + V6_Q.filter(function(q){ return q.today; }).length;
+  /* 복습 퀴즈에서 순서를 고정하는 맨 앞 묶음 = v17의 2문장 + v16의 3문장 + v15의 3문장 + v14의 3문장 + v13의 9문장 + v12의 1문장 + v11의 4문장 + v10의 4문장 + v9의 6문장 + v8의 25문장 + v7까지의 16문장 */
+  var REVIEW_HEAD = V17_Q.length + V16_Q.length + V15_Q.length + V14_Q.length + V13_Q.length + V12_Q.length + V11_Q.length + V10_Q.length + V9_Q.length + V8_Q.length + V7_Q.length + V6_Q.filter(function(q){ return q.today; }).length;
 
   var TRAVEL = [
     { cat:'cafe', type:'ko', label:'뜻 → 영어', q:'커피 한 잔 주세요.',
@@ -1982,6 +1999,13 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     CAT_BY[q.cat].push(o);
     CAT_Q.push(o);
   });
+  /* v17: 길찾기·이동 2문장(㉖)도 기존 id(c0~c97)를 그대로 두려고 맨 뒤에 붙여요 */
+  V17_Q.forEach(function(q){
+    if(q.cat === 'daily' || !CAT_BY[q.cat]) return;
+    var o = cloneQ(q, q.cat);
+    CAT_BY[q.cat].push(o);
+    CAT_Q.push(o);
+  });
   /* v7: 🏠 일상 생활 — 여행지 상황이 아닌 일·집·장보기·건강 문장은 여기로 모아요 */
   var DAILY_CAT = { key:'daily', icon:'🏠', name:'일상 생활' };
   var DAILY = (function(){
@@ -1991,7 +2015,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       seen[q.en] = 1;
       list.push(cloneQ(q, 'daily'));
     }
-    var sets = [V7_Q, V6_Q, NEW_Q, REVIEW_OLD, TRAVEL, BASIC, V8_Q, V9_Q, V10_Q, V11_Q, V12_Q, V13_Q, V14_Q, V15_Q, V16_Q];
+    var sets = [V7_Q, V6_Q, NEW_Q, REVIEW_OLD, TRAVEL, BASIC, V8_Q, V9_Q, V10_Q, V11_Q, V12_Q, V13_Q, V14_Q, V15_Q, V16_Q, V17_Q];
     for(var s = 0; s < sets.length; s++) sets[s].forEach(take);
     return list;
   })();
@@ -2022,7 +2046,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   /* ---------------- question index ---------------- */
   var QMAP = {};
   (function indexQuestions(){
-    var sets = [['n', NEW_Q], ['v', V6_Q], ['w', V7_Q], ['r', REVIEW_OLD], ['t', TRAVEL], ['b', BASIC], ['c', CAT_Q], ['d', DAILY], ['x', V8_Q], ['y', V9_Q], ['z', V10_Q], ['zz', V11_Q], ['zv', V12_Q], ['zw', V13_Q], ['zx', V14_Q], ['zy', V15_Q], ['zzz', V16_Q]];
+    var sets = [['n', NEW_Q], ['v', V6_Q], ['w', V7_Q], ['r', REVIEW_OLD], ['t', TRAVEL], ['b', BASIC], ['c', CAT_Q], ['d', DAILY], ['x', V8_Q], ['y', V9_Q], ['z', V10_Q], ['zz', V11_Q], ['zv', V12_Q], ['zw', V13_Q], ['zx', V14_Q], ['zy', V15_Q], ['zzz', V16_Q], ['zzzv', V17_Q]];
     for(var s = 0; s < sets.length; s++){
       for(var i = 0; i < sets[s][1].length; i++){
         var q = sets[s][1][i];

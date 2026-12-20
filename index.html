@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#FFF6EC">
-<meta name="description" content="하얀 고양이 구름이와 함께하는 영어 퀴즈 — 일상 생활 38문장, 해외여행 상황별 6가지 100문장, 복습 105문장을 무료로, 설치 없이 웹에서.">
+<meta name="description" content="하얀 고양이 구름이와 함께하는 영어 퀴즈 — 일상 생활 38문장, 해외여행 상황별 6가지 104문장, 복습 109문장을 무료로, 설치 없이 웹에서.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="하얀 고양이의 영어 한마디">
 <meta property="og:title" content="하얀 고양이의 영어 한마디">
-<meta property="og:description" content="구름이와 함께하는 일상 생활 38문장 · 해외여행 생존 영어 100문장 + 복습 105문장 · 설치 없이 웹에서 무료로">
+<meta property="og:description" content="구름이와 함께하는 일상 생활 38문장 · 해외여행 생존 영어 104문장 + 복습 109문장 · 설치 없이 웹에서 무료로">
 <meta property="og:url" content="https://amietoilg-design.github.io/whitecat-english/">
 <meta property="og:image" content="https://amietoilg-design.github.io/whitecat-english/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -659,7 +659,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
             </g>
           </svg>
         </span>
-        <span class="mode-text"><b>내가 배운 표현 복습</b><small id="subReview">최근에 익힌 105문장</small></span>
+        <span class="mode-text"><b>내가 배운 표현 복습</b><small id="subReview">최근에 익힌 109문장</small></span>
         <span class="mode-go">›</span>
       </button>
       <button class="mode-card travel" id="modeTravel">
@@ -680,7 +680,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
             </g>
           </svg>
         </span>
-        <span class="mode-text"><b>해외여행 생존 영어</b><small id="subTravel">상황별 6가지 · 100문장</small></span>
+        <span class="mode-text"><b>해외여행 생존 영어</b><small id="subTravel">상황별 6가지 · 104문장</small></span>
         <span class="mode-go">›</span>
       </button>
       <button class="mode-card daily" id="modeDaily">
@@ -834,7 +834,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       <p>여행지에서 바로 쓰는 한마디예요. 급한 상황부터 골라도 좋아요.</p>
     </div>
 
-    <button class="all-btn" id="travelAll">전체 문장 한 번에<small id="travelAllSub">상황 6가지 · 100문장 몰아서 풀기</small></button>
+    <button class="all-btn" id="travelAll">전체 문장 한 번에<small id="travelAllSub">상황 6가지 · 104문장 몰아서 풀기</small></button>
 
     <div class="day-list" id="catList"></div>
   </section>
@@ -1741,12 +1741,41 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       extra:"이미 배운 It's within walking distance. (걸어서 갈 수 있는 거리예요)를 질문으로 바꾼 말이에요. 상대가 가까운 곳을 말할 때 되묻거나, 역까지 걸어갈 만한지 확인할 때 써요." }
   ];
 
-  /* v17부터 복습은 새 2문장(㉖) → v16의 3문장(㉕) → v15의 3문장(㉔) → v14의 3문장(㉓) → v13의 9문장(㉑·㉒) → v12의 1문장(⑳) → v11의 4문장(⑲) → v10의 4문장(⑱) → v9의 6문장(⑰~⑯) → v8의 25문장(⑮~⑪) → v7의 16문장 → 그 뒤 v5까지의 복습 순서예요 */
-  var REVIEW = V17_Q.slice().concat(V16_Q).concat(V15_Q).concat(V14_Q).concat(V13_Q).concat(V12_Q).concat(V11_Q).concat(V10_Q).concat(V9_Q).concat(V8_Q).concat(V7_Q).concat(V6_Q).concat(
+  /* v18 (2026-12-20): ChatGPT 매일 저녁 영어 수업 ㉗ — 카페에서 커피 주문하기 ☕ 5문장 중 4문장.
+     'Can I pay by card?' 는 해외여행 생존 영어 🛍️ 쇼핑에 같은 문장이 이미 있어 빼요.
+     'I'd like a coffee, please.' 는 기본기 'I'd like a coffee.' 와 please만 다른 문장이고, 'Is it for here or to go?' 는 기본기 'For here or to go?' 에 Is it을 붙인 문장이라 새로 넣어요. */
+  var V18_Q = [
+    { cat:'cafe', today:true, type:'ko', label:'뜻 → 영어', q:'커피 한 잔 주세요.',
+      en:"I'd like a coffee, please.", ko:'커피 한 잔 주세요.', pron:'아이드 라이크 어 커피, 플리즈',
+      opts:["I'd like a coffee, please.", "I like a coffee, please.", "I'd like an coffee, please.", "I'd like a coffees, please."], a:0,
+      chunks:[["I'd like",'~ 주세요 (정중한 주문)'],['a coffee','커피 한 잔'],['please','부탁할 때 끝에 붙여요']],
+      extra:"기본기에서 배운 I'd like a coffee. 에 please를 붙이면 더 부드러운 주문이 돼요. Can I get a coffee, please? 도 같은 뜻이에요." },
+
+    { cat:'cafe', today:true, type:'en', label:'영어 → 뜻', q:'Can I get a large size?',
+      en:'Can I get a large size?', ko:'큰 사이즈로 받을 수 있을까요?', pron:'캐나이 겟 어 라지 사이즈?',
+      opts:['큰 사이즈로 받을 수 있을까요?','작은 사이즈로 주세요.','사이즈가 어떻게 되나요?','얼마나 오래 걸리나요?'], a:0,
+      chunks:[['Can I get','~ 주시겠어요? (가게에서)'],['a large size','큰 사이즈'],['large','큰 — small은 작은, medium은 중간']],
+      extra:"카페에서 더 큰 컵을 원할 때 Can I get a large size? 라고 해요. 작은 사이즈는 small size, 중간은 medium size예요. 쇼핑에서 배운 Do you have a bigger size? 도 같은 뜻이에요." },
+
+    { cat:'cafe', today:true, type:'blank', label:'빈칸 채우기', q:"I'd like it ____.",
+      en:"I'd like it iced.", ko:'아이스로 주세요.', pron:'아이드 라이크 잇 아이스트',
+      opts:['iced','ice','icy','icing'], a:0,
+      chunks:[["I'd like it",'그것을 ~로 주세요'],['iced','아이스로 — ice에 -d를 붙인 형용사'],['ice','얼음']],
+      extra:"커피를 아이스로 달라고 할 때는 I'd like it iced. 라고 해요. 차가운 커피는 iced coffee, 따뜻한 커피는 hot coffee예요." },
+
+    { cat:'cafe', today:true, type:'en', label:'영어 → 뜻', q:'Is it for here or to go?',
+      en:'Is it for here or to go?', ko:'매장에서 드시나요, 가져가시나요?', pron:'이즈 잇 포 히어 오어 투 고?',
+      opts:['매장에서 드시나요, 가져가시나요?','매장에서 드시면 안 되나요?','줄 서서 기다려야 하나요?','카드로 계산할 수 있나요?'], a:0,
+      chunks:[['Is it','~인가요?'],['for here','매장에서 드시는 것'],['or to go','아니면 가져가는 것']],
+      extra:'카페 직원이 주문을 받을 때 자주 묻는 말이에요. 매장에서 먹으면 For here, 가져가면 To go, please. 라고 답해요. 기본기에서 배운 For here or to go? 와 같은 뜻이에요.' }
+  ];
+
+  /* v18부터 복습은 새 4문장(㉗) → v17의 2문장(㉖) → v16의 3문장(㉕) → v15의 3문장(㉔) → v14의 3문장(㉓) → v13의 9문장(㉑·㉒) → v12의 1문장(⑳) → v11의 4문장(⑲) → v10의 4문장(⑱) → v9의 6문장(⑰~⑯) → v8의 25문장(⑮~⑪) → v7의 16문장 → 그 뒤 v5까지의 복습 순서예요 */
+  var REVIEW = V18_Q.slice().concat(V17_Q).concat(V16_Q).concat(V15_Q).concat(V14_Q).concat(V13_Q).concat(V12_Q).concat(V11_Q).concat(V10_Q).concat(V9_Q).concat(V8_Q).concat(V7_Q).concat(V6_Q).concat(
     NEW_Q.filter(function(q){ return q.review !== false; })
   ).concat(REVIEW_OLD);
-  /* 복습 퀴즈에서 순서를 고정하는 맨 앞 묶음 = v17의 2문장 + v16의 3문장 + v15의 3문장 + v14의 3문장 + v13의 9문장 + v12의 1문장 + v11의 4문장 + v10의 4문장 + v9의 6문장 + v8의 25문장 + v7까지의 16문장 */
-  var REVIEW_HEAD = V17_Q.length + V16_Q.length + V15_Q.length + V14_Q.length + V13_Q.length + V12_Q.length + V11_Q.length + V10_Q.length + V9_Q.length + V8_Q.length + V7_Q.length + V6_Q.filter(function(q){ return q.today; }).length;
+  /* 복습 퀴즈에서 순서를 고정하는 맨 앞 묶음 = v18의 4문장 + v17의 2문장 + v16의 3문장 + v15의 3문장 + v14의 3문장 + v13의 9문장 + v12의 1문장 + v11의 4문장 + v10의 4문장 + v9의 6문장 + v8의 25문장 + v7까지의 16문장 */
+  var REVIEW_HEAD = V18_Q.length + V17_Q.length + V16_Q.length + V15_Q.length + V14_Q.length + V13_Q.length + V12_Q.length + V11_Q.length + V10_Q.length + V9_Q.length + V8_Q.length + V7_Q.length + V6_Q.filter(function(q){ return q.today; }).length;
 
   var TRAVEL = [
     { cat:'cafe', type:'ko', label:'뜻 → 영어', q:'커피 한 잔 주세요.',
@@ -2006,6 +2035,13 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     CAT_BY[q.cat].push(o);
     CAT_Q.push(o);
   });
+  /* v18: 카페 4문장(㉗)도 기존 id(c0~c99)를 그대로 두려고 맨 뒤에 붙여요 */
+  V18_Q.forEach(function(q){
+    if(q.cat === 'daily' || !CAT_BY[q.cat]) return;
+    var o = cloneQ(q, q.cat);
+    CAT_BY[q.cat].push(o);
+    CAT_Q.push(o);
+  });
   /* v7: 🏠 일상 생활 — 여행지 상황이 아닌 일·집·장보기·건강 문장은 여기로 모아요 */
   var DAILY_CAT = { key:'daily', icon:'🏠', name:'일상 생활' };
   var DAILY = (function(){
@@ -2015,7 +2051,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       seen[q.en] = 1;
       list.push(cloneQ(q, 'daily'));
     }
-    var sets = [V7_Q, V6_Q, NEW_Q, REVIEW_OLD, TRAVEL, BASIC, V8_Q, V9_Q, V10_Q, V11_Q, V12_Q, V13_Q, V14_Q, V15_Q, V16_Q, V17_Q];
+    var sets = [V7_Q, V6_Q, NEW_Q, REVIEW_OLD, TRAVEL, BASIC, V8_Q, V9_Q, V10_Q, V11_Q, V12_Q, V13_Q, V14_Q, V15_Q, V16_Q, V17_Q, V18_Q];
     for(var s = 0; s < sets.length; s++) sets[s].forEach(take);
     return list;
   })();
@@ -2046,7 +2082,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   /* ---------------- question index ---------------- */
   var QMAP = {};
   (function indexQuestions(){
-    var sets = [['n', NEW_Q], ['v', V6_Q], ['w', V7_Q], ['r', REVIEW_OLD], ['t', TRAVEL], ['b', BASIC], ['c', CAT_Q], ['d', DAILY], ['x', V8_Q], ['y', V9_Q], ['z', V10_Q], ['zz', V11_Q], ['zv', V12_Q], ['zw', V13_Q], ['zx', V14_Q], ['zy', V15_Q], ['zzz', V16_Q], ['zzzv', V17_Q]];
+    var sets = [['n', NEW_Q], ['v', V6_Q], ['w', V7_Q], ['r', REVIEW_OLD], ['t', TRAVEL], ['b', BASIC], ['c', CAT_Q], ['d', DAILY], ['x', V8_Q], ['y', V9_Q], ['z', V10_Q], ['zz', V11_Q], ['zv', V12_Q], ['zw', V13_Q], ['zx', V14_Q], ['zy', V15_Q], ['zzz', V16_Q], ['zzzv', V17_Q], ['zzzw', V18_Q]];
     for(var s = 0; s < sets.length; s++){
       for(var i = 0; i < sets[s][1].length; i++){
         var q = sets[s][1][i];

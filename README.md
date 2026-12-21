@@ -1,7 +1,7 @@
 # 하얀고양이 영어 — 웹 버전
 
 하얀 고양이 구름이와 함께하는 일상·여행 영어 퀴즈입니다.
-안드로이드 앱(v18)의 `assets/index.html`을 그대로 올린 정적 웹 버전입니다.
+안드로이드 앱(v19)의 `assets/index.html`을 그대로 올린 정적 웹 버전입니다.
 
 - 웹에서 바로 하기: https://amietoilg-design.github.io/whitecat-english/
 - 설치 없이 모바일·PC 브라우저에서 동작하고, 발음은 브라우저 음성(Web Speech API)으로 재생됩니다.
@@ -17,11 +17,12 @@
 | `favicon.png` · `apple-touch-icon.png` | 브라우저 탭·홈 화면 추가용 아이콘 |
 | `.nojekyll` | GitHub Pages가 파일을 그대로 서빙하도록 하는 표시 파일 |
 
-## 내용 (v18 · 2026-12-20 수업 반영)
+## 내용 (v19 · 2026-12-21 수업 반영)
 
 - 🏠 일상 생활 영어 38문장 — 일·퇴근·장보기·전화 문의·건강(증상 설명·병원·약국)·하루 일과·계획 문장을 한 카드로 모았습니다
-- 해외여행 생존 영어 104문장 (카페 9 · 식당 18 · 호텔 11 · 쇼핑 15 · 길찾기·이동 23 · 약속·소통 28)
-- 내가 배운 표현 복습 109문장 — 12-20에 배운 ChatGPT 수업 ㉗의 새 4문장이 맨 앞에 오고, 그 뒤로 ㉖의 2문장, ㉕의 3문장, ㉔의 3문장, ㉓의 3문장, ㉑·㉒의 9문장, ⑳의 1문장, ⑲의 4문장, ⑱의 4문장, ⑯·⑰의 6문장, ⑪~⑮의 25문장이 이어집니다
+- 해외여행 생존 영어 106문장 (카페 9 · 식당 18 · 호텔 13 · 쇼핑 15 · 길찾기·이동 23 · 약속·소통 28)
+- 내가 배운 표현 복습 111문장 — 12-21에 배운 ChatGPT 수업 ㉘의 새 2문장이 맨 앞에 오고, 그 뒤로 ㉗의 4문장, ㉖의 2문장, ㉕의 3문장, ㉔의 3문장, ㉓의 3문장, ㉑·㉒의 9문장, ⑳의 1문장, ⑲의 4문장, ⑱의 4문장, ⑯·⑰의 6문장, ⑪~⑮의 25문장이 이어집니다
+- ㉘ 호텔에서 체크인하고 요청하기 2문장(`Is breakfast included?` · `Could I get an extra towel?`)
 - ㉗ 카페에서 커피 주문하기 4문장(`I'd like a coffee, please.` · `Can I get a large size?` · `I'd like it iced.` · `Is it for here or to go?`)
 - ㉖ 길을 물어보고 방향 설명하기 2문장(`Excuse me, where is the station?` · `Is it within walking distance?`)
 - ㉕ 식당에서 음식 주문하고 요청하기 3문장(`A table for two, please.` · `Could I see the menu?` · `Could you make it less spicy?`)
@@ -29,6 +30,7 @@
 - ㉓ 쇼핑할 때 가격 묻고 물건 구매하기 3문장(`Do you have this in a larger size?` · `Can I try this on?` · `Is there a discount?`)
 - ㉑ 공항에서 탑승하고 비행기 이용하기 4문장(`Where is the boarding gate?` · `Can I have a window seat?` · `How long is the flight?` · `When does boarding start?`)
 - ㉒ 택시 타고 목적지 설명하기 5문장(`I'd like to go to this hotel.` · `How much is the fare?` · `How long will it take?` · `Please stop here.` · `Could you take me to the airport?`)
+- ㉘의 `I have a reservation.`·`I'd like to check in.`·`Could I have my room key?` 는 기본기 Day 7 호텔에 이미 있어 빼고 넣었습니다
 - ㉗의 `Can I pay by card?` 는 해외여행 생존 영어 🛍️ 쇼핑에 이미 있어 빼고 넣었습니다
 - ㉖의 `How can I get there?`·`Go straight ahead.` 는 수업 ⑱(12-11)에, `Turn left at the corner.` 는 기본기 길찾기(Day 4)에 이미 있어 빼고 넣었습니다
 - ㉕의 `I'd like to order this.`·`Could we have the bill, please?` 는 이미 앱(수업 ⑰·기본기 Day 5 식당)에 있어 빼고, ㉔의 `I have a headache.`·`I don't feel well.` 은 수업 ⑩(몸이 아플 때)에, ㉓의 `How much is this?`·`I'll take it.` 은 기본기 Day 3 쇼핑에, ㉑의 `I'd like to check in.` 은 기본기 Day 7 호텔에 이미 있어 빼고 넣었습니다

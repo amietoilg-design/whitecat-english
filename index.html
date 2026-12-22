@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#FFF6EC">
-<meta name="description" content="하얀 고양이 구름이와 함께하는 영어 퀴즈 — 일상 생활 38문장, 해외여행 상황별 6가지 106문장, 복습 111문장을 무료로, 설치 없이 웹에서.">
+<meta name="description" content="하얀 고양이 구름이와 함께하는 영어 퀴즈 — 일상 생활 38문장, 해외여행 상황별 6가지 109문장, 복습 114문장을 무료로, 설치 없이 웹에서.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="하얀 고양이의 영어 한마디">
 <meta property="og:title" content="하얀 고양이의 영어 한마디">
-<meta property="og:description" content="구름이와 함께하는 일상 생활 38문장 · 해외여행 생존 영어 106문장 + 복습 111문장 · 설치 없이 웹에서 무료로">
+<meta property="og:description" content="구름이와 함께하는 일상 생활 38문장 · 해외여행 생존 영어 109문장 + 복습 114문장 · 설치 없이 웹에서 무료로">
 <meta property="og:url" content="https://amietoilg-design.github.io/whitecat-english/">
 <meta property="og:image" content="https://amietoilg-design.github.io/whitecat-english/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -659,7 +659,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
             </g>
           </svg>
         </span>
-        <span class="mode-text"><b>내가 배운 표현 복습</b><small id="subReview">최근에 익힌 111문장</small></span>
+        <span class="mode-text"><b>내가 배운 표현 복습</b><small id="subReview">최근에 익힌 114문장</small></span>
         <span class="mode-go">›</span>
       </button>
       <button class="mode-card travel" id="modeTravel">
@@ -680,7 +680,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
             </g>
           </svg>
         </span>
-        <span class="mode-text"><b>해외여행 생존 영어</b><small id="subTravel">상황별 6가지 · 106문장</small></span>
+        <span class="mode-text"><b>해외여행 생존 영어</b><small id="subTravel">상황별 6가지 · 109문장</small></span>
         <span class="mode-go">›</span>
       </button>
       <button class="mode-card daily" id="modeDaily">
@@ -834,7 +834,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       <p>여행지에서 바로 쓰는 한마디예요. 급한 상황부터 골라도 좋아요.</p>
     </div>
 
-    <button class="all-btn" id="travelAll">전체 문장 한 번에<small id="travelAllSub">상황 6가지 · 106문장 몰아서 풀기</small></button>
+    <button class="all-btn" id="travelAll">전체 문장 한 번에<small id="travelAllSub">상황 6가지 · 109문장 몰아서 풀기</small></button>
 
     <div class="day-list" id="catList"></div>
   </section>
@@ -1787,12 +1787,34 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       extra:'호텔에서 수건·베개처럼 필요한 것을 하나 더 달라고 할 때 Could I get an extra ~? 라고 해요. extra 앞에는 a가 아니라 an을 써요. 이미 배운 Could I have my room key? 처럼 Could I have an extra towel? 도 같은 뜻이에요.' }
   ];
 
-  /* v19부터 복습은 새 2문장(㉘) → v18의 4문장(㉗) → v17의 2문장(㉖) → v16의 3문장(㉕) → v15의 3문장(㉔) → v14의 3문장(㉓) → v13의 9문장(㉑·㉒) → v12의 1문장(⑳) → v11의 4문장(⑲) → v10의 4문장(⑱) → v9의 6문장(⑰~⑯) → v8의 25문장(⑮~⑪) → v7의 16문장 → 그 뒤 v5까지의 복습 순서예요 */
-  var REVIEW = V19_Q.slice().concat(V18_Q).concat(V17_Q).concat(V16_Q).concat(V15_Q).concat(V14_Q).concat(V13_Q).concat(V12_Q).concat(V11_Q).concat(V10_Q).concat(V9_Q).concat(V8_Q).concat(V7_Q).concat(V6_Q).concat(
+  /* v20 (2026-12-22): ChatGPT 매일 저녁 영어 수업 ㉙ — 공항에서 출국하고 비행기 타기 ✈️ 5문장 중 3문장.
+     "I'd like to check in." 는 기본기 Day 7 호텔에, 'Can I have a window seat?' 는 수업 ㉑·v13 길찾기·이동에 같은 문장이 이미 있어 빼요. */
+  var V20_Q = [
+    { cat:'move', today:true, type:'ko', label:'뜻 → 영어', q:'짐은 어디에 맡기나요?',
+      en:'Where can I check my luggage?', ko:'짐은 어디에 맡기나요?', pron:'웨어 캔 아이 체크 마이 러기지?',
+      opts:['Where can I check my luggage?','Where can I check in my luggage?','Where I can check my luggage?','Where can I checking my luggage?'], a:0,
+      chunks:[['Where can I','어디에서 ~할 수 있나요?'],['check my luggage','제 짐을 맡기다'],['check','(짐을) 맡기다 — 공항 카운터에 내놓다']],
+      extra:'수하물을 부치는 곳을 물을 때는 check my luggage라고 해요. 체크인은 check in, 짐을 맡기는 것은 check예요. 짐은 셀 수 없는 명사 luggage라서 -s를 붙이지 않아요.' },
+
+    { cat:'move', today:true, type:'blank', label:'빈칸 채우기', q:'How many bags can I ____ on?',
+      en:'How many bags can I carry on?', ko:'기내에 가방을 몇 개 가져갈 수 있나요?', pron:'하우 매니 백스 캔 아이 캐리 온?',
+      opts:['carry','carrying','carried','carries'], a:0,
+      chunks:[['How many bags','가방을 몇 개'],['can I carry on','기내에 가지고 탈 수 있나요?'],['carry on','기내에 가지고 타다 — 기내 반입']],
+      extra:'기내에 직접 들고 타는 가방은 a carry-on bag이라고 해요. can 뒤에는 동사원형 carry를 써요. 짐을 부칠 때는 check my luggage, 들고 탈 때는 carry on이에요.' },
+
+    { cat:'move', today:true, type:'en', label:'영어 → 뜻', q:'What time does boarding start?',
+      en:'What time does boarding start?', ko:'탑승은 몇 시에 시작하나요?', pron:'왓 타임 더즈 보딩 스타트?',
+      opts:['탑승은 몇 시에 시작하나요?','탑승은 몇 시에 끝나나요?','탑승구는 어디인가요?','비행기는 몇 시에 출발하나요?'], a:0,
+      chunks:[['What time','몇 시'],['does boarding start','탑승이 시작되나요?'],['boarding','탑승 — board(타다)에서 온 말']],
+      extra:'이미 배운 When does boarding start? 와 같은 뜻이에요. What time을 쓰면 답도 Boarding starts at 3:20. 처럼 시각으로 와요. 비행기 출발 시각은 What time does the flight leave? 라고 물어요.' }
+  ];
+
+  /* v20부터 복습은 새 3문장(㉙) → v19의 2문장(㉘) → v18의 4문장(㉗) → v17의 2문장(㉖) → v16의 3문장(㉕) → v15의 3문장(㉔) → v14의 3문장(㉓) → v13의 9문장(㉑·㉒) → v12의 1문장(⑳) → v11의 4문장(⑲) → v10의 4문장(⑱) → v9의 6문장(⑰~⑯) → v8의 25문장(⑮~⑪) → v7의 16문장 → 그 뒤 v5까지의 복습 순서예요 */
+  var REVIEW = V20_Q.slice().concat(V19_Q).concat(V18_Q).concat(V17_Q).concat(V16_Q).concat(V15_Q).concat(V14_Q).concat(V13_Q).concat(V12_Q).concat(V11_Q).concat(V10_Q).concat(V9_Q).concat(V8_Q).concat(V7_Q).concat(V6_Q).concat(
     NEW_Q.filter(function(q){ return q.review !== false; })
   ).concat(REVIEW_OLD);
-  /* 복습 퀴즈에서 순서를 고정하는 맨 앞 묶음 = v19의 2문장 + v18의 4문장 + v17의 2문장 + v16의 3문장 + v15의 3문장 + v14의 3문장 + v13의 9문장 + v12의 1문장 + v11의 4문장 + v10의 4문장 + v9의 6문장 + v8의 25문장 + v7까지의 16문장 */
-  var REVIEW_HEAD = V19_Q.length + V18_Q.length + V17_Q.length + V16_Q.length + V15_Q.length + V14_Q.length + V13_Q.length + V12_Q.length + V11_Q.length + V10_Q.length + V9_Q.length + V8_Q.length + V7_Q.length + V6_Q.filter(function(q){ return q.today; }).length;
+  /* 복습 퀴즈에서 순서를 고정하는 맨 앞 묶음 = v20의 3문장 + v19의 2문장 + v18의 4문장 + v17의 2문장 + v16의 3문장 + v15의 3문장 + v14의 3문장 + v13의 9문장 + v12의 1문장 + v11의 4문장 + v10의 4문장 + v9의 6문장 + v8의 25문장 + v7까지의 16문장 */
+  var REVIEW_HEAD = V20_Q.length + V19_Q.length + V18_Q.length + V17_Q.length + V16_Q.length + V15_Q.length + V14_Q.length + V13_Q.length + V12_Q.length + V11_Q.length + V10_Q.length + V9_Q.length + V8_Q.length + V7_Q.length + V6_Q.filter(function(q){ return q.today; }).length;
 
   var TRAVEL = [
     { cat:'cafe', type:'ko', label:'뜻 → 영어', q:'커피 한 잔 주세요.',
@@ -2066,6 +2088,13 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     CAT_BY[q.cat].push(o);
     CAT_Q.push(o);
   });
+  /* v20: 길찾기·이동 3문장(㉙)도 기존 id(c0~c105)를 그대로 두려고 맨 뒤에 붙여요 */
+  V20_Q.forEach(function(q){
+    if(q.cat === 'daily' || !CAT_BY[q.cat]) return;
+    var o = cloneQ(q, q.cat);
+    CAT_BY[q.cat].push(o);
+    CAT_Q.push(o);
+  });
   /* v7: 🏠 일상 생활 — 여행지 상황이 아닌 일·집·장보기·건강 문장은 여기로 모아요 */
   var DAILY_CAT = { key:'daily', icon:'🏠', name:'일상 생활' };
   var DAILY = (function(){
@@ -2075,7 +2104,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       seen[q.en] = 1;
       list.push(cloneQ(q, 'daily'));
     }
-    var sets = [V7_Q, V6_Q, NEW_Q, REVIEW_OLD, TRAVEL, BASIC, V8_Q, V9_Q, V10_Q, V11_Q, V12_Q, V13_Q, V14_Q, V15_Q, V16_Q, V17_Q, V18_Q, V19_Q];
+    var sets = [V7_Q, V6_Q, NEW_Q, REVIEW_OLD, TRAVEL, BASIC, V8_Q, V9_Q, V10_Q, V11_Q, V12_Q, V13_Q, V14_Q, V15_Q, V16_Q, V17_Q, V18_Q, V19_Q, V20_Q];
     for(var s = 0; s < sets.length; s++) sets[s].forEach(take);
     return list;
   })();
@@ -2106,7 +2135,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   /* ---------------- question index ---------------- */
   var QMAP = {};
   (function indexQuestions(){
-    var sets = [['n', NEW_Q], ['v', V6_Q], ['w', V7_Q], ['r', REVIEW_OLD], ['t', TRAVEL], ['b', BASIC], ['c', CAT_Q], ['d', DAILY], ['x', V8_Q], ['y', V9_Q], ['z', V10_Q], ['zz', V11_Q], ['zv', V12_Q], ['zw', V13_Q], ['zx', V14_Q], ['zy', V15_Q], ['zzz', V16_Q], ['zzzv', V17_Q], ['zzzw', V18_Q], ['zzzwv', V19_Q]];
+    var sets = [['n', NEW_Q], ['v', V6_Q], ['w', V7_Q], ['r', REVIEW_OLD], ['t', TRAVEL], ['b', BASIC], ['c', CAT_Q], ['d', DAILY], ['x', V8_Q], ['y', V9_Q], ['z', V10_Q], ['zz', V11_Q], ['zv', V12_Q], ['zw', V13_Q], ['zx', V14_Q], ['zy', V15_Q], ['zzz', V16_Q], ['zzzv', V17_Q], ['zzzw', V18_Q], ['zzzwv', V19_Q], ['zzzwx', V20_Q]];
     for(var s = 0; s < sets.length; s++){
       for(var i = 0; i < sets[s][1].length; i++){
         var q = sets[s][1][i];

@@ -1,7 +1,7 @@
 # 하얀고양이 영어 — 웹 버전
 
 하얀 고양이 구름이와 함께하는 일상·여행 영어 퀴즈입니다.
-안드로이드 앱(v19)의 `assets/index.html`을 그대로 올린 정적 웹 버전입니다.
+안드로이드 앱(v20)의 `assets/index.html`을 그대로 올린 정적 웹 버전입니다.
 
 - 웹에서 바로 하기: https://amietoilg-design.github.io/whitecat-english/
 - 설치 없이 모바일·PC 브라우저에서 동작하고, 발음은 브라우저 음성(Web Speech API)으로 재생됩니다.
@@ -17,11 +17,13 @@
 | `favicon.png` · `apple-touch-icon.png` | 브라우저 탭·홈 화면 추가용 아이콘 |
 | `.nojekyll` | GitHub Pages가 파일을 그대로 서빙하도록 하는 표시 파일 |
 
-## 내용 (v19 · 2026-12-21 수업 반영)
+## 내용 (v20 · 2026-12-22 수업 반영)
 
 - 🏠 일상 생활 영어 38문장 — 일·퇴근·장보기·전화 문의·건강(증상 설명·병원·약국)·하루 일과·계획 문장을 한 카드로 모았습니다
-- 해외여행 생존 영어 106문장 (카페 9 · 식당 18 · 호텔 13 · 쇼핑 15 · 길찾기·이동 23 · 약속·소통 28)
-- 내가 배운 표현 복습 111문장 — 12-21에 배운 ChatGPT 수업 ㉘의 새 2문장이 맨 앞에 오고, 그 뒤로 ㉗의 4문장, ㉖의 2문장, ㉕의 3문장, ㉔의 3문장, ㉓의 3문장, ㉑·㉒의 9문장, ⑳의 1문장, ⑲의 4문장, ⑱의 4문장, ⑯·⑰의 6문장, ⑪~⑮의 25문장이 이어집니다
+- 해외여행 생존 영어 109문장 (카페 9 · 식당 18 · 호텔 13 · 쇼핑 15 · 길찾기·이동 26 · 약속·소통 28)
+- 내가 배운 표현 복습 114문장 — 12-22에 배운 ChatGPT 수업 ㉙의 새 3문장이 맨 앞에 오고, 그 뒤로 ㉘의 2문장, ㉗의 4문장, ㉖의 2문장, ㉕의 3문장, ㉔의 3문장, ㉓의 3문장, ㉑·㉒의 9문장, ⑳의 1문장, ⑲의 4문장, ⑱의 4문장, ⑯·⑰의 6문장, ⑪~⑮의 25문장이 이어집니다
+- ㉙ 공항에서 출국하고 비행기 타기 3문장(`Where can I check my luggage?` · `How many bags can I carry on?` · `What time does boarding start?`)
+- ㉙의 `I'd like to check in.` 은 기본기 Day 7 호텔에, `Can I have a window seat?` 는 수업 ㉑(공항에서 탑승하고 비행기 이용하기)에 이미 있어 빼고 넣었습니다
 - ㉘ 호텔에서 체크인하고 요청하기 2문장(`Is breakfast included?` · `Could I get an extra towel?`)
 - ㉗ 카페에서 커피 주문하기 4문장(`I'd like a coffee, please.` · `Can I get a large size?` · `I'd like it iced.` · `Is it for here or to go?`)
 - ㉖ 길을 물어보고 방향 설명하기 2문장(`Excuse me, where is the station?` · `Is it within walking distance?`)

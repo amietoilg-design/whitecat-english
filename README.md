@@ -1,7 +1,7 @@
 # 하얀고양이 영어 — 웹 버전
 
 하얀 고양이 구름이와 함께하는 일상·여행 영어 퀴즈입니다.
-안드로이드 앱(v22)의 `assets/index.html`을 그대로 올린 정적 웹 버전입니다.
+안드로이드 앱(v23)의 `assets/index.html`을 그대로 올린 정적 웹 버전입니다.
 
 - 웹에서 바로 하기: https://amietoilg-design.github.io/whitecat-english/
 - 설치 없이 모바일·PC 브라우저에서 동작하고, 발음은 브라우저 음성(Web Speech API)으로 재생됩니다.
@@ -17,11 +17,13 @@
 | `favicon.png` · `apple-touch-icon.png` | 브라우저 탭·홈 화면 추가용 아이콘 |
 | `.nojekyll` | GitHub Pages가 파일을 그대로 서빙하도록 하는 표시 파일 |
 
-## 내용 (v22 · 2026-12-24 수업 반영)
+## 내용 (v23 · 2026-12-25 수업 반영)
 
-- 🏠 일상 생활 영어 47문장 — 일·퇴근·장보기·전화 문의·건강(증상 설명·병원·약국)·하루 일과·계획 문장을 한 카드로 모았습니다
+- 🏠 일상 생활 영어 51문장 — 일·퇴근·장보기·전화 문의·건강(증상 설명·병원·약국)·하루 일과·계획 문장을 한 카드로 모았습니다
 - 해외여행 생존 영어 109문장 (카페 9 · 식당 18 · 호텔 13 · 쇼핑 15 · 길찾기·이동 26 · 약속·소통 28)
-- 내가 배운 표현 복습 123문장 — 12-24에 배운 ChatGPT 수업 ㉛의 새 4문장이 맨 앞에 오고, 그 뒤로 ㉚의 5문장, ㉙의 3문장, ㉘의 2문장, ㉗의 4문장, ㉖의 2문장, ㉕의 3문장, ㉔의 3문장, ㉓의 3문장, ㉑·㉒의 9문장, ⑳의 1문장, ⑲의 4문장, ⑱의 4문장, ⑯·⑰의 6문장, ⑪~⑮의 25문장이 이어집니다
+- 내가 배운 표현 복습 127문장 — 12-25에 배운 ChatGPT 수업 ㉜의 새 4문장이 맨 앞에 오고, 그 뒤로 ㉛의 4문장, ㉚의 5문장, ㉙의 3문장, ㉘의 2문장, ㉗의 4문장, ㉖의 2문장, ㉕의 3문장, ㉔의 3문장, ㉓의 3문장, ㉑·㉒의 9문장, ⑳의 1문장, ⑲의 4문장, ⑱의 4문장, ⑯·⑰의 6문장, ⑪~⑮의 25문장이 이어집니다
+- ㉜ 하루 일과와 생활 습관 말하기 4문장(`I usually wake up at seven.` · `I have breakfast at home.` · `I go to work by car.` · `I usually go to bed late.`) — 🏠 일상 생활 영어 맨 뒤와 복습 맨 앞에 넣었습니다
+- ㉜의 `I take a break after lunch.` 는 수업 ⑮(12-08)에 이미 있어 빼고 넣었습니다
 - ㉛ 내일 할 일과 미래 계획 말하기 4문장(`I'm going to work.` · `I'm going to stay home.` · `I will call you later.` · `Do you have any plans this weekend?`) — 🏠 일상 생활 영어 맨 뒤와 복습 맨 앞에 넣었습니다
 - ㉛의 `What are you going to do tomorrow?` 는 수업 ⑯(12-09)에 이미 있어 빼고 넣었습니다
 - ㉚ 어제 한 일을 영어로 말하기 5문장(`What did you do yesterday?` · `I went to work.` · `I had lunch with my friend.` · `I bought some coffee.` · `I stayed home.`) — 🏠 일상 생활 영어 맨 뒤와 복습 맨 앞에 넣었습니다

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#FFF6EC">
-<meta name="description" content="하얀 고양이 구름이와 함께하는 영어 퀴즈 — 일상 생활 56문장, 해외여행 상황별 6가지 109문장, 복습 132문장을 무료로, 설치 없이 웹에서.">
+<meta name="description" content="하얀 고양이 구름이와 함께하는 영어 퀴즈 — 일상 생활 56문장, 해외여행 상황별 6가지 113문장, 복습 136문장을 무료로, 설치 없이 웹에서.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="하얀 고양이의 영어 한마디">
 <meta property="og:title" content="하얀 고양이의 영어 한마디">
-<meta property="og:description" content="구름이와 함께하는 일상 생활 56문장 · 해외여행 생존 영어 109문장 + 복습 132문장 · 설치 없이 웹에서 무료로">
+<meta property="og:description" content="구름이와 함께하는 일상 생활 56문장 · 해외여행 생존 영어 113문장 + 복습 136문장 · 설치 없이 웹에서 무료로">
 <meta property="og:url" content="https://amietoilg-design.github.io/whitecat-english/">
 <meta property="og:image" content="https://amietoilg-design.github.io/whitecat-english/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -659,7 +659,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
             </g>
           </svg>
         </span>
-        <span class="mode-text"><b>내가 배운 표현 복습</b><small id="subReview">최근에 익힌 132문장</small></span>
+        <span class="mode-text"><b>내가 배운 표현 복습</b><small id="subReview">최근에 익힌 136문장</small></span>
         <span class="mode-go">›</span>
       </button>
       <button class="mode-card travel" id="modeTravel">
@@ -680,7 +680,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
             </g>
           </svg>
         </span>
-        <span class="mode-text"><b>해외여행 생존 영어</b><small id="subTravel">상황별 6가지 · 109문장</small></span>
+        <span class="mode-text"><b>해외여행 생존 영어</b><small id="subTravel">상황별 6가지 · 113문장</small></span>
         <span class="mode-go">›</span>
       </button>
       <button class="mode-card daily" id="modeDaily">
@@ -834,7 +834,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       <p>여행지에서 바로 쓰는 한마디예요. 급한 상황부터 골라도 좋아요.</p>
     </div>
 
-    <button class="all-btn" id="travelAll">전체 문장 한 번에<small id="travelAllSub">상황 6가지 · 109문장 몰아서 풀기</small></button>
+    <button class="all-btn" id="travelAll">전체 문장 한 번에<small id="travelAllSub">상황 6가지 · 113문장 몰아서 풀기</small></button>
 
     <div class="day-list" id="catList"></div>
   </section>
@@ -1931,12 +1931,41 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       extra:"기다리다는 wait for라고 해요. 기다리는 대상 앞에 for를 붙여요. 지금 기다리는 중이니 I'm waiting for you. 라고 해요." }
   ];
 
-  /* v24부터 복습은 새 5문장(㉝) → v23의 4문장(㉜) → v22의 4문장(㉛) → v21의 5문장(㉚) → v20의 3문장(㉙) → v19의 2문장(㉘) → v18의 4문장(㉗) → v17의 2문장(㉖) → v16의 3문장(㉕) → v15의 3문장(㉔) → v14의 3문장(㉓) → v13의 9문장(㉑·㉒) → v12의 1문장(⑳) → v11의 4문장(⑲) → v10의 4문장(⑱) → v9의 6문장(⑰~⑯) → v8의 25문장(⑮~⑪) → v7의 16문장 → 그 뒤 v5까지의 복습 순서예요 */
-  var REVIEW = V24_Q.slice().concat(V23_Q).concat(V22_Q).concat(V21_Q).concat(V20_Q).concat(V19_Q).concat(V18_Q).concat(V17_Q).concat(V16_Q).concat(V15_Q).concat(V14_Q).concat(V13_Q).concat(V12_Q).concat(V11_Q).concat(V10_Q).concat(V9_Q).concat(V8_Q).concat(V7_Q).concat(V6_Q).concat(
+  /* v25 (2026-12-27): ChatGPT 매일 저녁 영어 수업 ㉞ — 영어로 질문하고 필요한 정보 얻기 🙋 5문장 중 4문장(여행 · 질문).
+     "Could you help me?" 는 처음 기본 문장(NEW_Q)에 같은 문장이 이미 있어 빼요.
+     새 4문장은 🤝 약속·소통 맨 뒤(해외여행 생존 영어 맨 뒤)와 복습 맨 앞에 넣어요. */
+  var V25_Q = [
+    { cat:'talk', today:true, type:'en', label:'영어 → 뜻', q:'How much is it?',
+      en:'How much is it?', ko:'이거 얼마예요?', pron:'하우 머치 이즈 잇?',
+      opts:['이거 얼마예요?','이거 뭐예요?','이거 몇 시예요?','이거 어디에 있어요?'], a:0,
+      chunks:[['How much','얼마'],['is it','이것은 ~인가요?'],['it','그것 — 가리키는 물건']],
+      extra:"값을 물을 때 How much is it? 이라고 해요. 이미 배운 How much is this? 와 같은 뜻이에요. it은 앞에서 말한 물건이나 눈앞의 물건을 가리켜요. 대답은 It's five dollars. 처럼 해요." },
+
+    { cat:'talk', today:true, type:'ko', label:'뜻 → 영어', q:'얼마나 걸리나요?',
+      en:'How long does it take?', ko:'얼마나 걸리나요?', pron:'하우 롱 더즈 잇 테이크?',
+      opts:['How long does it take?','How much does it take?','How long is it take?','How long does it takes?'], a:0,
+      chunks:[['How long','얼마나 오래'],['does it take','걸리나요?'],['take','(시간이) 걸리다']],
+      extra:'걸리는 시간을 물을 때 How long does it take? 라고 해요. 앞서 배운 How long will it take? 는 앞으로 걸릴 일을, does를 쓰면 보통 늘 걸리는 시간을 물어요. 답은 About 20 minutes. 처럼 와요.' },
+
+    { cat:'talk', today:true, type:'blank', label:'빈칸 채우기', q:'Where can I ____ it?',
+      en:'Where can I find it?', ko:'어디에서 찾을 수 있나요?', pron:'웨어 캔 아이 파인드 잇?',
+      opts:['find','found','finding','finds'], a:0,
+      chunks:[['Where can I','어디에서 ~할 수 있나요?'],['find','찾다'],['it','그것']],
+      extra:'가게나 건물에서 찾는 것이 어디 있는지 물을 때 Where can I find it? 이라고 해요. can 뒤에는 동사원형 find를 써요. 이미 배운 Where can I check my luggage? 와 같은 틀이에요.' },
+
+    { cat:'talk', today:true, type:'en', label:'영어 → 뜻', q:'What time does it open?',
+      en:'What time does it open?', ko:'몇 시에 문을 여나요?', pron:'왓 타임 더즈 잇 오픈?',
+      opts:['몇 시에 문을 여나요?','몇 시에 문을 닫나요?','몇 시에 시작하나요?','어디에서 문을 여나요?'], a:0,
+      chunks:[['What time','몇 시'],['does it open','문을 여나요?'],['open','열다 — 문을 열다']],
+      extra:'가게나 박물관이 문을 여는 시각을 물을 때 What time does it open? 이라고 해요. 문을 닫는 시각은 What time does it close? 라고 해요. 이미 배운 What time does boarding start? 와 같은 틀이에요.' }
+  ];
+
+  /* v25부터 복습은 새 4문장(㉞) → v24의 5문장(㉝) → v23의 4문장(㉜) → v22의 4문장(㉛) → v21의 5문장(㉚) → v20의 3문장(㉙) → v19의 2문장(㉘) → v18의 4문장(㉗) → v17의 2문장(㉖) → v16의 3문장(㉕) → v15의 3문장(㉔) → v14의 3문장(㉓) → v13의 9문장(㉑·㉒) → v12의 1문장(⑳) → v11의 4문장(⑲) → v10의 4문장(⑱) → v9의 6문장(⑰~⑯) → v8의 25문장(⑮~⑪) → v7의 16문장 → 그 뒤 v5까지의 복습 순서예요 */
+  var REVIEW = V25_Q.slice().concat(V24_Q).concat(V23_Q).concat(V22_Q).concat(V21_Q).concat(V20_Q).concat(V19_Q).concat(V18_Q).concat(V17_Q).concat(V16_Q).concat(V15_Q).concat(V14_Q).concat(V13_Q).concat(V12_Q).concat(V11_Q).concat(V10_Q).concat(V9_Q).concat(V8_Q).concat(V7_Q).concat(V6_Q).concat(
     NEW_Q.filter(function(q){ return q.review !== false; })
   ).concat(REVIEW_OLD);
-  /* 복습 퀴즈에서 순서를 고정하는 맨 앞 묶음 = v24의 5문장 + v23의 4문장 + v22의 4문장 + v21의 5문장 + v20의 3문장 + v19의 2문장 + v18의 4문장 + v17의 2문장 + v16의 3문장 + v15의 3문장 + v14의 3문장 + v13의 9문장 + v12의 1문장 + v11의 4문장 + v10의 4문장 + v9의 6문장 + v8의 25문장 + v7까지의 16문장 */
-  var REVIEW_HEAD = V24_Q.length + V23_Q.length + V22_Q.length + V21_Q.length + V20_Q.length + V19_Q.length + V18_Q.length + V17_Q.length + V16_Q.length + V15_Q.length + V14_Q.length + V13_Q.length + V12_Q.length + V11_Q.length + V10_Q.length + V9_Q.length + V8_Q.length + V7_Q.length + V6_Q.filter(function(q){ return q.today; }).length;
+  /* 복습 퀴즈에서 순서를 고정하는 맨 앞 묶음 = v25의 4문장 + v24의 5문장 + v23의 4문장 + v22의 4문장 + v21의 5문장 + v20의 3문장 + v19의 2문장 + v18의 4문장 + v17의 2문장 + v16의 3문장 + v15의 3문장 + v14의 3문장 + v13의 9문장 + v12의 1문장 + v11의 4문장 + v10의 4문장 + v9의 6문장 + v8의 25문장 + v7까지의 16문장 */
+  var REVIEW_HEAD = V25_Q.length + V24_Q.length + V23_Q.length + V22_Q.length + V21_Q.length + V20_Q.length + V19_Q.length + V18_Q.length + V17_Q.length + V16_Q.length + V15_Q.length + V14_Q.length + V13_Q.length + V12_Q.length + V11_Q.length + V10_Q.length + V9_Q.length + V8_Q.length + V7_Q.length + V6_Q.filter(function(q){ return q.today; }).length;
 
   var TRAVEL = [
     { cat:'cafe', type:'ko', label:'뜻 → 영어', q:'커피 한 잔 주세요.',
@@ -2245,6 +2274,13 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     CAT_BY[q.cat].push(o);
     CAT_Q.push(o);
   });
+  /* v25: 여행 질문 4문장(㉞)도 기존 카테고리 id(c0~c108)를 그대로 두려고 🤝 약속·소통과 해외여행 전체 맨 뒤에 붙여요 */
+  V25_Q.forEach(function(q){
+    if(q.cat === 'daily' || !CAT_BY[q.cat]) return;
+    var o = cloneQ(q, q.cat);
+    CAT_BY[q.cat].push(o);
+    CAT_Q.push(o);
+  });
   /* v7: 🏠 일상 생활 — 여행지 상황이 아닌 일·집·장보기·건강 문장은 여기로 모아요 */
   var DAILY_CAT = { key:'daily', icon:'🏠', name:'일상 생활' };
   var DAILY = (function(){
@@ -2285,7 +2321,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   /* ---------------- question index ---------------- */
   var QMAP = {};
   (function indexQuestions(){
-    var sets = [['n', NEW_Q], ['v', V6_Q], ['w', V7_Q], ['r', REVIEW_OLD], ['t', TRAVEL], ['b', BASIC], ['c', CAT_Q], ['d', DAILY], ['x', V8_Q], ['y', V9_Q], ['z', V10_Q], ['zz', V11_Q], ['zv', V12_Q], ['zw', V13_Q], ['zx', V14_Q], ['zy', V15_Q], ['zzz', V16_Q], ['zzzv', V17_Q], ['zzzw', V18_Q], ['zzzwv', V19_Q], ['zzzwx', V20_Q], ['zzzwy', V21_Q], ['zzzwz', V22_Q], ['zzzwzz', V23_Q], ['zzzwzzv', V24_Q]];
+    var sets = [['n', NEW_Q], ['v', V6_Q], ['w', V7_Q], ['r', REVIEW_OLD], ['t', TRAVEL], ['b', BASIC], ['c', CAT_Q], ['d', DAILY], ['x', V8_Q], ['y', V9_Q], ['z', V10_Q], ['zz', V11_Q], ['zv', V12_Q], ['zw', V13_Q], ['zx', V14_Q], ['zy', V15_Q], ['zzz', V16_Q], ['zzzv', V17_Q], ['zzzw', V18_Q], ['zzzwv', V19_Q], ['zzzwx', V20_Q], ['zzzwy', V21_Q], ['zzzwz', V22_Q], ['zzzwzz', V23_Q], ['zzzwzzv', V24_Q], ['zzzwzzw', V25_Q]];
     for(var s = 0; s < sets.length; s++){
       for(var i = 0; i < sets[s][1].length; i++){
         var q = sets[s][1][i];

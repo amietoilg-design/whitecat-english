@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#FFF6EC">
-<meta name="description" content="하얀 고양이 구름이와 함께하는 영어 퀴즈 — 일상 생활 56문장, 해외여행 상황별 6가지 120문장, 복습 143문장을 무료로, 설치 없이 웹에서.">
+<meta name="description" content="하얀 고양이 구름이와 함께하는 영어 퀴즈 — 일상 생활 56문장, 해외여행 상황별 6가지 125문장, 복습 148문장을 무료로, 설치 없이 웹에서.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="하얀 고양이의 영어 한마디">
 <meta property="og:title" content="하얀 고양이의 영어 한마디">
-<meta property="og:description" content="구름이와 함께하는 일상 생활 56문장 · 해외여행 생존 영어 120문장 + 복습 143문장 · 설치 없이 웹에서 무료로">
+<meta property="og:description" content="구름이와 함께하는 일상 생활 56문장 · 해외여행 생존 영어 125문장 + 복습 148문장 · 설치 없이 웹에서 무료로">
 <meta property="og:url" content="https://amietoilg-design.github.io/whitecat-english/">
 <meta property="og:image" content="https://amietoilg-design.github.io/whitecat-english/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -659,7 +659,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
             </g>
           </svg>
         </span>
-        <span class="mode-text"><b>내가 배운 표현 복습</b><small id="subReview">최근에 익힌 143문장</small></span>
+        <span class="mode-text"><b>내가 배운 표현 복습</b><small id="subReview">최근에 익힌 148문장</small></span>
         <span class="mode-go">›</span>
       </button>
       <button class="mode-card travel" id="modeTravel">
@@ -680,7 +680,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
             </g>
           </svg>
         </span>
-        <span class="mode-text"><b>해외여행 생존 영어</b><small id="subTravel">상황별 6가지 · 120문장</small></span>
+        <span class="mode-text"><b>해외여행 생존 영어</b><small id="subTravel">상황별 6가지 · 125문장</small></span>
         <span class="mode-go">›</span>
       </button>
       <button class="mode-card daily" id="modeDaily">
@@ -834,7 +834,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       <p>여행지에서 바로 쓰는 한마디예요. 급한 상황부터 골라도 좋아요.</p>
     </div>
 
-    <button class="all-btn" id="travelAll">전체 문장 한 번에<small id="travelAllSub">상황 6가지 · 120문장 몰아서 풀기</small></button>
+    <button class="all-btn" id="travelAll">전체 문장 한 번에<small id="travelAllSub">상황 6가지 · 125문장 몰아서 풀기</small></button>
 
     <div class="day-list" id="catList"></div>
   </section>
@@ -2012,12 +2012,45 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       extra:"상대방의 말을 다시 듣고 싶을 때 Could you repeat that, please? 라고 해요. Could 뒤에는 동사원형 repeat을 써요. 이미 배운 Could you say that again? 과 같은 뜻이에요." }
   ];
 
-  /* v27부터 복습은 새 4문장(㊱) → v26의 3문장(㉟) → v25의 4문장(㉞) → v24의 5문장(㉝) → v23의 4문장(㉜) → v22의 4문장(㉛) → v21의 5문장(㉚) → v20의 3문장(㉙) → v19의 2문장(㉘) → v18의 4문장(㉗) → v17의 2문장(㉖) → v16의 3문장(㉕) → v15의 3문장(㉔) → v14의 3문장(㉓) → v13의 9문장(㉑·㉒) → v12의 1문장(⑳) → v11의 4문장(⑲) → v10의 4문장(⑱) → v9의 6문장(⑰~⑯) → v8의 25문장(⑮~⑪) → v7의 16문장 → 그 뒤 v5까지의 복습 순서예요 */
-  var REVIEW = V27_Q.slice().concat(V26_Q).concat(V25_Q).concat(V24_Q).concat(V23_Q).concat(V22_Q).concat(V21_Q).concat(V20_Q).concat(V19_Q).concat(V18_Q).concat(V17_Q).concat(V16_Q).concat(V15_Q).concat(V14_Q).concat(V13_Q).concat(V12_Q).concat(V11_Q).concat(V10_Q).concat(V9_Q).concat(V8_Q).concat(V7_Q).concat(V6_Q).concat(
+  /* v28 (2026-12-31): ChatGPT 매일 저녁 영어 수업 ㊲ — 예약 변경하고 취소하기 (Changing or Canceling an Appointment) 📅 5문장 모두 새로워 🤝 약속·소통(여행) 맨 뒤와 복습 맨 앞에 넣어요. */
+  var V28_Q = [
+    { cat:'talk', today:true, type:'ko', label:'뜻 → 영어', q:'예약 시간을 변경해야 합니다.',
+      en:"I need to change my appointment.", ko:'예약 시간을 변경해야 합니다.', pron:'아이 니드 투 체인지 마이 어포인트먼트',
+      opts:["I need to change my appointment.", 'I need changing my appointment.', 'I need change my appointment.', 'I needs to change my appointment.'], a:0,
+      chunks:[['I need to', '~해야 해요'], ['change', '변경하다·바꾸다'], ['my appointment', '내 예약']],
+      extra:"예약 시간을 바꿔야 할 때 I need to change my appointment. 라고 해요. need to 뒤에는 동사원형 change가 와요. 예약은 appointment라고 해요. 이미 배운 I'd like to make an appointment. 와 appointment를 같이 써요." },
+
+    { cat:'talk', today:true, type:'blank', label:'빈칸 채우기', q:'Can I ____, please?',
+      en:'Can I reschedule, please?', ko:'예약을 변경할 수 있을까요?', pron:'캔 아이 리스케줄 플리즈?',
+      opts:['reschedule', 'reschedules', 'rescheduling', 'rescheduled'], a:0,
+      chunks:[['Can I', '제가 ~할 수 있을까요?'], ['reschedule', '예약을 다시 잡다'], ['please', '부탁할 때 끝에 붙여요']],
+      extra:"예약을 다른 시간으로 바꾸고 싶을 때 Can I reschedule, please? 라고 해요. Can 뒤에는 동사원형 reschedule을 써요. reschedule은 re-(다시) + schedule(일정)이에요. 이미 배운 Can we reschedule? 과 비슷한 표현이에요." },
+
+    { cat:'talk', today:true, type:'en', label:'영어 → 뜻', q:'Is there anything available later?',
+      en:'Is there anything available later?', ko:'좀 더 늦은 시간에 가능한 게 있나요?', pron:'이즈 데어 애니씽 어베일러블 레이터?',
+      opts:['좀 더 늦은 시간에 가능한 게 있나요?', '좀 더 이른 시간에 가능한 게 있나요?', '오늘은 예약을 받지 않나요?', '예약을 취소하고 싶으신가요?'], a:0,
+      chunks:[['Is there', '~이 있나요?'], ['anything available', '가능한 시간(자리)'], ['later', '더 늦게']],
+      extra:"더 늦은 시간에 자리가 있는지 물을 때 Is there anything available later? 라고 해요. 이미 배운 Do you have anything available tomorrow? 와 같은 틀이에요. later는 '더 늦게'라는 뜻이에요." },
+
+    { cat:'talk', today:true, type:'blank', label:'빈칸 채우기', q:"I'd like to ____ my appointment.",
+      en:"I'd like to cancel my appointment.", ko:'예약을 취소하고 싶습니다.', pron:'아이드 라이크 투 캔슬 마이 어포인트먼트',
+      opts:['cancel', 'cancels', 'canceling', 'canceled'], a:0,
+      chunks:[["I'd like to", '~하고 싶습니다 (공손한 표현)'], ['cancel', '취소하다'], ['my appointment', '내 예약']],
+      extra:"예약을 취소하고 싶을 때 I'd like to cancel my appointment. 라고 해요. I'd like to 뒤에는 동사원형 cancel이 와요. cancel은 '취소하다'라는 뜻이에요." },
+
+    { cat:'talk', today:true, type:'en', label:'영어 → 뜻', q:"I'll take that time.",
+      en:"I'll take that time.", ko:'그 시간으로 하겠습니다.', pron:'아일 테이크 댓 타임',
+      opts:['그 시간으로 하겠습니다.', '그 시간에는 안 될 것 같아요.', '시간을 좀 더 주시겠어요?', '다른 시간으로 바꿀게요.'], a:0,
+      chunks:[["I'll take", '그걸로 할게요 (고를 때)'], ['that time', '그 시간'], ['take', '택하다·받아들이다']],
+      extra:"예약 시간을 정할 때 I'll take that time. 이라고 해요. take는 '고르다·택하다'라는 뜻이에요. 이미 배운 That works for me. 처럼 그 시간으로 하겠다는 뜻이에요." }
+  ];
+
+  /* v28부터 복습은 새 5문장(㊲) → v27의 4문장(㊱) → v26의 3문장(㉟) → v25의 4문장(㉞) → v24의 5문장(㉝) → v23의 4문장(㉜) → v22의 4문장(㉛) → v21의 5문장(㉚) → v20의 3문장(㉙) → v19의 2문장(㉘) → v18의 4문장(㉗) → v17의 2문장(㉖) → v16의 3문장(㉕) → v15의 3문장(㉔) → v14의 3문장(㉓) → v13의 9문장(㉑·㉒) → v12의 1문장(⑳) → v11의 4문장(⑲) → v10의 4문장(⑱) → v9의 6문장(⑰~⑯) → v8의 25문장(⑮~⑪) → v7의 16문장 → 그 뒤 v5까지의 복습 순서예요 */
+  var REVIEW = V28_Q.slice().concat(V27_Q).concat(V26_Q).concat(V25_Q).concat(V24_Q).concat(V23_Q).concat(V22_Q).concat(V21_Q).concat(V20_Q).concat(V19_Q).concat(V18_Q).concat(V17_Q).concat(V16_Q).concat(V15_Q).concat(V14_Q).concat(V13_Q).concat(V12_Q).concat(V11_Q).concat(V10_Q).concat(V9_Q).concat(V8_Q).concat(V7_Q).concat(V6_Q).concat(
     NEW_Q.filter(function(q){ return q.review !== false; })
   ).concat(REVIEW_OLD);
-  /* 복습 퀴즈에서 순서를 고정하는 맨 앞 묶음 = v27의 4문장 + v26의 3문장 + v25의 4문장 + v24의 5문장 + v23의 4문장 + v22의 4문장 + v21의 5문장 + v20의 3문장 + v19의 2문장 + v18의 4문장 + v17의 2문장 + v16의 3문장 + v15의 3문장 + v14의 3문장 + v13의 9문장 + v12의 1문장 + v11의 4문장 + v10의 4문장 + v9의 6문장 + v8의 25문장 + v7까지의 16문장 */
-  var REVIEW_HEAD = V27_Q.length + V26_Q.length + V25_Q.length + V24_Q.length + V23_Q.length + V22_Q.length + V21_Q.length + V20_Q.length + V19_Q.length + V18_Q.length + V17_Q.length + V16_Q.length + V15_Q.length + V14_Q.length + V13_Q.length + V12_Q.length + V11_Q.length + V10_Q.length + V9_Q.length + V8_Q.length + V7_Q.length + V6_Q.filter(function(q){ return q.today; }).length;
+  /* 복습 퀴즈에서 순서를 고정하는 맨 앞 묶음 = v28의 5문장 + v27의 4문장 + v26의 3문장 + v25의 4문장 + v24의 5문장 + v23의 4문장 + v22의 4문장 + v21의 5문장 + v20의 3문장 + v19의 2문장 + v18의 4문장 + v17의 2문장 + v16의 3문장 + v15의 3문장 + v14의 3문장 + v13의 9문장 + v12의 1문장 + v11의 4문장 + v10의 4문장 + v9의 6문장 + v8의 25문장 + v7까지의 16문장 */
+  var REVIEW_HEAD = V28_Q.length + V27_Q.length + V26_Q.length + V25_Q.length + V24_Q.length + V23_Q.length + V22_Q.length + V21_Q.length + V20_Q.length + V19_Q.length + V18_Q.length + V17_Q.length + V16_Q.length + V15_Q.length + V14_Q.length + V13_Q.length + V12_Q.length + V11_Q.length + V10_Q.length + V9_Q.length + V8_Q.length + V7_Q.length + V6_Q.filter(function(q){ return q.today; }).length;
 
   var TRAVEL = [
     { cat:'cafe', type:'ko', label:'뜻 → 영어', q:'커피 한 잔 주세요.',
@@ -2347,6 +2380,13 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     CAT_BY[q.cat].push(o);
     CAT_Q.push(o);
   });
+  /* v28: 약속·소통 5문장(㊲)도 기존 카테고리 id(c0~c119)를 그대로 두려고 🤝 약속·소통과 해외여행 전체 맨 뒤에 붙여요 */
+  V28_Q.forEach(function(q){
+    if(q.cat === 'daily' || !CAT_BY[q.cat]) return;
+    var o = cloneQ(q, q.cat);
+    CAT_BY[q.cat].push(o);
+    CAT_Q.push(o);
+  });
   /* v7: 🏠 일상 생활 — 여행지 상황이 아닌 일·집·장보기·건강 문장은 여기로 모아요 */
   var DAILY_CAT = { key:'daily', icon:'🏠', name:'일상 생활' };
   var DAILY = (function(){
@@ -2387,7 +2427,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   /* ---------------- question index ---------------- */
   var QMAP = {};
   (function indexQuestions(){
-    var sets = [['n', NEW_Q], ['v', V6_Q], ['w', V7_Q], ['r', REVIEW_OLD], ['t', TRAVEL], ['b', BASIC], ['c', CAT_Q], ['d', DAILY], ['x', V8_Q], ['y', V9_Q], ['z', V10_Q], ['zz', V11_Q], ['zv', V12_Q], ['zw', V13_Q], ['zx', V14_Q], ['zy', V15_Q], ['zzz', V16_Q], ['zzzv', V17_Q], ['zzzw', V18_Q], ['zzzwv', V19_Q], ['zzzwx', V20_Q], ['zzzwy', V21_Q], ['zzzwz', V22_Q], ['zzzwzz', V23_Q], ['zzzwzzv', V24_Q], ['zzzwzzw', V25_Q], ['zzzwzzx', V26_Q], ['zzzwzzy', V27_Q]];
+    var sets = [['n', NEW_Q], ['v', V6_Q], ['w', V7_Q], ['r', REVIEW_OLD], ['t', TRAVEL], ['b', BASIC], ['c', CAT_Q], ['d', DAILY], ['x', V8_Q], ['y', V9_Q], ['z', V10_Q], ['zz', V11_Q], ['zv', V12_Q], ['zw', V13_Q], ['zx', V14_Q], ['zy', V15_Q], ['zzz', V16_Q], ['zzzv', V17_Q], ['zzzw', V18_Q], ['zzzwv', V19_Q], ['zzzwx', V20_Q], ['zzzwy', V21_Q], ['zzzwz', V22_Q], ['zzzwzz', V23_Q], ['zzzwzzv', V24_Q], ['zzzwzzw', V25_Q], ['zzzwzzx', V26_Q], ['zzzwzzy', V27_Q], ['zzzwzzz', V28_Q]];
     for(var s = 0; s < sets.length; s++){
       for(var i = 0; i < sets[s][1].length; i++){
         var q = sets[s][1][i];

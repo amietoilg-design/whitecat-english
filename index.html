@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#FFF6EC">
-<meta name="description" content="하얀 고양이 구름이와 함께하는 영어 퀴즈 — 일상 생활 65문장, 해외여행 상황별 6가지 130문장, 복습 162문장을 무료로, 설치 없이 웹에서.">
+<meta name="description" content="하얀 고양이 구름이와 함께하는 영어 퀴즈 — 일상 생활 65문장, 해외여행 상황별 6가지 130문장, 복습 162문장, 영화 발음 24문장을 무료로, 설치 없이 웹에서.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="하얀 고양이의 영어 한마디">
 <meta property="og:title" content="하얀 고양이의 영어 한마디">
-<meta property="og:description" content="구름이와 함께하는 일상 생활 65문장 · 해외여행 생존 영어 130문장 + 복습 162문장 · 설치 없이 웹에서 무료로">
+<meta property="og:description" content="구름이와 함께하는 일상 생활 65문장 · 해외여행 생존 영어 130문장 + 복습 162문장 · 영화 발음 24문장 · 설치 없이 웹에서 무료로">
 <meta property="og:url" content="https://amietoilg-design.github.io/whitecat-english/">
 <meta property="og:image" content="https://amietoilg-design.github.io/whitecat-english/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -501,6 +501,46 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   box-shadow:0 8px 18px rgba(240,145,63,.30);
 }
 
+
+/* ---------- v31: 🎬 영화 발음 (귀 뚫기) ---------- */
+.mode-card.movie .mode-ico{
+  background:linear-gradient(160deg,#FFF1F1,#FFDCDC);
+  box-shadow:inset 0 0 0 1px rgba(226,110,110,.20);
+}
+#movie{overflow-y:auto}
+#movie > *{flex:0 0 auto}
+.all-btn.movie{background:linear-gradient(180deg,#FF9A8B,#F26D7D);box-shadow:0 8px 18px rgba(226,100,120,.30)}
+.mv-listen{display:none;gap:8px;margin:10px 0 0}
+.mv-listen.on{display:flex}
+.mv-btn{
+  flex:1;min-height:50px;border-radius:15px;padding:0 10px;
+  font-size:14.5px;font-weight:800;letter-spacing:-.01em;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  transition:transform .12s ease;
+}
+.mv-btn:active{transform:scale(.96)}
+.mv-btn.play{background:linear-gradient(180deg,#FFBE74,#FFA94F);color:#fff;box-shadow:0 6px 14px rgba(240,145,63,.30)}
+.mv-btn.slow{background:#F3EEFF;color:#6B55A8;box-shadow:inset 0 0 0 1.5px #DCD2F7}
+.q-text.mv-masked{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:15.5px;font-weight:800;color:#8E8494;letter-spacing:-.01em;
+  text-align:center;min-height:44px;
+}
+.q-text.mv-masked .ear{font-size:22px}
+.mv-hint{margin:8px 0 0;font-size:11px;font-weight:600;color:#B4A697;text-align:center}
+.mv-reveal{display:none;margin:11px 0 0}
+.mv-sec{background:#FBF6F0;border-radius:14px;padding:10px 12px;margin:0 0 8px}
+.mv-tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.01em;padding:3px 8px;border-radius:8px;background:#FFE9CE;color:#B0652A}
+.mv-tag.full{background:#E7F3FF;color:#3F7FBF}
+.mv-heard-ko{font-size:22px;font-weight:800;letter-spacing:-.01em;margin-top:6px;line-height:1.25}
+.mv-heard-en{font-size:14.5px;font-weight:750;color:#6F6579;margin-top:2px}
+.mv-full-en{font-size:15.5px;font-weight:750;margin-top:6px;line-height:1.3}
+.mv-point{font-size:12.5px;font-weight:700;line-height:1.45;color:#6B4FA8;background:#F4EEFF;border-radius:12px;padding:9px 11px;margin:0 0 8px}
+.mv-ko{font-size:13px;font-weight:700;color:#5B5265;display:flex;align-items:center;gap:6px}
+.mv-ko-t{flex:0 0 auto;font-size:10px;font-weight:800;padding:2px 7px;border-radius:7px;background:#EFE9F8;color:#7A68B0}
+.mv-actions{display:flex;gap:8px;margin:10px 0 0}
+.mv-wrong{margin:10px 0 0;box-shadow:0 3px 12px rgba(183,142,108,.10);border:1.5px dashed #E9A867}
+
 /* ---------- cat animation ---------- */
 .cat-wrap{cursor:pointer;transition:transform .14s cubic-bezier(.3,.8,.3,1)}
 .cat-wrap:active{transform:scale(.965)}
@@ -697,6 +737,21 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
         <span class="mode-text"><b>일상 생활 영어</b><small id="subDaily">일·집·건강·일과 65문장</small></span>
         <span class="mode-go">›</span>
       </button>
+      <button class="mode-card movie" id="modeMovie">
+        <span class="mode-ico" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <rect x="6.5" y="12.5" width="35" height="27" rx="6" fill="#FFF0F0" stroke="#E2757F" stroke-width="2.2"/>
+            <path d="M6.5 19.5h35" stroke="#E2757F" stroke-width="2.2"/>
+            <path d="M11 12.5l5 7M19 12.5l5 7M27 12.5l5 7M35 12.5l4 5.6" stroke="#E2757F" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="17.5" cy="30.5" r="5.6" fill="#FFFFFF" stroke="#E2757F" stroke-width="2.2"/>
+            <circle cx="17.5" cy="30.5" r="1.7" fill="#E2757F"/>
+            <circle cx="32.5" cy="27.5" r="3.4" fill="#FFD9A8" stroke="#EFA65A" stroke-width="1.5"/>
+            <circle cx="32.5" cy="35.5" r="3.4" fill="#FFD9A8" stroke="#EFA65A" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <span class="mode-text"><b>🎬 영화 발음</b><small id="subMovie">축약·연음 24문장 · 최고 0츄르</small></span>
+        <span class="mode-go">›</span>
+      </button>
     </div>
 
     <div class="tiles">
@@ -755,6 +810,11 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
         <p class="q-text" id="qText">-</p>
         <button class="say-btn" id="qSay" aria-label="발음 듣기" style="display:none">🔊</button>
       </div>
+      <div class="mv-listen" id="mvListen">
+        <button class="mv-btn play" id="mvPlay" type="button">🔊 듣기</button>
+        <button class="mv-btn slow" id="mvSlowQ" type="button">🐢 느리게 0.75x</button>
+      </div>
+      <p class="mv-hint" id="mvHint" style="display:none">정답을 고르면 영화에서 들리는 소리와 원래 문장이 열려요</p>
     </div>
 
     <div class="options" id="options"></div>
@@ -763,7 +823,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       <div class="handle"></div>
       <div class="head"><span class="mark" id="shMark">✓</span><span id="shTitle">정답이야!</span></div>
       <p class="msg" id="shMsg"></p>
-      <div class="ans">
+      <div class="ans" id="shAns">
         <div style="flex:1;min-width:0">
           <div class="en" id="shEn"></div>
           <div class="ko" id="shKo"></div>
@@ -773,6 +833,23 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       </div>
       <div class="chunks" id="shChunks"></div>
       <div class="extra" id="shExtra" style="display:none"></div>
+      <div class="mv-reveal" id="shMv">
+        <div class="mv-sec">
+          <span class="mv-tag">🎬 영화에서 들리는 소리</span>
+          <div class="mv-heard-ko" id="mvHeardKo"></div>
+          <div class="mv-heard-en" id="mvHeardEn"></div>
+        </div>
+        <div class="mv-sec">
+          <span class="mv-tag full">📖 원래 문장 (눈의 영어)</span>
+          <div class="mv-full-en" id="mvFullEn"></div>
+        </div>
+        <div class="mv-point" id="mvPoint"></div>
+        <div class="mv-ko"><span class="mv-ko-t">뜻</span><span id="mvKo"></span></div>
+        <div class="mv-actions">
+          <button class="mv-btn play" id="mvPlayS" type="button">🔊 다시 듣기</button>
+          <button class="mv-btn slow" id="mvSlowS" type="button">🐢 느리게 듣기</button>
+        </div>
+      </div>
       <button class="next-btn" id="nextBtn">다음 문제</button>
     </div>
   </section>
@@ -837,6 +914,32 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     <button class="all-btn" id="travelAll">전체 문장 한 번에<small id="travelAllSub">상황 6가지 · 130문장 몰아서 풀기</small></button>
 
     <div class="day-list" id="catList"></div>
+  </section>
+
+  <!-- ================= MOVIE (🎬 영화 발음 · 귀 뚫기) ================= -->
+  <section class="screen" id="movie">
+    <div class="topbar">
+      <button class="icon-btn" id="movieBack" aria-label="처음으로">🏠</button>
+      <div class="spacer"></div>
+      <div class="brand">🎬 영화 발음</div>
+      <div class="spacer"></div>
+      <button class="icon-btn sound-btn" aria-label="소리 켜기 끄기" aria-pressed="true"></button>
+    </div>
+
+    <div class="basic-head">
+      <h2>영화 속 진짜 발음을 귀로 뚫어요</h2>
+      <p>화면은 가려져 있어요. 들리는 소리만 듣고 골라 보세요.<br>정답을 고르면 영화에서 들리는 소리와 원래 문장이 열려요.</p>
+    </div>
+
+    <button class="all-btn movie" id="movieAll">전체 24문장 한 번에<small id="movieAllSub">3탄 · 24문장 몰아서 귀 뚫기</small></button>
+
+    <div class="day-list" id="mvList"></div>
+
+    <button class="day-row mv-wrong" id="mvWrongAll" type="button" style="display:none">
+      <span class="dnum emoji" aria-hidden="true">🎯</span>
+      <span class="dn"><b>틀린 발음만 다시 듣기</b><small id="mvWrongSub">0문장</small></span>
+      <span class="go">›</span>
+    </button>
   </section>
 
   <!-- ================= PLAY (하양이 놀이터) ================= -->
@@ -2138,6 +2241,92 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   ];
 
   /* v30부터 복습은 새 4문장(㊵) → v29의 10문장(㊳·㊴) → v28의 5문장(㊲) → v27의 4문장(㊱) → v27의 4문장(㊱) → v26의 3문장(㉟) → v25의 4문장(㉞) → v24의 5문장(㉝) → v23의 4문장(㉜) → v22의 4문장(㉛) → v21의 5문장(㉚) → v20의 3문장(㉙) → v19의 2문장(㉘) → v18의 4문장(㉗) → v17의 2문장(㉖) → v16의 3문장(㉕) → v15의 3문장(㉔) → v14의 3문장(㉓) → v13의 9문장(㉑·㉒) → v12의 1문장(⑳) → v11의 4문장(⑲) → v10의 4문장(⑱) → v9의 6문장(⑰~⑯) → v8의 25문장(⑮~⑪) → v7의 16문장 → 그 뒤 v5까지의 복습 순서예요 */
+  /* v31 (2027-01-02): 🎬 영화 발음 — 귀 뚫기 (축약·연음 반복 숙달) 24문장
+     say: 화면에 보이는 축약 문장 · tts: TTS로 읽는 문장(틀리게 읽히면 여기만 고침) · heard: 한글 발음
+     full: 원래 문장(눈의 영어) · point: 변신 포인트 · ko: 뜻 · qtype: 'ko'(듣고 뜻 고르기) / 'full'(듣고 원래 문장 고르기) */
+  var MOVIE = [
+    { id:'mv0', say:"I'm gonna go.", tts:"I'm gonna go.", heard:'아임 고너 고', full:"I'm going to go.", ko:'나 갈 거야',
+      point:"going to → gonna · to가 '어'로 약해지고 go 앞에서 '고너 고'처럼 붙어요", qtype:'ko' },
+    { id:'mv1', say:'I wanna try it.', tts:'I wanna try it.', heard:'아 워너 트라이잇', full:'I want to try it.', ko:'한번 해 보고 싶어',
+      point:"want to → wanna · want의 t가 사라지고 to가 '어'로 붙어요", qtype:'full' },
+    { id:'mv2', say:'I gotta go.', tts:'I gotta go.', heard:'아이 가러 고', full:"I've got to go.", ko:'나 가봐야 해',
+      point:"got to → gotta · t가 부드러운 'ㄹ' 소리(플랩)로 바뀌어 '가러'처럼 들려요", qtype:'ko' },
+    { id:'mv3', say:'I dunno.', tts:'I dunno.', heard:'아이 더노', full:"I don't know.", ko:'몰라',
+      point:"don't know → dunno · t가 거의 사라지고 두 단어가 '더노'로 붙어요", qtype:'full' },
+    { id:'mv4', say:'Gimme a second.', tts:'Gimme a second.', heard:'기미 어 세컨', full:'Give me a second.', ko:'잠깐만',
+      point:"give me → gimme · give의 v가 사라지고 me와 한 덩어리가 돼요", qtype:'ko' },
+    { id:'mv5', say:'Lemme check.', tts:'Lemme check.', heard:'레미 체크', full:'Let me check.', ko:'내가 확인해 볼게',
+      point:"let me → lemme · let의 t가 사라지고 '레미'로 붙어요", qtype:'full' },
+    { id:'mv6', say:"It's kinda weird.", tts:"It's kinda weird.", heard:'잇츠 카인다 위어드', full:"It's kind of weird.", ko:'좀 이상한데',
+      point:"kind of → kinda · of가 '어'로 약해져서 kind에 붙어요", qtype:'ko' },
+    { id:'mv7', say:'I sorta agree.', tts:'I sorta agree.', heard:'아이 소러 어그리', full:'I sort of agree.', ko:'어느 정도 동의해',
+      point:"sort of → sorta · of가 '어'로 약해지고 sort의 t가 '러'처럼 부드러워져요", qtype:'full' },
+
+    { id:'mv8', say:'Whatcha doing?', tts:'Whatcha doing?', heard:'워차 두잉', full:'What are you doing?', ko:'뭐 해?',
+      point:"what are you → whatcha · are you가 '차'로 뭉개져요", qtype:'ko' },
+    { id:'mv9', say:'You hafta see this.', tts:'You hafta see this.', heard:'유 해프터 씨 디스', full:'You have to see this.', ko:'너 이거 꼭 봐야 해',
+      point:"have to → hafta · have의 v가 'f' 소리로 바뀌어요(해프터)", qtype:'full' },
+    { id:'mv10', say:'Get outta here!', tts:'Get outta here!', heard:'게 라우러 히어', full:'Get out of here!', ko:'여기서 나가! / 에이 설마!',
+      point:"out of → outta · out의 t가 '러'처럼 부드러워지고 of가 '어'로 붙어요", qtype:'ko' },
+    { id:'mv11', say:'Gotcha!', tts:'Gotcha!', heard:'가차', full:'Got you!', ko:'잡았다! / 알았어!',
+      point:"got you → gotcha · got you가 '가차' 한 덩어리로 붙어요", qtype:'full' },
+    { id:'mv12', say:'I betcha he knows.', tts:'I betcha he knows.', heard:'아이 베차 히 노우즈', full:'I bet you he knows.', ko:'장담하는데 걔 알아',
+      point:"bet you → betcha · bet you가 '베차'로 붙어요", qtype:'ko' },
+    { id:'mv13', say:'I shoulda told you.', tts:'I shoulda told you.', heard:'아이 슈더 톨쥬', full:'I should have told you.', ko:'너한테 말했어야 했는데',
+      point:"should have → shoulda · have가 '어'로 사라져요", qtype:'full' },
+    { id:'mv14', say:'It coulda been worse.', tts:'It coulda been worse.', heard:'잇 쿠더 빈 워스', full:'It could have been worse.', ko:'더 나쁠 수도 있었어',
+      point:"could have → coulda · have가 '어'로 사라져요", qtype:'ko' },
+    { id:'mv15', say:'I woulda helped you.', tts:'I woulda helped you.', heard:'아이 우더 헬프츄', full:'I would have helped you.', ko:'나였으면 도와줬을 거야',
+      point:"would have → woulda · have가 '어'로 사라지고 you가 '츄'로 붙어요", qtype:'full' },
+
+    { id:'mv16', say:'We needta talk.', tts:'We needta talk.', heard:'위 니러 토크', full:'We need to talk.', ko:'우리 얘기 좀 해야 해',
+      point:"need to → needta · to가 '어'로 약해지고 need의 d가 '러'처럼 부드러워져요", qtype:'ko' },
+    { id:'mv17', say:"I'm tryna help.", tts:"I'm tryna help.", heard:'아임 트라이너 헬프', full:"I'm trying to help.", ko:'나 도와주려는 거야',
+      point:"trying to → tryna · ing와 to가 '너'로 붙어요", qtype:'full' },
+    { id:'mv18', say:'Imma call you later.', tts:'Imma call you later.', heard:'아머 콜 유 레이터', full:"I'm going to call you later.", ko:'이따 전화할게',
+      point:"I'm going to → Imma · 세 단어가 '아머'로 뭉개져요", qtype:'ko' },
+    { id:'mv19', say:'Didja hear that?', tts:'Didja hear that?', heard:'디자 히어 댓', full:'Did you hear that?', ko:'방금 그거 들었어?',
+      point:"did you → didja · did you가 '디자'로 붙어요", qtype:'full' },
+    { id:'mv20', say:'Why woncha stay?', tts:'Why woncha stay?', heard:'와이 원차 스테이', full:"Why won't you stay?", ko:'왜 좀 더 안 있어?',
+      point:"won't you → woncha · won't you가 '원차'로 붙어요", qtype:'ko' },
+    { id:'mv21', say:"C'mon, let's go!", tts:"C'mon, let's go!", heard:'커몬, 렛츠 고', full:"Come on, let's go!", ko:'에이 어서 가자!',
+      point:"come on → c'mon · 두 단어가 '커몬'으로 붙어요", qtype:'full' },
+    { id:'mv22', say:"Don't tell 'em!", tts:"Don't tell 'em!", heard:'돈 텔럼', full:"Don't tell them!", ko:'걔네한테 말하지 마!',
+      point:"tell them → tell 'em · them이 'em(럼)'으로 줄어요", qtype:'ko' },
+    { id:'mv23', say:'We got lotsa time.', tts:'We got lotsa time.', heard:'위 갓 랏써 타임', full:'We got lots of time.', ko:'우리 시간 많아',
+      point:"lots of → lotsa · lots of가 '랏써'로 붙어요", qtype:'full' }
+  ];
+  var MOVIE_BY = {};
+  MOVIE.forEach(function(q){ MOVIE_BY[q.id] = q; });
+  /* 보기 만들기: 뜻 고르기(ko)는 한국어 뜻 4개, 원래 문장 고르기(full)는 풀 문장 4개 */
+  MOVIE.forEach(function(q, i){
+    if(q.qtype !== 'ko' && q.qtype !== 'full') q.qtype = (i % 2 === 0) ? 'ko' : 'full';
+    q.label = (q.qtype === 'ko') ? '🎬 듣고 뜻 고르기' : '🎬 듣고 원래 문장 고르기';
+    var key = (q.qtype === 'ko') ? 'ko' : 'full';
+    var others = shuffle(MOVIE.filter(function(x){ return x !== q; }));
+    var opts = [q[key]];
+    for(var j = 0; j < others.length && opts.length < 4; j++){
+      if(opts.indexOf(others[j][key]) < 0) opts.push(others[j][key]);
+    }
+    q.opts = opts; q.a = 0;
+  });
+  var MOVIE_SETS = [
+    { key:'s1', emoji:'1️⃣', name:'1탄 · 기본 축약', tip:'gonna · wanna · gotta · dunno · gimme · lemme · kinda · sorta', list: MOVIE.slice(0, 8) },
+    { key:'s2', emoji:'2️⃣', name:'2탄 · 영화 단골', tip:'whatcha · hafta · outta · gotcha · betcha · shoulda · coulda · woulda', list: MOVIE.slice(8, 16) },
+    { key:'s3', emoji:'3️⃣', name:'3탄 · 빠른 말투', tip:"needta · tryna · imma · didja · woncha · c'mon · tell 'em · lotsa", list: MOVIE.slice(16, 24) }
+  ];
+  var MV_BEST_KEYS = ['s1', 's2', 's3', 'all'];
+  function cleanMovieWrong(a){
+    var out = [], seen = {};
+    if(!a || !a.length) return out;
+    for(var i = 0; i < a.length; i++){
+      var id = a[i];
+      if(typeof id !== 'string' || seen[id] || !MOVIE_BY[id]) continue;
+      seen[id] = 1; out.push(id);
+    }
+    return out;
+  }
+
   var REVIEW = V30_Q.slice().concat(V29_Q).concat(V28_Q).concat(V27_Q).concat(V26_Q).concat(V25_Q).concat(V24_Q).concat(V23_Q).concat(V22_Q).concat(V21_Q).concat(V20_Q).concat(V19_Q).concat(V18_Q).concat(V17_Q).concat(V16_Q).concat(V15_Q).concat(V14_Q).concat(V13_Q).concat(V12_Q).concat(V11_Q).concat(V10_Q).concat(V9_Q).concat(V8_Q).concat(V7_Q).concat(V6_Q).concat(
     NEW_Q.filter(function(q){ return q.review !== false; })
   ).concat(REVIEW_OLD);
@@ -2539,7 +2728,8 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   /* ---------------- storage ---------------- */
   var LS_KEY = 'whitecat.en.quiz.v1';
   var store = { total:0, best:{review:0, travel:0, basic:0, daily:0}, sound:true,
-                spent:0, wrong:[], acc:{}, wear:'', fed:0, att:{} };
+                spent:0, wrong:[], acc:{}, wear:'', fed:0, att:{},
+                movieBest:{s1:0, s2:0, s3:0, all:0}, movieWrong:[] };
   function num(v){ return (typeof v === 'number' && isFinite(v)) ? v : 0; }
   function cleanWrong(a){
     var out = [], seen = {};
@@ -2575,6 +2765,10 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
         if(typeof p.sound === 'boolean') store.sound = p.sound;
         store.spent = num(p.spent);
         store.wrong = cleanWrong(p.wrong);
+        if(p.movieBest && typeof p.movieBest === 'object'){
+          for(var mi = 0; mi < MV_BEST_KEYS.length; mi++){ store.movieBest[MV_BEST_KEYS[mi]] = num(p.movieBest[MV_BEST_KEYS[mi]]); }
+        }
+        store.movieWrong = cleanMovieWrong(p.movieWrong);
         store.fed = num(p.fed);
         store.att = cleanAtt(p.att);
         if(p.acc && typeof p.acc === 'object'){
@@ -2664,14 +2858,14 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     }
   }catch(e){}
 
-  function speak(text){
+  function speak(text, rate){
     try{
       if(!text) return;
       if(!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') return;
       pickVoice();
       var u = new SpeechSynthesisUtterance(text);
       u.lang = 'en-US';
-      u.rate = 0.85;
+      u.rate = (typeof rate === 'number' && rate > 0) ? Math.max(0.3, rate) : 0.85;
       u.pitch = 1.05;
       if(voice) u.voice = voice;
       window.speechSynthesis.cancel();
@@ -2682,7 +2876,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   /* ---------------- elements ---------------- */
   function $(s){ return document.querySelector(s); }
   var elHome = $('#home'), elQuiz = $('#quiz'), elResult = $('#result');
-  var elTravel = $('#travel'), elPlay = $('#play'), elEmpty = $('#empty');
+  var elTravel = $('#travel'), elPlay = $('#play'), elEmpty = $('#empty'), elMovie = $('#movie');
   var elCounter = $('#counter'), elProg = $('#progBar');
   var elLabel = $('#qLabel'), elText = $('#qText'), elSay = $('#qSay');
   var elOptions = $('#options'), elSheet = $('#sheet');
@@ -2690,6 +2884,8 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   var elShTitle = $('#shTitle'), elShMark = $('#shMark'), elShMsg = $('#shMsg');
   var elShEn = $('#shEn'), elShKo = $('#shKo'), elShPron = $('#shPron'), elShChunks = $('#shChunks');
   var elShExtra = $('#shExtra'), elNext = $('#nextBtn');
+  var elShAns = $('#shAns'), elShMv = $('#shMv');
+  var elMvListen = $('#mvListen'), elMvHint = $('#mvHint');
 
   var PRAISE = [
     '정답이야! 츄르 하나 냠 🐾',
@@ -2796,6 +2992,9 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     $('#subReview').textContent = '최근에 익힌 ' + REVIEW.length + '문장 · 최고 ' + store.best.review + '츄르';
     $('#subTravel').textContent = '상황별 ' + CATS.length + '가지 · ' + CAT_Q.length + '문장 · 최고 ' + store.best.travel + '츄르';
     $('#subDaily').textContent = DAILY.length + '문장 · 최고 ' + store.best.daily + '츄르';
+    var mvb = 0;
+    for(var mk in store.movieBest){ if(store.movieBest.hasOwnProperty(mk) && store.movieBest[mk] > mvb) mvb = store.movieBest[mk]; }
+    $('#subMovie').textContent = '축약·연음 ' + MOVIE.length + '문장 · 최고 ' + mvb + '츄르';
     var wn = store.wrong.length;
     var cnt = $('#wrongCnt');
     $('#subWrong').textContent = wn ? ('틀린 표현 ' + wn + '문장 모아 풀기') : '틀린 문제가 없어요';
@@ -3021,7 +3220,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 
   /* ---------------- round flow ---------------- */
   var MODE_NAMES = { review:'내가 배운 표현 복습', travel:'해외여행 생존 영어', cat:'해외여행 생존 영어',
-                     daily:'일상 생활 영어', wrong:'오답 노트' };
+                     daily:'일상 생활 영어', wrong:'오답 노트', movie:'🎬 영화 발음' };
   var MODE_BUBBLES = {
     review:'배운 표현, 기억나? 하나씩 골라 봐',
     travel:'해외에서 바로 쓸 말들이야!',
@@ -3052,11 +3251,97 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     render();
   }
 
+  /* ---------------- v31: 🎬 영화 발음 흐름 ---------------- */
+  var MOVIE_RATE = 0.85, MOVIE_SLOW_RATE = 0.85 * 0.75;
+  function mvAddWrong(id){
+    if(!id || store.movieWrong.indexOf(id) >= 0) return false;
+    store.movieWrong.push(id);
+    persist();
+    return true;
+  }
+  function mvRemoveWrong(id){
+    var i = store.movieWrong.indexOf(id);
+    if(i < 0) return false;
+    store.movieWrong.splice(i, 1);
+    persist();
+    return true;
+  }
+  function movieWrongQuestions(){
+    var out = [];
+    for(var i = 0; i < store.movieWrong.length; i++){
+      var q = MOVIE_BY[store.movieWrong[i]];
+      if(q) out.push(q);
+    }
+    return out;
+  }
+  function movieListFor(key){
+    if(key === 'all') return MOVIE;
+    if(key === 'fix') return movieWrongQuestions();
+    for(var i = 0; i < MOVIE_SETS.length; i++){ if(MOVIE_SETS[i].key === key) return MOVIE_SETS[i].list; }
+    return [];
+  }
+  function renderMovieList(){
+    var box = document.getElementById('mvList');
+    if(!box) return;
+    var html = '';
+    for(var i = 0; i < MOVIE_SETS.length; i++){
+      var s = MOVIE_SETS[i];
+      html += '<button class="day-row" type="button" data-mvset="' + s.key + '">' +
+                '<span class="dnum emoji" aria-hidden="true">' + s.emoji + '</span>' +
+                '<span class="dn"><b>' + s.name + '</b><small>' + s.tip + ' · ' + s.list.length + '문장</small></span>' +
+                '<span class="go">›</span>' +
+              '</button>';
+    }
+    box.innerHTML = html;
+    var all = document.getElementById('movieAllSub');
+    if(all) all.textContent = MOVIE_SETS.length + '탄 · ' + MOVIE.length + '문장 몰아서 귀 뚫기';
+    var wrow = document.getElementById('mvWrongAll');
+    if(wrow){
+      var n = store.movieWrong.length;
+      if(n){
+        wrow.style.display = '';
+        document.getElementById('mvWrongSub').textContent = n + '문장 · 틀린 소리만 골라 다시 듣기';
+      } else {
+        wrow.style.display = 'none';
+      }
+    }
+  }
+  function startMovie(key, list){
+    var src = (list && list.length) ? list.slice() : movieListFor(key || 'all');
+    if(!src.length){ renderMovieList(); show(elMovie); return; }
+    if(markAttendance()) renderAttendance();
+    st.mode = 'movie';
+    st.day = key || 'all';
+    st.list = buildRound(src, 0);
+    st.idx = 0; st.churu = 0; st.correct = 0; st.combo = 0; st.bestCombo = 0;
+    st.missed = []; st.removed = 0; st.newRecord = false;
+    elQCat.classList.remove('happy','sad');
+    bubble('귀로만 들어 봐! 무슨 말인지 골라 봐');
+    show(elQuiz);
+    render();
+  }
+  function curMovieQ(){
+    var item = st.list[st.idx];
+    return (item && st.mode === 'movie') ? item.q : null;
+  }
+  function speakMovie(q, slow){
+    if(!q) return;
+    speak(q.tts || q.say, slow ? MOVIE_SLOW_RATE : MOVIE_RATE);
+  }
+
   function render(){
     st.answered = false;
     elSheet.classList.remove('up');
     elQuiz.classList.remove('sheet-open');
     elQCat.classList.remove('happy','sad');
+    elShMv.style.display = 'none';
+    if(st.mode === 'movie'){
+      $('#mvHeardKo').textContent = '';
+      $('#mvHeardEn').textContent = '';
+      $('#mvFullEn').textContent = '';
+      $('#mvPoint').textContent = '';
+      $('#mvKo').textContent = '';
+    }
 
     var item = st.list[st.idx];
     var q = item.q;
@@ -3064,23 +3349,34 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     elProg.style.width = ((st.idx) / st.list.length * 100) + '%';
     elLabel.textContent = q.label;
 
-    if(q.type === 'blank'){
-      var parts = q.q.split('____');
-      elText.className = 'q-text en';
-      elText.innerHTML = '';
-      elText.appendChild(document.createTextNode(parts[0]));
-      var b = document.createElement('span'); b.className = 'blank';
-      b.setAttribute('aria-label', '빈칸');
-      elText.appendChild(b);
-      elText.appendChild(document.createTextNode(parts[1] || ''));
-    } else if(q.type === 'en'){
-      elText.className = 'q-text en';
-      elText.textContent = q.q;
+    if(st.mode === 'movie'){
+      /* 귀 뚫기: 정답 전에는 영어 문장·축약 글자를 가리고 소리만 들려줘요 */
+      elText.className = 'q-text mv-masked';
+      elText.innerHTML = '<span class="ear">🎧</span> 들리는 소리를 잘 들어 봐';
+      elSay.style.display = 'none';
+      elMvListen.classList.add('on');
+      elMvHint.style.display = 'block';
     } else {
-      elText.className = 'q-text';
-      elText.textContent = q.q;
+      if(q.type === 'blank'){
+        var parts = q.q.split('____');
+        elText.className = 'q-text en';
+        elText.innerHTML = '';
+        elText.appendChild(document.createTextNode(parts[0]));
+        var b = document.createElement('span'); b.className = 'blank';
+        b.setAttribute('aria-label', '빈칸');
+        elText.appendChild(b);
+        elText.appendChild(document.createTextNode(parts[1] || ''));
+      } else if(q.type === 'en'){
+        elText.className = 'q-text en';
+        elText.textContent = q.q;
+      } else {
+        elText.className = 'q-text';
+        elText.textContent = q.q;
+      }
+      elSay.style.display = (q.type === 'ko') ? 'none' : 'flex';
+      elMvListen.classList.remove('on');
+      elMvHint.style.display = 'none';
     }
-    elSay.style.display = (q.type === 'ko') ? 'none' : 'flex';
     var pill = document.querySelector('#churuPill b');
     if(pill) pill.textContent = owned() + st.churu;
     updateCombo();
@@ -3097,6 +3393,12 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
         btn.addEventListener('click', function(){ answer(i, btn); });
         elOptions.appendChild(btn);
       })(i);
+    }
+    if(st.mode === 'movie'){
+      var myIdx = st.idx;
+      setTimeout(function(){
+        if(st.mode === 'movie' && !st.answered && st.idx === myIdx) speakMovie(st.list[myIdx].q, false);
+      }, 420);
     }
   }
 
@@ -3128,16 +3430,21 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       elSheet.className = 'sheet good';
       elShMark.textContent = '✓';
       elShTitle.textContent = gain > 1 ? ('정답! ' + st.combo + '연속 보너스 츄르 +2') : '정답이야! 츄르 +1';
-      var out = removeWrong(q.id);
+      var out = (st.mode === 'movie') ? mvRemoveWrong(q.id) : removeWrong(q.id);
       if(out) st.removed++;
       var base = st.combo >= 3
         ? (st.combo + '문제 연속 정답이야. 하양이가 츄르를 두 개 줬어.')
         : (st.combo > 1 ? st.combo + '문제 연속 정답이야. 이 기세로 가자!' : (PRAISE[Math.floor(Math.random() * PRAISE.length)]));
-      elShMsg.textContent = out ? (base + ' · 오답 노트에서도 빠졌어') : base;
+      if(st.mode === 'movie'){
+        var mbase = st.combo >= 3 ? (st.combo + '문제 연속 정답! 귀가 뚫리고 있어.') : (st.combo > 1 ? st.combo + '문제 연속 정답이야. 이 기세로 가자!' : '정답! 귀가 뚫렸어. 이 소리를 한 번 더 들어 봐.');
+        elShMsg.textContent = out ? (mbase + ' · 틀린 목록에서도 빠졌어') : mbase;
+      } else {
+        elShMsg.textContent = out ? (base + ' · 오답 노트에서도 빠졌어') : base;
+      }
     } else {
       st.combo = 0;
       st.missed.push(q);
-      var added = addWrong(q.id);
+      var added = (st.mode === 'movie') ? mvAddWrong(q.id) : addWrong(q.id);
       elQCat.classList.add('sad');
       sfx('ng');
       vibrate([12, 60, 12]);
@@ -3145,36 +3452,52 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       elSheet.className = 'sheet bad';
       elShMark.textContent = '×';
       elShTitle.textContent = '아쉬워요, 정답은 이거예요';
-      elShMsg.textContent = COMFORT[Math.floor(Math.random() * COMFORT.length)] + (added ? ' · 오답 노트에 담아둘게' : '');
+      elShMsg.textContent = (st.mode === 'movie' ? '괜찮아, 이제 이 소리를 기억하면 돼.' : COMFORT[Math.floor(Math.random() * COMFORT.length)]) + (added ? (st.mode === 'movie' ? ' · 영화 발음 오답에 담아둘게' : ' · 오답 노트에 담아둘게') : '');
     }
 
     var pillEl = document.querySelector('#churuPill b');
     if(pillEl) pillEl.textContent = owned() + st.churu;
     updateCombo();
-    elShEn.textContent = q.en;
-    elShKo.textContent = q.ko;
-    if(q.pron){ elShPron.style.display = 'block'; elShPron.textContent = '발음  ' + q.pron; }
-    else { elShPron.style.display = 'none'; elShPron.textContent = ''; }
-    elShChunks.innerHTML = '';
-    for(var c = 0; c < q.chunks.length; c++){
-      var row = document.createElement('div');
-      row.className = 'chunk';
-      var num = document.createElement('span');
-      num.className = 'n'; num.textContent = String(c + 1);
-      var body = document.createElement('span');
-      body.className = 'c';
-      var w = document.createElement('b');
-      w.textContent = q.chunks[c][0] + ' — ';
-      body.appendChild(w);
-      body.appendChild(document.createTextNode(q.chunks[c][1]));
-      row.appendChild(num); row.appendChild(body);
-      elShChunks.appendChild(row);
-    }
-    if(q.extra){
-      elShExtra.style.display = 'block';
-      elShExtra.textContent = q.extra;
-    } else {
+    if(st.mode === 'movie'){
+      /* 정답 확인: ① 영화에서 들리는 소리(한글 발음+축약형) ② 원래 문장 ③ 변신 포인트 ④ 뜻 */
+      elShAns.style.display = 'none';
+      elShChunks.style.display = 'none';
       elShExtra.style.display = 'none';
+      elShMv.style.display = 'block';
+      $('#mvHeardKo').textContent = q.heard;
+      $('#mvHeardEn').textContent = q.say;
+      $('#mvFullEn').textContent = q.full;
+      $('#mvPoint').textContent = q.point;
+      $('#mvKo').textContent = q.ko;
+    } else {
+      elShMv.style.display = 'none';
+      elShAns.style.display = '';
+      elShChunks.style.display = '';
+      elShEn.textContent = q.en;
+      elShKo.textContent = q.ko;
+      if(q.pron){ elShPron.style.display = 'block'; elShPron.textContent = '발음  ' + q.pron; }
+      else { elShPron.style.display = 'none'; elShPron.textContent = ''; }
+      elShChunks.innerHTML = '';
+      for(var c = 0; c < q.chunks.length; c++){
+        var row = document.createElement('div');
+        row.className = 'chunk';
+        var num = document.createElement('span');
+        num.className = 'n'; num.textContent = String(c + 1);
+        var body = document.createElement('span');
+        body.className = 'c';
+        var w = document.createElement('b');
+        w.textContent = q.chunks[c][0] + ' — ';
+        body.appendChild(w);
+        body.appendChild(document.createTextNode(q.chunks[c][1]));
+        row.appendChild(num); row.appendChild(body);
+        elShChunks.appendChild(row);
+      }
+      if(q.extra){
+        elShExtra.style.display = 'block';
+        elShExtra.textContent = q.extra;
+      } else {
+        elShExtra.style.display = 'none';
+      }
     }
     elNext.textContent = (st.idx + 1 >= st.list.length) ? '결과 보기' : '다음 문제';
     elProg.style.width = ((st.idx + 1) / st.list.length * 100) + '%';
@@ -3193,7 +3516,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     if(st.idx >= st.list.length){ finish(); return; }
     setTimeout(function(){
       render();
-      bubble(st.mode === 'review' ? '다음 표현, 기억나?' : (st.mode === 'wrong' ? '좋아, 다음 틀린 표현!' : '다음 한마디!'));
+      bubble(st.mode === 'review' ? '다음 표현, 기억나?' : (st.mode === 'wrong' ? '좋아, 다음 틀린 표현!' : (st.mode === 'movie' ? '귀 기울여! 다음 소리!' : '다음 한마디!')));
     }, 180);
   }
 
@@ -3205,6 +3528,10 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       var prevBest = store.best[st.mode] || 0;
       if(st.churu > prevBest){ store.best[st.mode] = st.churu; st.newRecord = true; }
     }
+    if(st.mode === 'movie' && st.day !== 'fix'){
+      var prevMv = store.movieBest[st.day] || 0;
+      if(st.churu > prevMv){ store.movieBest[st.day] = st.churu; st.newRecord = true; }
+    }
     store.total += st.churu;
     persist();
     updateHomeStats();
@@ -3215,6 +3542,12 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     else if(pct >= 60){ head = '좋아, 절반은 넘었어'; sub = '아래 표현만 다시 읽어 보면 금방 늘어.'; }
     else { head = '괜찮아, 시작이 반이야'; sub = '한 번 더 하면 훨씬 잘할 거야. 하양이가 기다릴게.'; }
     if(st.mode === 'wrong' && !store.wrong.length){ head = '오답 노트 클리어! 🎉'; sub = '틀렸던 표현을 모두 지웠어. 하양이가 박수를 쳐.'; }
+    if(st.mode === 'movie'){
+      if(pct === 100){ head = '만점! 귀가 뚫렸어 🎬'; sub = '모든 소리를 알아들었어. 이제 영화에서도 들릴 거야.'; }
+      else if(pct >= 80){ head = '아주 좋아! 거의 다 들렸어'; sub = '틀린 소리만 한 번 더 들으면 완벽해.'; }
+      else if(pct >= 60){ head = '절반 넘게 들렸어'; sub = '아래 틀린 소리를 다시 들으며 귀를 뚫어 보자.'; }
+      else { head = '괜찮아, 귀는 금방 뚫려'; sub = '틀린 소리만 다시 들어 보면 훨씬 잘 들릴 거야.'; }
+    }
 
     $('#resHead').textContent = head;
     $('#resSub').textContent = sub;
@@ -3226,6 +3559,11 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       $('#resRecord').innerHTML = st.newRecord
         ? '<span class="new">새 기록!</span>' + rec
         : rec + ' · 이번 ' + st.churu + ' 츄르';
+    } else if(st.mode === 'movie' && st.day !== 'fix'){
+      var mrec = '최고 기록 ' + store.movieBest[st.day] + ' 츄르';
+      $('#resRecord').innerHTML = st.newRecord
+        ? '<span class="new">새 기록!</span>' + mrec
+        : mrec + ' · 이번 ' + st.churu + ' 츄르';
     } else {
       var label = MODE_NAMES[st.mode] || '';
       if(st.mode === 'cat') label = MODE_NAMES.cat + ' · ' + catName(st.day);
@@ -3238,6 +3576,13 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       note.innerHTML = store.wrong.length
         ? ('📕 오답 노트에 ' + store.wrong.length + '문장이 남았어요')
         : '<span class="new">🎉 클리어!</span> 오답 노트를 모두 지웠어요';
+    } else if(st.mode === 'movie'){
+      if(st.missed.length){
+        note.style.display = 'block';
+        note.textContent = '📕 틀린 ' + st.missed.length + '문장을 영화 발음 오답에 담았어요 (전체 ' + store.movieWrong.length + '문장)';
+      } else {
+        note.style.display = 'none';
+      }
     } else if(st.missed.length){
       note.style.display = 'block';
       note.textContent = '📕 틀린 ' + st.missed.length + '문장을 오답 노트에 담았어요 (전체 ' + store.wrong.length + '문장)';
@@ -3245,10 +3590,14 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       note.style.display = 'none';
     }
     var wb = $('#wrongBtn');
-    if(store.wrong.length){ wb.style.display = 'block'; wb.textContent = '틀린 문제 다시 풀기 (' + store.wrong.length + ')'; }
+    if(st.mode === 'movie'){
+      if(st.missed.length){ wb.style.display = 'block'; wb.textContent = '틀린 문제만 다시 듣기 (' + st.missed.length + ')'; }
+      else { wb.style.display = 'none'; }
+    } else if(store.wrong.length){ wb.style.display = 'block'; wb.textContent = '틀린 문제 다시 풀기 (' + store.wrong.length + ')'; }
     else { wb.style.display = 'none'; }
 
     var box = $('#missedBox'), list = $('#missList');
+    var isMv = (st.mode === 'movie');
     list.innerHTML = '';
     if(st.missed.length){
       box.style.display = 'block';
@@ -3257,12 +3606,12 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
         row.className = 'miss-item';
         var t = document.createElement('div');
         t.className = 't';
-        var e = document.createElement('div'); e.className = 'e'; e.textContent = q.en;
-        var k = document.createElement('div'); k.className = 'k'; k.textContent = q.ko;
+        var e = document.createElement('div'); e.className = 'e'; e.textContent = isMv ? q.say : q.en;
+        var k = document.createElement('div'); k.className = 'k'; k.textContent = isMv ? (q.heard + ' · ' + q.ko) : q.ko;
         t.appendChild(e); t.appendChild(k);
         var say = document.createElement('button');
         say.className = 'say-btn'; say.setAttribute('aria-label', '발음 듣기'); say.textContent = '🔊';
-        say.addEventListener('click', function(){ speak(q.en); });
+        say.addEventListener('click', function(){ speak(isMv ? (q.tts || q.say) : q.en); });
         row.appendChild(t); row.appendChild(say);
         list.appendChild(row);
       });
@@ -3270,6 +3619,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       box.style.display = 'none';
     }
 
+    $('#againBtn').textContent = (st.mode === 'movie') ? '전체 다시 듣기' : '한 번 더 하기';
     sfx('win');
     show(elResult);
     setTimeout(function(){ popFx(); }, 120);
@@ -3312,12 +3662,31 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     if(!b) return;
     buyAcc(b.getAttribute('data-buy'));
   });
-  $('#wrongBtn').addEventListener('click', function(){ sfx('tick'); startWrong(); });
+  $('#wrongBtn').addEventListener('click', function(){
+    sfx('tick');
+    if(st.mode === 'movie'){ startMovie('fix', st.missed.slice()); }
+    else startWrong();
+  });
+  $('#modeMovie').addEventListener('click', function(){ sfx('tick'); renderMovieList(); show(elMovie); });
+  $('#movieBack').addEventListener('click', function(){ sfx('tick'); show(elHome); updateHomeStats(); });
+  $('#movieAll').addEventListener('click', function(){ sfx('tick'); startMovie('all'); });
+  $('#mvList').addEventListener('click', function(e){
+    var row = e.target.closest ? e.target.closest('.day-row') : null;
+    if(!row) return;
+    sfx('tick');
+    startMovie(row.getAttribute('data-mvset') || 's1');
+  });
+  $('#mvWrongAll').addEventListener('click', function(){ sfx('tick'); startMovie('fix', movieWrongQuestions()); });
+  $('#mvPlay').addEventListener('click', function(){ sfx('tick'); speakMovie(curMovieQ(), false); });
+  $('#mvSlowQ').addEventListener('click', function(){ sfx('tick'); speakMovie(curMovieQ(), true); });
+  $('#mvPlayS').addEventListener('click', function(){ sfx('tick'); speakMovie(curMovieQ(), false); });
+  $('#mvSlowS').addEventListener('click', function(){ sfx('tick'); speakMovie(curMovieQ(), true); });
 
   function bankRound(){
     if(!st.mode || st.churu <= 0) return;
     var canRecord = (st.mode === 'review' || st.mode === 'travel' || st.mode === 'daily');
     if(canRecord && st.churu > (store.best[st.mode] || 0)) store.best[st.mode] = st.churu;
+    if(st.mode === 'movie' && st.day !== 'fix' && st.churu > (store.movieBest[st.day] || 0)) store.movieBest[st.day] = st.churu;
     store.total += st.churu;
     st.churu = 0;
     persist();
@@ -3335,7 +3704,11 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     sayHome('또 놀러 와. 기다릴게 🐾');
   });
   $('#resHome').addEventListener('click', function(){ sfx('tick'); show(elHome); updateHomeStats(); sayHome('또 놀러 와. 기다릴게 🐾'); });
-  $('#againBtn').addEventListener('click', function(){ sfx('tick'); start(st.mode, st.day); });
+  $('#againBtn').addEventListener('click', function(){
+    sfx('tick');
+    if(st.mode === 'movie') startMovie(st.day);
+    else start(st.mode, st.day);
+  });
   $('#otherBtn').addEventListener('click', function(){ sfx('tick'); show(elHome); updateHomeStats(); sayHome('어떤 표현을 연습해 볼까?'); });
   elNext.addEventListener('click', next);
   elSay.addEventListener('click', function(){ speak(st.list[st.idx].q.en); });
@@ -3360,6 +3733,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   setSoundUI();
   applyAccessories();
   renderCats();
+  renderMovieList();
   renderPlay();
   var freshStamp = markAttendance();
   updateHomeStats();
